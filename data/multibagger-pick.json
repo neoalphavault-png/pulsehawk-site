@@ -1,5 +1,5 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -51,15 +51,15 @@
   },
   {
    "ticker": "MXL",
-   "mult": 2.8247
+   "mult": 2.8793
   },
   {
    "ticker": "IRDM",
-   "mult": 2.6665
+   "mult": 2.6902
   },
   {
    "ticker": "CBRL",
-   "mult": 2.6321
+   "mult": 2.6511
   },
   {
    "ticker": "OKTA",
@@ -71,15 +71,15 @@
   },
   {
    "ticker": "GKOS",
-   "mult": 2.4907
+   "mult": 2.4843
+  },
+  {
+   "ticker": "SN",
+   "mult": 2.4288
   },
   {
    "ticker": "SEZL",
    "mult": 2.41
-  },
-  {
-   "ticker": "SN",
-   "mult": 2.3908
   },
   {
    "ticker": "DELL",
