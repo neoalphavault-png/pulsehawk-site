@@ -15162,5 +15162,31 @@
    "zeit": "2026-11-28T02:25:48Z",
    "zeit_aus": "quelle"
   }
+ },
+ "2026-11-29": {
+  "btc": {
+   "quelle": "coingecko",
+   "art": "momentaufnahme",
+   "zeit": "2026-11-29T01:05:00Z",
+   "zeit_aus": "quelle"
+  },
+  "btc_dom": {
+   "quelle": "coingecko",
+   "art": "momentaufnahme",
+   "zeit": "2026-11-29T00:58:47Z",
+   "zeit_aus": "quelle"
+  },
+  "eth": {
+   "quelle": "coingecko",
+   "art": "momentaufnahme",
+   "zeit": "2026-11-29T01:05:00Z",
+   "zeit_aus": "quelle"
+  },
+  "total_mcap": {
+   "quelle": "coingecko",
+   "art": "momentaufnahme",
+   "zeit": "2026-11-29T00:58:47Z",
+   "zeit_aus": "quelle"
+  }
  }
 }
