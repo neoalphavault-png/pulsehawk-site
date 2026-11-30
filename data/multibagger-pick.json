@@ -1,26 +1,26 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "pick": {
-  "ticker": "MRNA",
-  "name": "Moderna",
-  "sector": "Health Care",
-  "industry": "Biotechnology",
+  "ticker": "MXL",
+  "name": "MaxLinear, Inc.",
+  "sector": "Information Technology",
+  "industry": "Semiconductors",
   "indices": [
-   "sp500"
+   "sp600"
   ],
-  "mult": 8.8006,
-  "pct": 780.1,
-  "from_1000": 8801,
+  "mult": 2.8793,
+  "pct": 187.9,
+  "from_1000": 2879,
   "d": "2026-11-27",
-  "close": 228.64,
+  "close": 44.83,
   "d_1y": "2025-11-28",
-  "close_1y": 25.98,
-  "low": 24.06,
-  "high": 269.0,
-  "drawdown_pct": -7.4,
+  "close_1y": 15.57,
+  "low": 15.57,
+  "high": 128.03,
+  "drawdown_pct": 0.0,
   "verified": {
    "source": "tiingo",
-   "mult": 8.8006,
+   "mult": 2.8793,
    "diff_pct": 0
   },
   "company_sentence": null,
@@ -28,7 +28,7 @@
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 5,
+  "sp500_doubled": 8,
   "sp500_tripled": 2
  },
  "benchmarks": {
@@ -43,15 +43,19 @@
    "d_1y": "2025-11-28"
   }
  },
- "candidates_total": 23,
+ "candidates_total": 27,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 8.8006
+   "mult": 9.7752
   },
   {
    "ticker": "MXL",
    "mult": 2.8793
+  },
+  {
+   "ticker": "OKTA",
+   "mult": 2.7563
   },
   {
    "ticker": "IRDM",
@@ -62,16 +66,16 @@
    "mult": 2.6511
   },
   {
-   "ticker": "OKTA",
-   "mult": 2.5826
-  },
-  {
-   "ticker": "RNG",
-   "mult": 2.5218
+   "ticker": "DELL",
+   "mult": 2.5278
   },
   {
    "ticker": "GKOS",
    "mult": 2.4843
+  },
+  {
+   "ticker": "RNG",
+   "mult": 2.4374
   },
   {
    "ticker": "SN",
@@ -79,13 +83,14 @@
   },
   {
    "ticker": "SEZL",
-   "mult": 2.41
-  },
-  {
-   "ticker": "DELL",
-   "mult": 2.3769
+   "mult": 2.4133
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "ticker": "MRNA",
+   "reason": "quellen weichen ab (9.97%)"
+  }
+ ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
