@@ -20,6 +20,13 @@
     "python3 reproduce.py zcash-nu7-testnet",
     "sha256sum zcash-nu7-testnet-intervals-2026-10-18.csv"
    ]
+  },
+  "zcash-nu7-30-days": {
+   "bestaetigt": false,
+   "folgt": "with the inputs of the 30 days, by 7 December 2026",
+   "befehle": [
+    "git clone https://github.com/pulsehawk/methods && cd methods"
+   ]
   }
  }
 }

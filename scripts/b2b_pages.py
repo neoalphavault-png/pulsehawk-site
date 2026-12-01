@@ -38,6 +38,7 @@ SONNTAG 18.10.2026, ZCASH
 
 import datetime
 import html
+import hashlib
 import json
 import os
 import re
@@ -959,6 +960,114 @@ def woche_seite(d):
 
 
 
+
+FOLLOWUP_DATEI = "data/followup/zcash-nu7-30-days.json"
+FOLLOWUP_CSV = "reports/zcash-nu7-30-days.csv"
+
+
+def followup_seite(d, csv_sha):
+    """PH-UR-2026-002, Follow-up zu PH-UR-2026-001 nach 30 Tagen (Ben 25.11. und 1.12.2026).
+    Definitionen von v1.0, Fenster 30 x 24 h, alle Zahlen aus der Datei, die der
+    Rechenlauf schreibt. Kein v1.1, die Spezifikation bleibt unveraendert."""
+    import report_waechter as rw_
+    dt_ = datiert.dauer_text
+    m1, wa, li, w = d["m1"], d["waits"], d["listener"], d["window"]
+    fz = lambda a_, b_: datiert.fenster_text({"from_utc": a_.replace(" ", "T") + "Z", "to_utc": b_.replace(" ", "T") + "Z"})
+    s1 = lambda x: "%.1f s" % float(x)
+    def ab(x):
+        x = float(x)
+        return "%s s" % betrag(int(round(x))) if x < 60 else dt_(x)
+    entwurf = ('<p class="small"><b>Draft.</b> Numbers to %s UTC, block %s. The window closes on 6 December 2026 at 02:34:02 UTC, '
+               'and the final numbers follow after that.</p>' % (d["cutoff_utc"].replace("T", " ").replace("Z", ""), betrag(d["heads"]["tip"]))) if d.get("draft") else ""
+    zeilen_m1 = []
+    for name, k, mk in (("median", "p50", "p50_%s_model"), ("9 of 10 within", "p90", "p90_%s_model"), ("99 of 100 within", "p99", "p99_%s_model")):
+        zeilen_m1.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            name, s1(m1["%s_before" % k]), s1(m1[mk % "before"]), s1(m1["%s_after" % k]), s1(m1[mk % "after"])))
+    zeilen_m1.append('<tr><td>mean</td><td>%s</td><td>75 s target</td><td>%s</td><td>25 s target</td></tr>' % (s1(m1["mean_before"]), s1(m1["mean_after"])))
+    zeilen_m1.append('<tr><td>longest interval</td><td>%s</td><td></td><td>%s</td><td></td></tr>' % (ab(m1["longest_gap_before"]), ab(m1["longest_gap_after"])))
+    zeilen_m1.append('<tr><td>intervals over 5 times the target</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        betrag(int(m1["gaps_above_5x_target_before"])), m1["gaps_above_5x_target_before_model"],
+        betrag(int(m1["gaps_above_5x_target_after"])), m1["gaps_above_5x_target_after_model"]))
+    namen = {"1": "1 block", "3": "3 blocks", "6": "6 blocks", "130": "130 blocks"}
+    def wt(p):
+        return "".join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            namen[k], ab(wa[p][k]["counted"]["0.5"]), ab(wa[p][k]["computed"]["0.5"]), ab(wa[p][k]["counted"]["0.9"]),
+            ab(wa[p][k]["computed"]["0.9"]), ab(wa[p][k]["counted"]["0.99"]), ab(wa[p][k]["computed"]["0.99"])) for k in ("1", "3", "6", "130"))
+    kopf_w = ('<thead><tr><th scope="col">Wait for</th><th scope="col">usual, counted</th><th scope="col">usual, computed</th>'
+              '<th scope="col">9 of 10, counted</th><th scope="col">9 of 10, computed</th><th scope="col">99 of 100, counted</th>'
+              '<th scope="col">99 of 100, computed</th></tr></thead>')
+    n7, du = li["nu7"], li["dauer"]
+    ges_c = n7["after"]["chain_blocks_in_window"] + du["after"]["chain_blocks_in_window"]
+    ges_s = n7["after"]["stale"] + du["after"]["stale"]
+    def pct(s, c):
+        return "%.2f %%" % (100.0 * s / (s + c)) if (s + c) else "no blocks"
+    st_rows = "".join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % x for x in (
+        ("first series, before activation", fz(*n7["window"]).split(" to ")[0] + " to the activation", betrag(n7["before"]["chain_blocks_in_window"]), betrag(n7["before"]["stale"]), pct(n7["before"]["stale"], n7["before"]["chain_blocks_in_window"])),
+        ("first series, after activation", "the activation to " + fz(*n7["window"]).split(" to ")[1], betrag(n7["after"]["chain_blocks_in_window"]), betrag(n7["after"]["stale"]), pct(n7["after"]["stale"], n7["after"]["chain_blocks_in_window"])),
+        ("continuous series", fz(*du["window"]), betrag(du["after"]["chain_blocks_in_window"]), betrag(du["after"]["stale"]), pct(du["after"]["stale"], du["after"]["chain_blocks_in_window"])),
+        ("both series after activation", "as above, without the gap", betrag(ges_c), betrag(ges_s), pct(ges_s, ges_c))))
+    g = d["listener_gap"]
+    m5 = d["m5"]
+    probe4 = ("%s %%, %s of %s peers, %s" % ("%.1f" % (100.0 * m5["unter_min"] / m5["peers"]), m5["unter_min"], m5["peers"],
+              ("30 days after activation" if m5["ist_30_tage"] else "in our latest run, the run at 30 days follows")))
+    vor_h, nach_h = w["before"]["heights"], w["after"]["heights"]
+    return """
+<section id="window"><h2>Which window does this follow-up cover?</h2>
+%s<p>This is a follow-up to %s. It uses the definitions of specification v1.0 over a longer window, 30 times 24 hours before and after the header time of the activation block 3,543,405, 6 November 2026, 02:34:02 UTC. The windows are cut by height as in v1.0. Before activation that is blocks %s to %s, %s. After activation it is blocks %s to %s, %s.</p>
+<p>Every number names its window and carries a label, counted, computed or source. The raw values with file, commit and cutoff are in %s.</p>
+</section>
+<section id="m1"><h2>How did the block intervals change?</h2>
+<p>Block intervals from our own headers, by header time, counted, beside the values computed for exponential intervals at the 75 s and 25 s targets. We counted %s intervals before and %s after activation.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Interval</th><th scope="col">before, counted</th><th scope="col">before, computed</th><th scope="col">after, counted</th><th scope="col">after, computed</th></tr></thead><tbody>%s</tbody></table></div>
+</section>
+<section id="waits-after"><h2>How long did 1, 3, 6 and 130 confirmations take after activation?</h2>
+<p>The time from one block until 1, 3, 6 or 130 more blocks had followed it, by header time. Usual means the median. The computed values are for exponential intervals at the 25 s target. We list 130 confirmations as a number an exchange publishes for Zcash, source Bitpanda support page, read 23 November 2026.</p>
+<div class="tablewrap"><table>%s<tbody>%s</tbody></table></div>
+</section>
+<section id="waits-before"><h2>How long did they take in the 30 days before?</h2>
+<p>The same waits before activation, computed at the 75 s target. Sliding windows overlap, so their quantiles are not independent draws.</p>
+<div class="tablewrap"><table>%s<tbody>%s</tbody></table></div>
+</section>
+<section id="orphaned"><h2>How many blocks were orphaned?</h2>
+<p>Orphaned blocks at our one listener, counted, a lower bound, because a block that never reached us is not in the count. No listener ran from %s. The window before activation is short, %s blocks.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Series</th><th scope="col">Window</th><th scope="col">chain blocks</th><th scope="col">orphaned</th><th scope="col">share</th></tr></thead><tbody>%s</tbody></table></div>
+</section>
+<section id="m3-m4"><h2>Did the chain switch tips or split?</h2>
+<p>In the first 72 hours our watch counted 19 tip switches of depth 1, none deeper, and no chain split, as in %s. The watch closed on 9 November. Over the 30 days our listener saw %s orphaned branches, none deeper than %s block, counted.</p>
+</section>
+<section id="m5"><h2>Which protocol versions did peers report?</h2>
+<p>The share of peers below the minimum protocol 170190 at the handshake, counted. At activation it was 7.1 %% of 28 peers, after 24 hours 33.3 %% of 6, after 72 hours 25.0 %% of 8, as in %s. At our listener it was %s.</p>
+</section>
+<section id="m6-m7"><h2>How close were our forecast and our model?</h2>
+<p>The chain settled into the band around 25 s after %s, counted, the same value as in the first report. Over the 30 days %s of the hourly means stayed in the band. The activation block came at 02:34:02 UTC, 6 min 56 s before our forecast of 02:40:58 UTC and inside its band, computed. Our model for the median interval after activation was 17.3 s, and we counted %s.</p>
+</section>
+<section id="gaps"><h2>Where is our data incomplete?</h2>
+<p>Our headers have no missing height in either window. Our watch hung on 6 November from about 02:50 to 08:11 UTC and closed on 9 November at 08:34 UTC. No listener ran from %s. Each listener series has no gap inside it.</p>
+</section>
+<section id="not-shown"><h2>What does this follow-up not show?</h2>
+<p>It shows one vantage point and no node of our own. Header times are set by miners. It counts no transactions, fees, hashrate or miners, and it makes no recommendation for a number of confirmations. It takes no position on any later upgrade or on the Dev Fund.</p>
+<p class="unc">Measurement uncertainty. Header times are whole seconds set by the miners. Orphaned blocks are a lower bound from one listener. The listener probe counts connections, not distinct nodes. Computed values assume exponential intervals at the target.</p>
+<p>How we count is on %s, under %s, %s, %s and %s. The code is in %s at commit %s.</p>
+%s
+</section>
+%s
+""" % (entwurf, a("/reports/zcash-nu7", "PH-UR-2026-001"),
+       betrag(vor_h[0]), betrag(vor_h[1]), fz(w["before"]["from_utc"], w["before"]["to_utc"]),
+       betrag(nach_h[0]), betrag(nach_h[1]), fz(w["after"]["from_utc"], w["after"]["to_utc"]),
+       a("/" + FOLLOWUP_CSV, "the CSV") + " (sha256 <code>%s</code>)" % csv_sha[:16],
+       betrag(int(d["n"]["before"])), betrag(int(d["n"]["after"])), "".join(zeilen_m1),
+       kopf_w, wt("nach"), kopf_w, wt("vor"),
+       fz(g[0], g[1]), betrag(n7["before"]["chain_blocks_in_window"]), st_rows,
+       a("/reports/zcash-nu7", "PH-UR-2026-001"), betrag(n7["branches"] + du["branches"]), max(n7["max_depth"], du["max_depth"]),
+       a("/reports/zcash-nu7", "PH-UR-2026-001"), probe4,
+       dt_(float(m1["time_to_stable"])), "%s %%" % m1["share_in_band"], s1(m1["p50_after"]),
+       fz(g[0], g[1]),
+       a("/method", "our method page"), a("/method#ph-m-001", "PH-M-001"), a("/method#ph-m-002", "PH-M-002"),
+       a("/method#ph-m-003", "PH-M-003"), a("/method#ph-m-005", "PH-M-005"),
+       a("https://github.com/pulsehawk/methods", "github.com/pulsehawk/methods"), E(d["methods_commit"]),
+       rw_.verfahren_html(["PH-M-001", "PH-M-002", "PH-M-003", "PH-M-004", "PH-M-005", "PH-M-006"]),
+       rw_.reproduzieren_html(rw_.lies_reproduzieren("zcash-nu7-30-days")))
+
 def woche_seite2(d):
     """Wochenbericht ab Nummer 2 (Ben 23.11.2026): Zcash mit 99 von 100 und dem
     Anteil der Zebra-Verbindungen ab 7.1.0, Chipnet fuer die Woche mit 120
@@ -1700,6 +1809,25 @@ def seiten():
         faqs=[],
         schema=["ARTICLE:2026-10-16:%s" % KORR_STAND],
     ))
+
+    # PH-UR-2026-002, follow-up nach 30 tagen (Ben 1.12.2026)
+    if os.path.isfile(os.path.join(REPO, FOLLOWUP_DATEI)):
+        with open(os.path.join(REPO, FOLLOWUP_DATEI), encoding="utf-8") as fh:
+            fu = json.load(fh)
+        with open(os.path.join(REPO, FOLLOWUP_CSV), "rb") as fh:
+            fu_sha = hashlib.sha256(fh.read()).hexdigest()
+        S.append(dict(
+            datei="reports/zcash-nu7-30-days.html", pfad="/reports/zcash-nu7-30-days", og="standard", lastmod=fu["published"],
+            title="Zcash NU7 after 30 days, PH-UR-2026-002 | PulseHawk",
+            desc=("Zcash mainnet 30 days before and after NU7. Block intervals, waits for 1 to 130 confirmations, "
+                  "orphaned blocks and peers, counted beside computed."),
+            h1="Zcash NU7 after 30 days, follow-up report",
+            lead=("PulseHawk follow-up report PH-UR-2026-002 to PH-UR-2026-001, with the definitions of specification v1.0. "
+                  "We count Zcash mainnet over 30 days on each side of the NU7 (ZIP 259) activation, from our own headers and listener."),
+            body=followup_seite(fu, fu_sha),
+            faqs=[],
+            schema=["ARTICLE:%s:%s" % (fu["published"], fu["published"])],
+        ))
 
     # wochenberichte, zcash und bitcoin cash (Ben 20.11.2026), je datei in data/weekly eine seite
     for name in sorted(os.listdir(os.path.join(REPO, "data", "weekly"))):

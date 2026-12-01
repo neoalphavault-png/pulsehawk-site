@@ -1,0 +1,248 @@
+{
+ "id": "PH-UR-2026-002",
+ "follow_up_of": "PH-UR-2026-001",
+ "draft": true,
+ "published": "2026-12-07",
+ "cutoff_utc": "2026-11-30T17:09:16Z",
+ "heads": {
+  "commit": "af8a4ae1",
+  "tip": 3628230
+ },
+ "methods_commit": "d4c7de4",
+ "window": {
+  "before": {
+   "from_utc": "2026-10-07 02:37:02",
+   "to_utc": "2026-11-06 02:33:21",
+   "heights": [
+    3509008,
+    3543404
+   ]
+  },
+  "after": {
+   "from_utc": "2026-11-06 02:34:02",
+   "to_utc": "2026-11-30 17:08:27",
+   "heights": [
+    3543405,
+    3628230
+   ]
+  },
+  "planned_end_utc": "2026-12-06 02:34:02",
+  "planned_start_utc": "2026-10-07 02:34:02",
+  "complete": false
+ },
+ "m1": {
+  "target_before": "75",
+  "p50_before": "53.0",
+  "p50_before_model": "52.0",
+  "p90_before": "172.0",
+  "p90_before_model": "172.7",
+  "p99_before": "347.0",
+  "p99_before_model": "345.4",
+  "mean_before": "75.36",
+  "negative_before": "0",
+  "longest_gap_before": "930",
+  "gaps_above_5x_target_before": "234",
+  "gaps_above_5x_target_before_model": "231.8",
+  "target_after": "25",
+  "p50_after": "17.0",
+  "p50_after_model": "17.3",
+  "p90_after": "58.0",
+  "p90_after_model": "57.6",
+  "p99_after": "115.0",
+  "p99_after_model": "115.1",
+  "mean_after": "25.06",
+  "negative_after": "0",
+  "longest_gap_after": "268",
+  "gaps_above_5x_target_after": "566",
+  "gaps_above_5x_target_after_model": "571.6",
+  "time_to_stable": "13016",
+  "share_in_band": "97.9",
+  "activation_height": "3543405",
+  "first_block_header_time": "2026-11-06 02:34:02",
+  "first_block_first_seen": "missing",
+  "estimate": "2026-11-06 02:40:58",
+  "header_time_minus_estimate": "-416",
+  "in_band": "yes"
+ },
+ "n": {
+  "before": "34397",
+  "after": "84826"
+ },
+ "waits": {
+  "vor": {
+   "1": {
+    "counted": {
+     "0.5": 53.0,
+     "0.9": 172.0,
+     "0.99": 347.0
+    },
+    "computed": {
+     "0.5": 52.0,
+     "0.9": 172.7,
+     "0.99": 345.4
+    },
+    "n": 34397
+   },
+   "3": {
+    "counted": {
+     "0.5": 201.0,
+     "0.9": 400.0,
+     "0.99": 652.1
+    },
+    "computed": {
+     "0.5": 200.6,
+     "0.9": 399.2,
+     "0.99": 630.4
+    },
+    "n": 34395
+   },
+   "6": {
+    "counted": {
+     "0.5": 425.0,
+     "0.9": 700.0,
+     "0.99": 1031.0
+    },
+    "computed": {
+     "0.5": 425.3,
+     "0.9": 695.6,
+     "0.99": 983.1
+    },
+    "n": 34392
+   },
+   "130": {
+    "counted": {
+     "0.5": 9778.0,
+     "0.9": 10464.0,
+     "0.99": 11035.0
+    },
+    "computed": {
+     "0.5": 9725.0,
+     "0.9": 10860.7,
+     "0.99": 11848.9
+    },
+    "n": 34268
+   }
+  },
+  "nach": {
+   "1": {
+    "counted": {
+     "0.5": 17.0,
+     "0.9": 58.0,
+     "0.99": 115.0
+    },
+    "computed": {
+     "0.5": 17.3,
+     "0.9": 57.6,
+     "0.99": 115.1
+    },
+    "n": 84826
+   },
+   "3": {
+    "counted": {
+     "0.5": 67.0,
+     "0.9": 133.0,
+     "0.99": 210.0
+    },
+    "computed": {
+     "0.5": 66.9,
+     "0.9": 133.1,
+     "0.99": 210.1
+    },
+    "n": 84824
+   },
+   "6": {
+    "counted": {
+     "0.5": 142.0,
+     "0.9": 232.0,
+     "0.99": 327.0
+    },
+    "computed": {
+     "0.5": 141.8,
+     "0.9": 231.9,
+     "0.99": 327.7
+    },
+    "n": 84821
+   },
+   "130": {
+    "counted": {
+     "0.5": 3244.0,
+     "0.9": 3607.0,
+     "0.99": 3938.0
+    },
+    "computed": {
+     "0.5": 3241.7,
+     "0.9": 3620.2,
+     "0.99": 3949.6
+    },
+    "n": 84697
+   }
+  }
+ },
+ "listener": {
+  "nu7": {
+   "window": [
+    "2026-11-05 17:02:19",
+    "2026-11-08 15:30:05"
+   ],
+   "runs": 13,
+   "commit": "3ba17a67",
+   "gaps": [],
+   "before": {
+    "chain_blocks_in_window": 453,
+    "announced_seen": 453,
+    "stale": 0,
+    "stale_share_pct": 0.0
+   },
+   "after": {
+    "chain_blocks_in_window": 8609,
+    "announced_seen": 8602,
+    "stale": 52,
+    "stale_share_pct": 0.601
+   },
+   "without_header": 12,
+   "branches": 40,
+   "max_depth": 1
+  },
+  "dauer": {
+   "window": [
+    "2026-11-12 21:36:48",
+    "2026-11-30 14:02:55"
+   ],
+   "runs": 79,
+   "commit": "a87aaa7f",
+   "gaps": [],
+   "before": {
+    "chain_blocks_in_window": 0,
+    "announced_seen": 0,
+    "stale": 0,
+    "stale_share_pct": null
+   },
+   "after": {
+    "chain_blocks_in_window": 61121,
+    "announced_seen": 61112,
+    "stale": 241,
+    "stale_share_pct": 0.393
+   },
+   "without_header": 22,
+   "branches": 219,
+   "max_depth": 1
+  }
+ },
+ "listener_gap": [
+  "2026-11-08 15:30:05",
+  "2026-11-12 21:36:48",
+  367603
+ ],
+ "m5": {
+  "lauf_start": "2026-11-30T08:32:55Z",
+  "lauf_ende": "2026-11-30T14:02:55Z",
+  "ist_30_tage": false,
+  "peers": 25,
+  "unter_min": 0,
+  "ohne_version": 0,
+  "versionen": [
+   170190
+  ]
+ },
+ "csv_rows": 100
+}
