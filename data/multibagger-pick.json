@@ -1,27 +1,27 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "pick": {
-  "ticker": "MXL",
-  "name": "MaxLinear, Inc.",
-  "sector": "Information Technology",
-  "industry": "Semiconductors",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
-   "sp600"
+   "sp500"
   ],
-  "mult": 2.8793,
-  "pct": 187.9,
-  "from_1000": 2879,
-  "d": "2026-11-27",
-  "close": 44.83,
-  "d_1y": "2025-11-28",
-  "close_1y": 15.57,
-  "low": 15.57,
-  "high": 128.03,
-  "drawdown_pct": 0.0,
+  "mult": 9.7752,
+  "pct": 877.5,
+  "from_1000": 9775,
+  "d": "2026-11-30",
+  "close": 236.17,
+  "d_1y": "2025-12-01",
+  "close_1y": 24.16,
+  "low": 24.06,
+  "high": 269.0,
+  "drawdown_pct": -0.4,
   "verified": {
    "source": "tiingo",
-   "mult": 2.8793,
-   "diff_pct": 0
+   "mult": 9.8729,
+   "diff_pct": 1.0
   },
   "company_sentence": null,
   "wiki": null
@@ -33,17 +33,17 @@
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 6.6,
-   "d": "2026-11-27",
-   "d_1y": "2025-11-28"
+   "pct": 7.7,
+   "d": "2026-11-30",
+   "d_1y": "2025-12-01"
   },
   "gold": {
-   "pct": -13.8,
-   "d": "2026-11-27",
-   "d_1y": "2025-11-28"
+   "pct": -14.8,
+   "d": "2026-11-30",
+   "d_1y": "2025-12-01"
   }
  },
- "candidates_total": 27,
+ "candidates_total": 30,
  "top10": [
   {
    "ticker": "MRNA",
@@ -54,16 +54,16 @@
    "mult": 2.8793
   },
   {
+   "ticker": "IRDM",
+   "mult": 2.7938
+  },
+  {
    "ticker": "OKTA",
    "mult": 2.7563
   },
   {
-   "ticker": "IRDM",
-   "mult": 2.6902
-  },
-  {
    "ticker": "CBRL",
-   "mult": 2.6511
+   "mult": 2.679
   },
   {
    "ticker": "DELL",
@@ -71,26 +71,21 @@
   },
   {
    "ticker": "GKOS",
-   "mult": 2.4843
+   "mult": 2.5009
   },
   {
    "ticker": "RNG",
    "mult": 2.4374
   },
   {
-   "ticker": "SN",
-   "mult": 2.4288
-  },
-  {
    "ticker": "SEZL",
    "mult": 2.4133
-  }
- ],
- "rejected": [
+  },
   {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (9.97%)"
+   "ticker": "SN",
+   "mult": 2.3712
   }
  ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
