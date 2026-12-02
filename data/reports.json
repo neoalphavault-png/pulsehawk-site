@@ -30,13 +30,13 @@
    "subject": "follow-up to PH-UR-2026-001, NU7 (ZIP 259), 30 days on each side of block 3,543,405",
    "window": {
     "from_utc": "2026-10-07T02:37:02Z",
-    "to_utc": "2026-11-30T17:08:27Z"
+    "to_utc": "2026-12-02T00:01:17Z"
    },
    "published": "2026-12-07",
    "method_version": "1.0",
    "path": "/reports/zcash-nu7-30-days",
    "csv": "/reports/zcash-nu7-30-days.csv",
-   "csv_sha256": "2582c93f2f337c601fc4e494fda57653a687cd15e1df24293a008bee67163436",
+   "csv_sha256": "ed58cafb8c9009d92546e59d99754b6c12107bbb052e7f65edcc527510108bdb",
    "follow_up_of": "PH-UR-2026-001"
   }
  ]

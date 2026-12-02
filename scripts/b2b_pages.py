@@ -69,7 +69,7 @@ ZCASH_CSV_SHA256 = "c1cda3d79a470f5a8e508ebb8ba633dd4f3499eec79b5ecbba96b446dea6
 # (Ben, 11.11.2026), nicht mehr auf die fallseite
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import datiert  # noqa: E402
-SAMPLE_URL = datiert.neuester_report()["path"]
+SAMPLE_URL = datiert.aufmacher_report()["path"]  # ohne follow-ups (Ben 2.12.2026)
 
 STAND = "2026-10-16"          # stand der texte, fuer dateModified und sitemap
 METHODE = "Method version 1, 16 October 2026"
@@ -977,8 +977,8 @@ def followup_seite(d, csv_sha):
     def ab(x):
         x = float(x)
         return "%s s" % betrag(int(round(x))) if x < 60 else dt_(x)
-    entwurf = ('<p class="small"><b>Draft.</b> Numbers to %s UTC, block %s. The window closes on 6 December 2026 at 02:34:02 UTC, '
-               'and the final numbers follow after that.</p>' % (d["cutoff_utc"].replace("T", " ").replace("Z", ""), betrag(d["heads"]["tip"]))) if d.get("draft") else ""
+    entwurf = ('<p class="small">Interim numbers to %s UTC, block %s. The window closes on 6 December 2026 at 02:34:02 UTC.</p>'
+               % (d["cutoff_utc"].replace("T", " ").replace("Z", ""), betrag(d["heads"]["tip"]))) if d.get("draft") else ""
     zeilen_m1 = []
     for name, k, mk in (("median", "p50", "p50_%s_model"), ("9 of 10 within", "p90", "p90_%s_model"), ("99 of 100 within", "p99", "p99_%s_model")):
         zeilen_m1.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
@@ -1009,7 +1009,9 @@ def followup_seite(d, csv_sha):
     g = d["listener_gap"]
     m5 = d["m5"]
     probe4 = ("%s %%, %s of %s peers, %s" % ("%.1f" % (100.0 * m5["unter_min"] / m5["peers"]), m5["unter_min"], m5["peers"],
-              ("30 days after activation" if m5["ist_30_tage"] else "in our latest run, the run at 30 days follows")))
+              ("at the handshakes in the hour around 6 December 2026, 02:34 UTC, 30 days after activation" if m5["ist_30_tage"]
+               else "at the handshakes of our latest run, %s" % fz(m5["fenster"][0].replace("T", " ").replace("Z", ""),
+                                                                    m5["fenster"][1].replace("T", " ").replace("Z", "")))))
     vor_h, nach_h = w["before"]["heights"], w["after"]["heights"]
     return """
 <section id="window"><h2>Which window does this follow-up cover?</h2>
@@ -1065,7 +1067,7 @@ def followup_seite(d, csv_sha):
        a("/method", "our method page"), a("/method#ph-m-001", "PH-M-001"), a("/method#ph-m-002", "PH-M-002"),
        a("/method#ph-m-003", "PH-M-003"), a("/method#ph-m-005", "PH-M-005"),
        a("https://github.com/pulsehawk/methods", "github.com/pulsehawk/methods"), E(d["methods_commit"]),
-       rw_.verfahren_html(["PH-M-001", "PH-M-002", "PH-M-003", "PH-M-004", "PH-M-005", "PH-M-006"]),
+       rw_.verfahren_html(["PH-M-001", "PH-M-002", "PH-M-003", "PH-M-005", "PH-M-006"]),
        rw_.reproduzieren_html(rw_.lies_reproduzieren("zcash-nu7-30-days")))
 
 def woche_seite2(d):
@@ -1455,7 +1457,7 @@ def seiten():
     # aus data/reports.json, data/track-record.json, data/measurements.json und
     # data/citations.json. Keine zahl der datierten schicht steht hier im code.
     datiert.oder_abbruch()
-    rep_neu = datiert.neuester_report()
+    rep_neu = datiert.aufmacher_report()  # startseite zeigt den vollstaendigen report (Ben 2.12.2026)
     mess = datiert.lade(datiert.MESSUNGEN)["measurements"]
     track = datiert.lade(datiert.TRACK)
     gebaut = datiert.heute()

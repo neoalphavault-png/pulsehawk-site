@@ -230,6 +230,12 @@ def neuester_report(repo=REPO):
     return max(lade(REPORTS, repo)["reports"], key=lambda r: r["published"])
 
 
+def aufmacher_report(repo=REPO):
+    """der neueste vollstaendige report fuer startseite und "See a sample report",
+    ohne follow-ups (Ben, 2.12.2026). Die frische zaehlt weiter jeden report."""
+    return max((r for r in lade(REPORTS, repo)["reports"] if not r.get("follow_up_of")), key=lambda r: r["published"])
+
+
 def stand(label, fenster=None, published=None, checked=None):
     """die sichtbare stand-zeile, ohne sie gilt eine zahl als fehler."""
     teile = []
