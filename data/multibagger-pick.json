@@ -1,5 +1,5 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-03",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -8,58 +8,58 @@
   "indices": [
    "sp500"
   ],
-  "mult": 9.7752,
-  "pct": 877.5,
-  "from_1000": 9775,
-  "d": "2026-11-30",
-  "close": 236.17,
-  "d_1y": "2025-12-01",
-  "close_1y": 24.16,
+  "mult": 10.5017,
+  "pct": 950.2,
+  "from_1000": 10502,
+  "d": "2026-12-02",
+  "close": 252.67,
+  "d_1y": "2025-12-02",
+  "close_1y": 24.06,
   "low": 24.06,
   "high": 269.0,
-  "drawdown_pct": -0.4,
+  "drawdown_pct": 0.0,
   "verified": {
    "source": "tiingo",
-   "mult": 9.8729,
-   "diff_pct": 1.0
+   "mult": 10.5017,
+   "diff_pct": 0
   },
   "company_sentence": null,
   "wiki": null
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 8,
-  "sp500_tripled": 2
+  "sp500_doubled": 11,
+  "sp500_tripled": 3
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 7.7,
-   "d": "2026-11-30",
+   "pct": 8.6,
+   "d": "2026-12-01",
    "d_1y": "2025-12-01"
   },
   "gold": {
-   "pct": -14.8,
-   "d": "2026-11-30",
+   "pct": -15.2,
+   "d": "2026-12-01",
    "d_1y": "2025-12-01"
   }
  },
- "candidates_total": 30,
+ "candidates_total": 36,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 9.7752
+   "mult": 10.5017
   },
   {
    "ticker": "MXL",
-   "mult": 2.8793
+   "mult": 2.9259
   },
   {
    "ticker": "IRDM",
    "mult": 2.7938
   },
   {
-   "ticker": "OKTA",
-   "mult": 2.7563
+   "ticker": "XNCR",
+   "mult": 2.6817
   },
   {
    "ticker": "CBRL",
@@ -67,23 +67,23 @@
   },
   {
    "ticker": "DELL",
-   "mult": 2.5278
+   "mult": 2.6271
   },
   {
-   "ticker": "GKOS",
-   "mult": 2.5009
-  },
-  {
-   "ticker": "RNG",
-   "mult": 2.4374
+   "ticker": "VSTS",
+   "mult": 2.6196
   },
   {
    "ticker": "SEZL",
-   "mult": 2.4133
+   "mult": 2.5889
   },
   {
-   "ticker": "SN",
-   "mult": 2.3712
+   "ticker": "OKTA",
+   "mult": 2.5692
+  },
+  {
+   "ticker": "RNG",
+   "mult": 2.5146
   }
  ],
  "rejected": [],
