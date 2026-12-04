@@ -474,6 +474,10 @@ def body(kopf, w, csv_text):
     teile = ['<section id="in-short" class="facts"><h2>The report in short</h2><dl>%s</dl></section>' % fakten]
     if kopf.get("hinweis"):
         teile.append("<p>%s</p>" % E(kopf["hinweis"]))
+    # follow-ups zu diesem report (Ben 2.12.2026): verlinkt von hier aus
+    for fu in kopf.get("follow_ups") or []:
+        teile.append('<p class="followup">Follow-up report %s, %s, with the same definitions over %s.</p>'
+                     % (E(fu["id"]), '<a href="%s">%s</a>' % (E(fu["path"], quote=True), E(fu["title"])), E(fu["window"])))
     # einschraenkungen der messung, wortgleich mit dem README der daten in
     # pulsehawk/methods (Ben, 9.11.2026); je kennzahl ein verweis darauf
     hinweise = kopf.get("hinweise") or []

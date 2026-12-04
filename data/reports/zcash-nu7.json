@@ -254,5 +254,13 @@
  "kettenspaltung": {
   "min_peers": 2,
   "min_tiefe": 2
- }
+ },
+ "follow_ups": [
+  {
+   "id": "PH-UR-2026-002",
+   "path": "/reports/zcash-nu7-30-days",
+   "title": "Zcash NU7 (ZIP 259) after 30 days",
+   "window": "30 days on each side of the activation block"
+  }
+ ]
 }
