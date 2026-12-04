@@ -1,49 +1,24 @@
 {
- "date": "2026-12-03",
- "pick": {
-  "ticker": "MRNA",
-  "name": "Moderna",
-  "sector": "Health Care",
-  "industry": "Biotechnology",
-  "indices": [
-   "sp500"
-  ],
-  "mult": 10.5017,
-  "pct": 950.2,
-  "from_1000": 10502,
-  "d": "2026-12-02",
-  "close": 252.67,
-  "d_1y": "2025-12-02",
-  "close_1y": 24.06,
-  "low": 24.06,
-  "high": 269.0,
-  "drawdown_pct": 0.0,
-  "verified": {
-   "source": "tiingo",
-   "mult": 10.5017,
-   "diff_pct": 0
-  },
-  "company_sentence": null,
-  "wiki": null
- },
+ "date": "2026-12-04",
+ "pick": null,
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 11,
+  "sp500_doubled": 13,
   "sp500_tripled": 3
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 8.6,
-   "d": "2026-12-01",
-   "d_1y": "2025-12-01"
+   "pct": 8.4,
+   "d": "2026-12-02",
+   "d_1y": "2025-12-02"
   },
   "gold": {
-   "pct": -15.2,
-   "d": "2026-12-01",
-   "d_1y": "2025-12-01"
+   "pct": -13.4,
+   "d": "2026-12-02",
+   "d_1y": "2025-12-02"
   }
  },
- "candidates_total": 36,
+ "candidates_total": 38,
  "top10": [
   {
    "ticker": "MRNA",
@@ -62,10 +37,6 @@
    "mult": 2.6817
   },
   {
-   "ticker": "CBRL",
-   "mult": 2.679
-  },
-  {
    "ticker": "DELL",
    "mult": 2.6271
   },
@@ -82,10 +53,35 @@
    "mult": 2.5692
   },
   {
+   "ticker": "ACHC",
+   "mult": 2.5317
+  },
+  {
    "ticker": "RNG",
    "mult": 2.5146
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "ticker": "MRNA",
+   "reason": "quellen weichen ab (6.99%)"
+  },
+  {
+   "ticker": "MXL",
+   "reason": "quellen weichen ab (2.27%)"
+  },
+  {
+   "ticker": "IRDM",
+   "reason": "quellen weichen ab (2.73%)"
+  },
+  {
+   "ticker": "XNCR",
+   "reason": "quellen weichen ab (11.81%)"
+  },
+  {
+   "ticker": "DELL",
+   "reason": "quellen weichen ab (7.16%)"
+  }
+ ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
