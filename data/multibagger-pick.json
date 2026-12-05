@@ -1,6 +1,31 @@
 {
- "date": "2026-12-04",
- "pick": null,
+ "date": "2026-12-05",
+ "pick": {
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
+  "indices": [
+   "sp500"
+  ],
+  "mult": 9.9388,
+  "pct": 893.9,
+  "from_1000": 9939,
+  "d": "2026-12-04",
+  "close": 253.34,
+  "d_1y": "2025-12-04",
+  "close_1y": 25.49,
+  "low": 25.49,
+  "high": 269.0,
+  "drawdown_pct": 0.0,
+  "verified": {
+   "source": "tiingo",
+   "mult": 9.9388,
+   "diff_pct": 0
+  },
+  "company_sentence": null,
+  "wiki": null
+ },
  "base_rate": {
   "sp500_scanned": 498,
   "sp500_doubled": 13,
@@ -8,49 +33,37 @@
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 8.4,
-   "d": "2026-12-02",
-   "d_1y": "2025-12-02"
+   "pct": 6.4,
+   "d": "2026-12-04",
+   "d_1y": "2025-12-04"
   },
   "gold": {
-   "pct": -13.4,
-   "d": "2026-12-02",
-   "d_1y": "2025-12-02"
+   "pct": -10.4,
+   "d": "2026-12-04",
+   "d_1y": "2025-12-04"
   }
  },
- "candidates_total": 38,
+ "candidates_total": 37,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 10.5017
-  },
-  {
-   "ticker": "MXL",
-   "mult": 2.9259
-  },
-  {
-   "ticker": "IRDM",
-   "mult": 2.7938
-  },
-  {
-   "ticker": "XNCR",
-   "mult": 2.6817
-  },
-  {
-   "ticker": "DELL",
-   "mult": 2.6271
-  },
-  {
-   "ticker": "VSTS",
-   "mult": 2.6196
-  },
-  {
-   "ticker": "SEZL",
-   "mult": 2.5889
+   "mult": 9.9388
   },
   {
    "ticker": "OKTA",
-   "mult": 2.5692
+   "mult": 2.659
+  },
+  {
+   "ticker": "IRDM",
+   "mult": 2.6066
+  },
+  {
+   "ticker": "DELL",
+   "mult": 2.5554
+  },
+  {
+   "ticker": "MXL",
+   "mult": 2.5341
   },
   {
    "ticker": "ACHC",
@@ -58,30 +71,21 @@
   },
   {
    "ticker": "RNG",
-   "mult": 2.5146
+   "mult": 2.5289
+  },
+  {
+   "ticker": "VSTS",
+   "mult": 2.5198
+  },
+  {
+   "ticker": "CBRL",
+   "mult": 2.5038
+  },
+  {
+   "ticker": "GKOS",
+   "mult": 2.4548
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (6.99%)"
-  },
-  {
-   "ticker": "MXL",
-   "reason": "quellen weichen ab (2.27%)"
-  },
-  {
-   "ticker": "IRDM",
-   "reason": "quellen weichen ab (2.73%)"
-  },
-  {
-   "ticker": "XNCR",
-   "reason": "quellen weichen ab (11.81%)"
-  },
-  {
-   "ticker": "DELL",
-   "reason": "quellen weichen ab (7.16%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
