@@ -1,0 +1,135 @@
+{
+ "number": 3,
+ "published": "2026-12-06",
+ "format": 2,
+ "zcash": {
+  "window": {
+   "from_utc": "2026-11-27T05:31:38Z",
+   "to_utc": "2026-12-05T05:33:14Z"
+  },
+  "heights": [
+   3616222,
+   3643851
+  ],
+  "intervals": 27630,
+  "median_s": 17.0,
+  "mean_s": 25.02,
+  "over_75_pct": 4.81,
+  "wait": {
+   "1": {
+    "median_s": 17.0,
+    "p90_s": 57.0,
+    "p99_s": 114.0
+   },
+   "3": {
+    "median_s": 67.0,
+    "p90_s": 134.0,
+    "p99_s": 208.0
+   },
+   "6": {
+    "median_s": 142.0,
+    "p90_s": 231.0,
+    "p99_s": 325.0
+   }
+  },
+  "ideal": {
+   "1": {
+    "median_s": 17.3,
+    "p90_s": 57.6,
+    "p99_s": 115.1
+   },
+   "3": {
+    "median_s": 66.9,
+    "p90_s": 133.1,
+    "p99_s": 210.1
+   },
+   "6": {
+    "median_s": 141.8,
+    "p90_s": 231.9,
+    "p99_s": 327.7
+   }
+  },
+  "listener_window": {
+   "from_utc": "2026-11-27T05:20:54Z",
+   "to_utc": "2026-12-05T01:28:47Z"
+  },
+  "chain_blocks": 27064,
+  "orphaned": 92,
+  "orphaned_without_header": 5,
+  "max_depth": 1,
+  "gaps": [],
+  "overlap_s": 466,
+  "zebra": {
+   "runs": 35,
+   "connections": 824,
+   "at_least_7_1_0": 678,
+   "pct": 82.3,
+   "run_min_pct": 52.9,
+   "run_max_pct": 100.0
+  }
+ },
+ "bch": {
+  "activation_height": 332451,
+  "window": {
+   "from_utc": "2026-11-27T05:31:27Z",
+   "to_utc": "2026-12-05T05:31:15Z"
+  },
+  "heights": [
+   349140,
+   361054
+  ],
+  "intervals": 11915,
+  "median_s": 48,
+  "mean_s": 58.01,
+  "diff1_pct": 19.8,
+  "listener_window": {
+   "from_utc": "2026-11-27T05:37:38Z",
+   "to_utc": "2026-12-05T01:46:52Z"
+  },
+  "listener_heights": [
+   349142,
+   360818
+  ],
+  "wait": {
+   "1": {
+    "median_s": 49.3,
+    "p90_s": 121.1,
+    "p99_s": 140.2,
+    "header_median_s": 48.0
+   },
+   "3": {
+    "median_s": 171.2,
+    "p90_s": 274.3,
+    "p99_s": 363.9,
+    "header_median_s": 171.0
+   },
+   "6": {
+    "median_s": 348.5,
+    "p90_s": 491.3,
+    "p99_s": 623.7,
+    "header_median_s": 349.0
+   },
+   "12": {
+    "median_s": 704.4,
+    "p90_s": 900.4,
+    "p99_s": 1086.3,
+    "header_median_s": 703.0
+   },
+   "120": {
+    "median_s": 7140.3,
+    "p90_s": 7646.6,
+    "p99_s": 8292.8,
+    "header_median_s": 7142.0
+   }
+  },
+  "computed_60s": {
+   "1": 41.6,
+   "3": 160.4,
+   "6": 340.2,
+   "12": 700.1,
+   "120": 7180.0
+  },
+  "gaps": [],
+  "gap_note": ""
+ }
+}
