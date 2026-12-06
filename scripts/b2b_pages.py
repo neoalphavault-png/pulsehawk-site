@@ -1714,8 +1714,11 @@ def seiten():
         S.append(dict(
             datei="weekly/%s.html" % tag, pfad="/weekly/%s" % tag, og="standard", lastmod=woche["published"],
             title="Weekly report %d, Zcash and Bitcoin Cash | PulseHawk" % woche["number"],
+            # ohne mainnet-daten nennt die beschreibung kein mainnet (Ben 6.12.2026)
             desc=(("Zcash orphaned blocks and confirmation waits, Bitcoin Cash chipnet waits up to 120 blocks, "
-                   "and mainnet waits counted beside computed, every gap named.") if neu2 else
+                   "and mainnet waits counted beside computed, every gap named.") if neu2 and woche.get("bch_mainnet") else
+                  ("Zcash orphaned blocks, confirmation waits and Zebra versions, Bitcoin Cash chipnet waits up to 120 "
+                   "blocks, counted by our listeners, every gap named.") if neu2 else
                   ("Zcash orphaned blocks and block intervals, Bitcoin Cash chipnet waits for 1, 3, 6 and 12 "
                    "confirmations, counted by our listeners, with every gap named.")),
             h1="Weekly report %d, Zcash and Bitcoin Cash" % woche["number"],
