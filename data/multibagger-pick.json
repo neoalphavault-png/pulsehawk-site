@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -28,7 +28,7 @@
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 13,
+  "sp500_doubled": 12,
   "sp500_tripled": 3
  },
  "benchmarks": {
@@ -43,7 +43,7 @@
    "d_1y": "2025-12-04"
   }
  },
- "candidates_total": 37,
+ "candidates_total": 36,
  "top10": [
   {
    "ticker": "MRNA",
@@ -52,6 +52,14 @@
   {
    "ticker": "OKTA",
    "mult": 2.659
+  },
+  {
+   "ticker": "CBRL",
+   "mult": 2.6438
+  },
+  {
+   "ticker": "ACHC",
+   "mult": 2.6134
   },
   {
    "ticker": "IRDM",
@@ -66,10 +74,6 @@
    "mult": 2.5341
   },
   {
-   "ticker": "ACHC",
-   "mult": 2.5317
-  },
-  {
    "ticker": "RNG",
    "mult": 2.5289
   },
@@ -78,12 +82,8 @@
    "mult": 2.5198
   },
   {
-   "ticker": "CBRL",
-   "mult": 2.5038
-  },
-  {
-   "ticker": "GKOS",
-   "mult": 2.4548
+   "ticker": "SN",
+   "mult": 2.47
   }
  ],
  "rejected": [],
