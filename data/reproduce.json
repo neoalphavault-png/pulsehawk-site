@@ -22,10 +22,11 @@
    ]
   },
   "zcash-nu7-30-days": {
-   "bestaetigt": false,
-   "folgt": "with the inputs of the 30 days, by 7 December 2026",
+   "bestaetigt": true,
    "befehle": [
-    "git clone https://github.com/pulsehawk/methods && cd methods"
+    "git clone https://github.com/pulsehawk/methods && cd methods",
+    "python3 upgrade_report/report_v1.py --config data/zcash-mainnet-nu7-30d/config.json --heads data/zcash-mainnet-nu7-30d/heads.csv.gz --out out",
+    "cd out && sha256sum -c ../data/zcash-mainnet-nu7-30d/expected/report-v1-zcash-mainnet-nu7.sha256"
    ]
   }
  }

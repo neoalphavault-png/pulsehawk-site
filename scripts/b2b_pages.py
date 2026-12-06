@@ -1008,7 +1008,11 @@ def followup_seite(d, csv_sha):
         ("both series after activation", "as above, without the gap", betrag(ges_c), betrag(ges_s), pct(ges_s, ges_c))))
     g = d["listener_gap"]
     m5 = d["m5"]
-    probe4 = ("%s %%, %s of %s peers, %s" % ("%.1f" % (100.0 * m5["unter_min"] / m5["peers"]), m5["unter_min"], m5["peers"],
+    ge = d.get("listener_gap_end")
+    if m5.get("keine_probe"):
+        probe4 = None
+    else:
+      probe4 = ("%s %%, %s of %s peers, %s" % ("%.1f" % (100.0 * m5["unter_min"] / m5["peers"]), m5["unter_min"], m5["peers"],
               ("at the handshakes in the hour around 6 December 2026, 02:34 UTC, 30 days after activation" if m5["ist_30_tage"]
                else "at the handshakes of our latest run, %s" % fz(m5["fenster"][0].replace("T", " ").replace("Z", ""),
                                                                     m5["fenster"][1].replace("T", " ").replace("Z", "")))))
@@ -1035,16 +1039,16 @@ def followup_seite(d, csv_sha):
 <div class="tablewrap"><table><thead><tr><th scope="col">Series</th><th scope="col">Window</th><th scope="col">chain blocks</th><th scope="col">orphaned</th><th scope="col">share</th></tr></thead><tbody>%s</tbody></table></div>
 </section>
 <section id="m3-m4"><h2>Did the chain switch tips or split?</h2>
-<p>In the first 72 hours our watch counted 19 tip switches of depth 1, none deeper, and no chain split, as in %s. The watch closed on 9 November. Over the 30 days our listener saw %s orphaned branches, none deeper than %s block, counted.</p>
+<p>In the first 72 hours our watch counted 19 tip switches of depth 1, none deeper, and no chain split, as in %s. The watch closed on 9 November. In its two series our listener saw %s orphaned branches, none deeper than %s block, counted, with the gaps named below.</p>
 </section>
 <section id="m5"><h2>Which protocol versions did peers report?</h2>
-<p>The share of peers below the minimum protocol 170190 at the handshake, counted. At activation it was 7.1 %% of 28 peers, after 24 hours 33.3 %% of 6, after 72 hours 25.0 %% of 8, as in %s. At our listener it was %s.</p>
+<p>The share of peers below the minimum protocol 170190 at the handshake, counted. At activation it was 7.1 %% of 28 peers, after 24 hours 33.3 %% of 6, after 72 hours 25.0 %% of 8, as in %s. %s</p>
 </section>
 <section id="m6-m7"><h2>How close were our forecast and our model?</h2>
 <p>The chain settled into the band around 25 s after %s, counted, the same value as in the first report. Over the 30 days %s of the hourly means stayed in the band. The activation block came at 02:34:02 UTC, 6 min 56 s before our forecast of 02:40:58 UTC and inside its band, computed. Our model for the median interval after activation was 17.3 s, and we counted %s.</p>
 </section>
 <section id="gaps"><h2>Where is our data incomplete?</h2>
-<p>Our headers have no missing height in either window. Our watch hung on 6 November from about 02:50 to 08:11 UTC and closed on 9 November at 08:34 UTC. No listener ran from %s. Each listener series has no gap inside it.</p>
+<p>Our headers have no missing height in either window. Our watch hung on 6 November from about 02:50 to 08:11 UTC and closed on 9 November at 08:34 UTC. No listener ran from %s. Each listener series has no gap inside it.%s</p>
 </section>
 <section id="not-shown"><h2>What does this follow-up not show?</h2>
 <p>It shows one vantage point and no node of our own. Header times are set by miners. It counts no transactions, fees, hashrate or miners, and it makes no recommendation for a number of confirmations. It takes no position on any later upgrade or on the Dev Fund.</p>
@@ -1061,9 +1065,13 @@ def followup_seite(d, csv_sha):
        kopf_w, wt("nach"), kopf_w, wt("vor"),
        fz(g[0], g[1]), betrag(n7["before"]["chain_blocks_in_window"]), st_rows,
        a("/reports/zcash-nu7", "PH-UR-2026-001"), betrag(n7["branches"] + du["branches"]), max(n7["max_depth"], du["max_depth"]),
-       a("/reports/zcash-nu7", "PH-UR-2026-001"), probe4,
+       a("/reports/zcash-nu7", "PH-UR-2026-001"),
+       ("At our listener it was %s." % probe4) if probe4 else
+       "There is no probe at 30 days. Our listener did not run in the hour around 6 December 2026, 02:34 UTC, see the gaps below.",
        dt_(float(m1["time_to_stable"])), "%s %%" % m1["share_in_band"], s1(m1["p50_after"]),
        fz(g[0], g[1]),
+       (" The continuous series ends on %s. Its next run was cancelled before it saved its data, so we have no listener data from then to the end of the window, %s." % (
+           fz(ge[0], ge[1]).split(" to ")[0], dt_(ge[2]))) if ge else "",
        a("/method", "our method page"), a("/method#ph-m-001", "PH-M-001"), a("/method#ph-m-002", "PH-M-002"),
        a("/method#ph-m-003", "PH-M-003"), a("/method#ph-m-005", "PH-M-005"),
        a("https://github.com/pulsehawk/methods", "github.com/pulsehawk/methods"), E(d["methods_commit"]),
