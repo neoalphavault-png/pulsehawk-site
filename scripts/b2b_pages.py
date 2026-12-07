@@ -1084,7 +1084,7 @@ def woche_seite2(d):
     Bloecken, BCH-Mainnet gezaehlt neben gerechnet. Alle Zahlen aus der
     Datei, die der Rechenlauf aus unseren Datenbranches schreibt."""
     dt_ = datiert.dauer_text
-    zc, bc, bm = d["zcash"], d["bch"], d["bch_mainnet"]
+    zc, bc, bm = d["zcash"], d["bch"], d.get("bch_mainnet")
     fz = datiert.fenster_text
     def luecken(g):
         if not g:
@@ -1102,12 +1102,18 @@ def woche_seite2(d):
     mt = "".join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
                  % (namen[k], dt_(r["counted"]["0.5"]), dt_(r["computed"]["0.5"]), dt_(r["counted"]["0.9"]),
                     dt_(r["computed"]["0.9"]), dt_(r["counted"]["0.99"]), dt_(r["computed"]["0.99"]))
-                 for k, r in ((k, bm["rows"][k]) for k in ("1", "3", "6")))
+                 for k, r in ((k, bm["rows"][k]) for k in ("1", "3", "6"))) if bm else ""
+    # ohne neue mainnet-zaehlung entfaellt der abschnitt (Ben 1.12.2026: #348 bleibt einmalig)
+    mainnet = ("""<section id="bch-mainnet"><h2>How long does Bitcoin Cash mainnet take for 1, 3 and 6 confirmations?</h2>
+<p>We counted %s intervals from our own mainnet headers over %s, by header time, and set them beside the values computed for the 600 s target.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Wait for</th><th scope="col">usual, counted</th><th scope="col">usual, computed</th><th scope="col">9 of 10, counted</th><th scope="col">9 of 10, computed</th><th scope="col">99 of 100, counted</th><th scope="col">99 of 100, computed</th></tr></thead><tbody>%s</tbody></table></div>
+</section>
+""" % (betrag(bm["intervals"]), fz(bm["window"]), mt)) if bm else ""
     rate = 100.0 * zc["orphaned"] / (zc["chain_blocks"] + zc["orphaned"])
     zb = zc["zebra"]
     tiefe = "none was deeper than 1 block" if zc["max_depth"] <= 1 else "the deepest branch had %s blocks" % zc["max_depth"]
-    uberlapp = (" The first run of this week started %s before the last run of weekly report 1 ended, so a few blocks may be in both reports."
-                % dt_(zc["overlap_s"])) if zc["overlap_s"] else ""
+    uberlapp = (" The first run of this week started %s before the last run of weekly report %d ended, so a few blocks may be in both reports."
+                % (dt_(zc["overlap_s"]), d["number"] - 1)) if zc["overlap_s"] else ""
     return """
 <section id="zcash"><h2>How did Zcash mainnet run this week?</h2>
 <p>We counted %s chain blocks and %s orphaned blocks, %s, at our one listener over %s. That is a lower bound, because a block that never reached us is not in the count. Of the orphaned blocks, %s came without a header, and %s.%s</p>
@@ -1127,11 +1133,7 @@ def woche_seite2(d):
 <p>The waits come from the time our listener first saw each block, over %s, blocks %s to %s. Header time is given beside them, and the last column is computed for exponential intervals at the 60 s target.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Wait for</th><th scope="col">usual</th><th scope="col">9 of 10 within</th><th scope="col">99 of 100 within</th><th scope="col">by header time, usual</th><th scope="col">ideal 60 s chain, usual</th></tr></thead><tbody>%s</tbody></table></div>
 </section>
-<section id="bch-mainnet"><h2>How long does Bitcoin Cash mainnet take for 1, 3 and 6 confirmations?</h2>
-<p>We counted %s intervals from our own mainnet headers over %s, by header time, and set them beside the values computed for the 600 s target.</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Wait for</th><th scope="col">usual, counted</th><th scope="col">usual, computed</th><th scope="col">9 of 10, counted</th><th scope="col">9 of 10, computed</th><th scope="col">99 of 100, counted</th><th scope="col">99 of 100, computed</th></tr></thead><tbody>%s</tbody></table></div>
-</section>
-<section id="gaps"><h2>Where is our data incomplete?</h2>
+%s<section id="gaps"><h2>Where is our data incomplete?</h2>
 <p>Gaps in the Zcash listener, %s. Gaps in the chipnet listener, %s.%s Both listeners run in the cloud, on one network path each.</p>
 <p>How we count is on %s, under %s.</p>
 </section>
@@ -1144,7 +1146,7 @@ def woche_seite2(d):
        fz(bc["window"]), betrag(bc["intervals"]), betrag(bc["heights"][0]), betrag(bc["heights"][1]),
        dt_(bc["median_s"]), "%.2f s" % bc["mean_s"], "%.1f %%" % bc["diff1_pct"],
        fz(bc["listener_window"]), betrag(bc["listener_heights"][0]), betrag(bc["listener_heights"][1]), bt,
-       betrag(bm["intervals"]), fz(bm["window"]), mt,
+       mainnet,
        luecken(zc["gaps"]), luecken(bc["gaps"]), (" " + E(bc["gap_note"])) if bc.get("gap_note") else "",
        a("/method", "our method page"), a("/method#ph-m-001", "PH-M-001"))
 
@@ -1850,8 +1852,11 @@ def seiten():
         S.append(dict(
             datei="weekly/%s.html" % tag, pfad="/weekly/%s" % tag, og="standard", lastmod=woche["published"],
             title="Weekly report %d, Zcash and Bitcoin Cash | PulseHawk" % woche["number"],
+            # ohne mainnet-daten nennt die beschreibung kein mainnet (Ben 6.12.2026)
             desc=(("Zcash orphaned blocks and confirmation waits, Bitcoin Cash chipnet waits up to 120 blocks, "
-                   "and mainnet waits counted beside computed, every gap named.") if neu2 else
+                   "and mainnet waits counted beside computed, every gap named.") if neu2 and woche.get("bch_mainnet") else
+                  ("Zcash orphaned blocks, confirmation waits and Zebra versions, Bitcoin Cash chipnet waits up to 120 "
+                   "blocks, counted by our listeners, every gap named.") if neu2 else
                   ("Zcash orphaned blocks and block intervals, Bitcoin Cash chipnet waits for 1, 3, 6 and 12 "
                    "confirmations, counted by our listeners, with every gap named.")),
             h1="Weekly report %d, Zcash and Bitcoin Cash" % woche["number"],
