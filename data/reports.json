@@ -22,6 +22,22 @@
     "what": "median block interval after activation",
     "model_what": "for an ideal 25 s chain"
    }
+  },
+  {
+   "id": "PH-UR-2026-002",
+   "network": "Zcash mainnet",
+   "title": "Zcash NU7 after 30 days, follow-up report",
+   "subject": "follow-up to PH-UR-2026-001, NU7 (ZIP 259), 30 days on each side of block 3,543,405",
+   "window": {
+    "from_utc": "2026-10-07T02:37:02Z",
+    "to_utc": "2026-12-06T02:31:45Z"
+   },
+   "published": "2026-12-07",
+   "method_version": "1.0",
+   "path": "/reports/zcash-nu7-30-days",
+   "csv": "/reports/zcash-nu7-30-days.csv",
+   "csv_sha256": "18996993ed66c559872a85447ad10802ba6552765912dc8303d2a4df599d2282",
+   "follow_up_of": "PH-UR-2026-001"
   }
  ]
 }
