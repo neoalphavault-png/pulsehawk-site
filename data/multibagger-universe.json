@@ -1,6 +1,6 @@
 {
- "date": "2026-12-01",
- "count": 1502,
+ "date": "2026-12-09",
+ "count": 1500,
  "rows": [
   {
    "ticker": "MMM",
@@ -68,16 +68,6 @@
    "wiki": null,
    "sector": "Information Technology",
    "industry": "Semiconductors",
-   "indices": [
-    "sp500"
-   ]
-  },
-  {
-   "ticker": "AES",
-   "name": "AES Corporation",
-   "wiki": null,
-   "sector": "Utilities",
-   "industry": "Independent Power Producers & Energy Traders",
    "indices": [
     "sp500"
    ]
@@ -618,16 +608,6 @@
    "wiki": null,
    "sector": "Consumer Discretionary",
    "industry": "Computer & Electronics Retail",
-   "indices": [
-    "sp500"
-   ]
-  },
-  {
-   "ticker": "TECH",
-   "name": "Bio-Techne",
-   "wiki": null,
-   "sector": "Health Care",
-   "industry": "Life Sciences Tools & Services",
    "indices": [
     "sp500"
    ]
@@ -3943,6 +3923,16 @@
    ]
   },
   {
+   "ticker": "RKT",
+   "name": "Rocket Companies",
+   "wiki": null,
+   "sector": "Financials",
+   "industry": "Commercial & Residential Mortgage Finance",
+   "indices": [
+    "sp500"
+   ]
+  },
+  {
    "ticker": "ROK",
    "name": "Rockwell Automation",
    "wiki": null,
@@ -4078,6 +4068,16 @@
    "wiki": null,
    "sector": "Information Technology",
    "industry": "Systems Software",
+   "indices": [
+    "sp500"
+   ]
+  },
+  {
+   "ticker": "SN",
+   "name": "SharkNinja",
+   "wiki": null,
+   "sector": "Consumer Discretionary",
+   "industry": "Household Appliances",
    "indices": [
     "sp500"
    ]
@@ -5334,7 +5334,7 @@
   },
   {
    "ticker": "ASH",
-   "name": "Ashland Global",
+   "name": "Ashland Inc.[2]",
    "wiki": null,
    "sector": "Materials",
    "industry": "Diversified Chemicals",
@@ -5414,7 +5414,7 @@
   },
   {
    "ticker": "AYI",
-   "name": "Acuity Brands",
+   "name": "Acuity Inc.[3]",
    "wiki": null,
    "sector": "Industrials",
    "industry": "Electrical Components & Equipment",
@@ -5968,7 +5968,7 @@
    "name": "Carlisle Companies",
    "wiki": null,
    "sector": "Industrials",
-   "industry": "Industrial Conglomerates",
+   "industry": "Building Products[5]",
    "indices": [
     "sp400"
    ]
@@ -7288,7 +7288,7 @@
   },
   {
    "ticker": "MKSI",
-   "name": "MKS Instruments",
+   "name": "MKS Inc.[18]",
    "wiki": null,
    "sector": "Information Technology",
    "industry": "Semiconductor Materials & Equipment",
@@ -7757,6 +7757,17 @@
    ]
   },
   {
+   "ticker": "PAYC",
+   "name": "Paycom Software, Inc.",
+   "wiki": null,
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services[25]",
+   "indices": [
+    "sp400",
+    "sp600"
+   ]
+  },
+  {
    "ticker": "PB",
    "name": "Prosperity Bancshares",
    "wiki": null,
@@ -7831,7 +7842,7 @@
    "name": "Pinterest",
    "wiki": null,
    "sector": "Communication Services",
-   "industry": "Interactive Home Entertainment",
+   "industry": "Interactive Media & Services[26]",
    "indices": [
     "sp400"
    ]
@@ -8022,6 +8033,16 @@
    "wiki": null,
    "sector": "Consumer Discretionary",
    "industry": "Homefurnishing Retail",
+   "indices": [
+    "sp400"
+   ]
+  },
+  {
+   "ticker": "RIG",
+   "name": "Transocean Ltd.",
+   "wiki": null,
+   "sector": "Energy",
+   "industry": "Oil & Gas Drilling[29]",
    "indices": [
     "sp400"
    ]
@@ -8317,16 +8338,6 @@
    ]
   },
   {
-   "ticker": "SN",
-   "name": "SharkNinja",
-   "wiki": null,
-   "sector": "Consumer Discretionary",
-   "industry": "Household Appliances",
-   "indices": [
-    "sp400"
-   ]
-  },
-  {
    "ticker": "SNX",
    "name": "TD Synnex",
    "wiki": null,
@@ -8462,16 +8473,6 @@
    "wiki": null,
    "sector": "Information Technology",
    "industry": "Semiconductors",
-   "indices": [
-    "sp400"
-   ]
-  },
-  {
-   "ticker": "TCBI",
-   "name": "Texas Capital Bancshares",
-   "wiki": null,
-   "sector": "Financials",
-   "industry": "Regional Banks",
    "indices": [
     "sp400"
    ]
@@ -8712,16 +8713,6 @@
    "wiki": null,
    "sector": "Health Care",
    "industry": "Biotechnology",
-   "indices": [
-    "sp400"
-   ]
-  },
-  {
-   "ticker": "VAL",
-   "name": "Valaris",
-   "wiki": null,
-   "sector": "Energy",
-   "industry": "Oil & Gas Drilling",
    "indices": [
     "sp400"
    ]
@@ -9837,16 +9828,6 @@
    ]
   },
   {
-   "ticker": "BLFS",
-   "name": "BioLife Solutions, Inc.",
-   "wiki": null,
-   "sector": "Health Care",
-   "industry": "Health Care Supplies",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
    "ticker": "BLKB",
    "name": "Blackbaud",
    "wiki": null,
@@ -10458,17 +10439,7 @@
   },
   {
    "ticker": "CWEN",
-   "name": "Clearway Energy, Inc. (Class C)",
-   "wiki": null,
-   "sector": "Utilities",
-   "industry": "Renewable Electricity",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "CWEN-A",
-   "name": "Clearway Energy, Inc. (Class A)",
+   "name": "Clearway Energy, Inc.",
    "wiki": null,
    "sector": "Utilities",
    "industry": "Renewable Electricity",
@@ -11122,6 +11093,16 @@
    "wiki": null,
    "sector": "Consumer Discretionary",
    "industry": "Automotive Parts & Equipment",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
+   "ticker": "FRSH",
+   "name": "Freshworks",
+   "wiki": null,
+   "sector": "Information Technology",
+   "industry": "Application Software",
    "indices": [
     "sp600"
    ]
@@ -12022,16 +12003,6 @@
    "wiki": null,
    "sector": "Consumer Discretionary",
    "industry": "Automotive Parts & Equipment",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "LEG",
-   "name": "Leggett & Platt",
-   "wiki": null,
-   "sector": "Consumer Discretionary",
-   "industry": "Home Furnishings",
    "indices": [
     "sp600"
    ]
@@ -13007,16 +12978,6 @@
    ]
   },
   {
-   "ticker": "PAYC",
-   "name": "Paycom",
-   "wiki": null,
-   "sector": "Industrials",
-   "industry": "Human Resource & Employment Services",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
    "ticker": "PAYO",
    "name": "Payoneer Global Inc.",
    "wiki": null,
@@ -13688,7 +13649,17 @@
   },
   {
    "ticker": "RUSHA",
-   "name": "Rush Enterprises",
+   "name": "Rush Enterprises (Class A)",
+   "wiki": null,
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
+   "ticker": "RUSHB",
+   "name": "Rush Enterprises (Class B)",
    "wiki": null,
    "sector": "Industrials",
    "industry": "Construction Machinery & Heavy Transportation Equipment",
@@ -14192,6 +14163,16 @@
    "wiki": null,
    "sector": "Energy",
    "industry": "Oil & Gas Equipment & Services",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
+   "ticker": "TENB",
+   "name": "Tenable, Inc.",
+   "wiki": null,
+   "sector": "Information Technology",
+   "industry": "Application Software",
    "indices": [
     "sp600"
    ]

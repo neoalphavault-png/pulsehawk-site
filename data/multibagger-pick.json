@@ -1,73 +1,77 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "pick": {
-  "ticker": "RNG",
-  "name": "RingCentral, Inc.",
-  "sector": "Information Technology",
-  "industry": "Application Software",
+  "ticker": "IRDM",
+  "name": "Iridium Communications",
+  "sector": "Communication Services",
+  "industry": "Alternative Carriers",
   "indices": [
    "sp600"
   ],
-  "mult": 2.55,
-  "pct": 155.0,
-  "from_1000": 2550,
-  "d": "2026-12-07",
-  "close": 75.455,
-  "d_1y": "2025-12-08",
-  "close_1y": 29.59,
-  "low": 24.82,
-  "high": 86.31,
-  "drawdown_pct": -16.1,
+  "mult": 2.6023,
+  "pct": 160.2,
+  "from_1000": 2602,
+  "d": "2026-12-09",
+  "close": 46.19,
+  "d_1y": "2025-12-09",
+  "close_1y": 17.75,
+  "low": 16.56,
+  "high": 55.72,
+  "drawdown_pct": -6.7,
   "verified": {
    "source": "tiingo",
-   "mult": 2.5272,
-   "diff_pct": 0.89
+   "mult": 2.5876,
+   "diff_pct": 0.56
   },
   "company_sentence": null,
   "wiki": null
  },
  "base_rate": {
-  "sp500_scanned": 498,
-  "sp500_doubled": 7,
+  "sp500_scanned": 497,
+  "sp500_doubled": 8,
   "sp500_tripled": 2
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 5.5,
-   "d": "2026-12-07",
+   "pct": 6.0,
+   "d": "2026-12-08",
    "d_1y": "2025-12-08"
   },
   "gold": {
-   "pct": -10.1,
-   "d": "2026-12-07",
+   "pct": -10.6,
+   "d": "2026-12-08",
    "d_1y": "2025-12-08"
   }
  },
- "candidates_total": 30,
+ "candidates_total": 32,
  "top10": [
   {
    "ticker": "MRNA",
    "mult": 8.892
   },
   {
-   "ticker": "CBRL",
-   "mult": 2.6438
-  },
-  {
    "ticker": "OKTA",
    "mult": 2.6397
   },
   {
-   "ticker": "RNG",
-   "mult": 2.55
+   "ticker": "IRDM",
+   "mult": 2.6023
   },
   {
    "ticker": "ACHC",
    "mult": 2.5486
   },
   {
-   "ticker": "IRDM",
-   "mult": 2.5399
+   "ticker": "DELL",
+   "mult": 2.5457
+  },
+  {
+   "ticker": "CBRL",
+   "mult": 2.5046
+  },
+  {
+   "ticker": "RNG",
+   "mult": 2.4651
   },
   {
    "ticker": "PANW",
@@ -80,24 +84,16 @@
   {
    "ticker": "SN",
    "mult": 2.3773
-  },
-  {
-   "ticker": "DELL",
-   "mult": 2.3767
   }
  ],
  "rejected": [
   {
    "ticker": "MRNA",
-   "reason": "quellen weichen ab (3.89%)"
-  },
-  {
-   "ticker": "CBRL",
-   "reason": "quellen weichen ab (4.72%)"
+   "reason": "quellen weichen ab (3.21%)"
   },
   {
    "ticker": "OKTA",
-   "reason": "quellen weichen ab (9.41%)"
+   "reason": "quellen weichen ab (3.02%)"
   }
  ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
