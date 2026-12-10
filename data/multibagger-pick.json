@@ -1,57 +1,53 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "pick": {
-  "ticker": "IRDM",
-  "name": "Iridium Communications",
-  "sector": "Communication Services",
-  "industry": "Alternative Carriers",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
-   "sp600"
+   "sp500"
   ],
-  "mult": 2.6023,
-  "pct": 160.2,
-  "from_1000": 2602,
-  "d": "2026-12-09",
-  "close": 46.19,
-  "d_1y": "2025-12-09",
-  "close_1y": 17.75,
-  "low": 16.56,
-  "high": 55.72,
-  "drawdown_pct": -6.7,
+  "mult": 8.2208,
+  "pct": 722.1,
+  "from_1000": 8221,
+  "d": "2026-12-10",
+  "close": 238.65,
+  "d_1y": "2025-12-10",
+  "close_1y": 29.03,
+  "low": 29.03,
+  "high": 269.0,
+  "drawdown_pct": 0.0,
   "verified": {
    "source": "tiingo",
-   "mult": 2.5876,
-   "diff_pct": 0.56
+   "mult": 8.2225,
+   "diff_pct": 0.02
   },
   "company_sentence": null,
   "wiki": null
  },
  "base_rate": {
-  "sp500_scanned": 497,
+  "sp500_scanned": 498,
   "sp500_doubled": 8,
-  "sp500_tripled": 2
+  "sp500_tripled": 1
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 6.0,
-   "d": "2026-12-08",
-   "d_1y": "2025-12-08"
+   "pct": 6.1,
+   "d": "2026-12-09",
+   "d_1y": "2025-12-09"
   },
   "gold": {
-   "pct": -10.6,
-   "d": "2026-12-08",
-   "d_1y": "2025-12-08"
+   "pct": -9.0,
+   "d": "2026-12-09",
+   "d_1y": "2025-12-09"
   }
  },
- "candidates_total": 32,
+ "candidates_total": 30,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 8.892
-  },
-  {
-   "ticker": "OKTA",
-   "mult": 2.6397
+   "mult": 8.2208
   },
   {
    "ticker": "IRDM",
@@ -74,27 +70,22 @@
    "mult": 2.4651
   },
   {
-   "ticker": "PANW",
-   "mult": 2.4413
+   "ticker": "XNCR",
+   "mult": 2.3724
   },
   {
    "ticker": "GKOS",
-   "mult": 2.4232
+   "mult": 2.3426
   },
   {
-   "ticker": "SN",
-   "mult": 2.3773
-  }
- ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (3.21%)"
+   "ticker": "HZO",
+   "mult": 2.3257
   },
   {
-   "ticker": "OKTA",
-   "reason": "quellen weichen ab (3.02%)"
+   "ticker": "PANW",
+   "mult": 2.2762
   }
  ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
