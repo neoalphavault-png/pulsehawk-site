@@ -209,11 +209,70 @@ def schema_zeit(datum):
 
 
 def article_schema(seite, published, modified):
-    return {"@type": "Article", "headline": seite["h1"], "description": seite["desc"],
-            "url": SITE + seite["pfad"], "datePublished": schema_zeit(published),
-            "dateModified": schema_zeit(modified), "inLanguage": "en",
-            "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
-            "image": SITE + "/og/%s.png" % seite["og"]}
+    d = {"@type": "Article", "headline": seite["h1"], "description": seite["desc"],
+         "url": SITE + seite["pfad"], "datePublished": schema_zeit(published),
+         "dateModified": schema_zeit(modified), "inLanguage": "en",
+         "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
+         "image": SITE + "/og/%s.png" % seite["og"]}
+    # berichtsseiten tragen die lizenz auch im artikel (Ben, 11.12.2026)
+    if seite.get("vier"):
+        d["license"] = "https://creativecommons.org/licenses/by/4.0/"
+    return d
+
+
+# --- vier felder auf jeder berichtsseite (Ben, 11.12.2026) -----------------
+# Published, Cite as, Licence und Next count direkt unter dem Lead. Die Seite
+# gibt seite["vier"] = {titel, kennung, stichtag}; die Daten fuer Published
+# kommen aus ihrem ARTICLE-Schema, Next count aus data/next-count.json.
+# Ein Eintrag geht erst online, wenn Ben ihn bestaetigt hat ("bestaetigt" mit
+# Datum). PH_VORSCHLAG=1 baut die Vorschlaege fuer die Vorschau trotzdem.
+
+def seite_titel(pfad):
+    """(titel, datum) einer veroeffentlichten berichtsseite, aus den daten."""
+    for r in datiert.lade(datiert.REPORTS)["reports"]:
+        if r["path"] == pfad:
+            return "%s, %s" % (r["title"], r["id"]), r["published"]
+    for w in wochen_liste():
+        if w["pfad"] == pfad:
+            return w["titel"], w["published"]
+    raise SystemExit("next count zeigt auf %s, keine veroeffentlichte berichtsseite" % pfad)
+
+
+def naechste_eintrag(pfad):
+    import report_waechter as rw
+    alle_ = rw.lies_naechste()
+    e = alle_.get(pfad)
+    if e is None:
+        raise SystemExit("next count fuer %s fehlt in data/next-count.json" % pfad)
+    fehler = rw.pruefe_naechste_eintrag(pfad, e)
+    if fehler:
+        raise SystemExit("; ".join(fehler))
+    if not e.get("bestaetigt") and os.environ.get("PH_VORSCHLAG") != "1":
+        raise SystemExit("next count fuer %s ist nicht von Ben bestaetigt (data/next-count.json, "
+                         "bestaetigt)" % pfad)
+    return e
+
+
+def artikel_daten(seite):
+    for s in seite["schema"]:
+        if isinstance(s, str) and s.startswith("ARTICLE:"):
+            _, pub, mod = s.split(":")
+            return pub, mod
+    raise SystemExit("%s hat vier felder, aber kein ARTICLE-schema" % seite["datei"])
+
+
+def vier_felder(seite):
+    import report_waechter as rw
+    v = seite["vier"]
+    pub, mod = artikel_daten(seite)
+    e = v.get("naechste") or naechste_eintrag(seite["pfad"])
+    zeile = rw.zitier_zeile(pub[:4], v["titel"], v.get("kennung"), v.get("stichtag"), seite["pfad"])
+    return rw.vier_felder_html(pub, mod, zeile, rw.naechste_html(e, seite_titel))
+
+
+def stichtag(*zeiten):
+    """das spaeteste datum aus iso-zeiten oder daten, als JJJJ-MM-TT."""
+    return max(str(z)[:10] for z in zeiten if z)
 
 
 # --- kalender ------------------------------------------------------------
@@ -668,6 +727,22 @@ ZCASH_FACTS_CSS = """
 """
 
 
+# die vier felder als pflichtangabe auf /standard/upgrade-report/ (Ben, 11.12.2026),
+# ausserhalb der versionierten spezifikation, die fassung v1-0 bleibt unveraendert.
+# Datum = tag des merges, beim merge pruefen.
+VIER_FELDER_STAND = "2026-12-11"
+VIER_FELDER_STANDARD = """
+<section id="record"><h2>Which four fields does every report page show?</h2>
+<p>Directly under the lead, every report page shows the same block with four fields. They are required for every Upgrade Report, whichever version it follows, and for every page with a count of ours.</p>
+<ul class="list">
+<li><b>Published.</b> The date the page went up. A corrected page adds Updated with the date of the correction. Both match datePublished and dateModified in the structured data.</li>
+<li><b>Cite as.</b> One line to copy, with PulseHawk and the year, the title, the report ID, the cut-off of the data and the short address of the page.</li>
+<li><b>Licence.</b> Data from PulseHawk, licensed CC BY 4.0, with a link to the licence text. The structured data carries the same licence.</li>
+<li><b>Next count.</b> The next date of the series. A date that depends on a block height is given with that height as a forecast. Without a plan the field says \u201cNo further count scheduled\u201d.</li>
+</ul>
+<p>The four fields change how a report is published, not how a value is computed, so the specification stays at version %s. Our checks stop the build of a page that misses a field. Added on %s.</p>
+</section>
+"""
 FRAMEWORK_STAND = "2026-11-02"   # measurement framework, erste fassung (Ben, 2.11.2026)
 KORREKTUREN = "data/corrections.json"
 TRACK_RECORD = "data/track-record.json"
@@ -1824,12 +1899,16 @@ def seiten():
 
     # PH-UR-2026-002, follow-up nach 30 tagen (Ben 1.12.2026)
     if os.path.isfile(os.path.join(REPO, FOLLOWUP_DATEI)):
+        sys.path.insert(0, HERE)
+        import report_waechter as rw
         with open(os.path.join(REPO, FOLLOWUP_DATEI), encoding="utf-8") as fh:
             fu = json.load(fh)
         with open(os.path.join(REPO, FOLLOWUP_CSV), "rb") as fh:
             fu_sha = hashlib.sha256(fh.read()).hexdigest()
         S.append(dict(
             datei="reports/zcash-nu7-30-days.html", pfad="/reports/zcash-nu7-30-days", og="standard", lastmod=fu["published"],
+            # css der report-seiten, sonst schiebt der befehlsblock "reproduce this" die seite breit (11.12.2026)
+            css=rw.REPORT_CSS,
             title="Zcash NU7 after 30 days, PH-UR-2026-002 | PulseHawk",
             desc=("Zcash mainnet 30 days before and after NU7. Block intervals, waits for 1 to 130 confirmations, "
                   "orphaned blocks and peers, counted beside computed."),
@@ -1839,6 +1918,9 @@ def seiten():
             body=followup_seite(fu, fu_sha),
             faqs=[],
             schema=["ARTICLE:%s:%s" % (fu["published"], fu["published"])],
+            vier=dict(titel="Zcash NU7 after 30 days, follow-up report", kennung="PH-UR-2026-002",
+                      stichtag=stichtag(*(r["window"]["to_utc"] for r in datiert.lade(datiert.REPORTS)["reports"]
+                                          if r["path"] == "/reports/zcash-nu7-30-days"))),
         ))
 
     # wochenberichte, zcash und bitcoin cash (Ben 20.11.2026), je datei in data/weekly eine seite
@@ -1865,6 +1947,9 @@ def seiten():
             body=woche_seite2(woche) if neu2 else woche_seite(woche),
             faqs=[],
             schema=["ARTICLE:%s:%s" % (woche["published"], woche["published"])],
+            # stichtag ist das ende des spaetesten fensters der datei
+            vier=dict(titel="Weekly report %d, Zcash and Bitcoin Cash" % woche["number"],
+                      stichtag=stichtag(*re.findall(r'"to_utc": "([^"]+)"', json.dumps(woche)))),
         ))
 
     # /reports/, uebersicht aus data/reports.json und data/measurements.json
@@ -2250,6 +2335,9 @@ def seiten():
                                  "contentUrl": SITE + "/" + ZCASH_CSV}} if csv else {}),
         }],
         noindex=not ZCASH_OFFEN,
+        # stichtag ist der juengste mainnet-stand, sonst der testnet-schnitt
+        vier=dict(titel="Zcash NU7 block times, expected and counted",
+                  stichtag=stichtag("2026-10-18", z_stand and z_stand["bereich"]["bis_utc"])),
     ))
 
     # 9 kaspa. Kaspa Pulse wird auf pulsehawk.io nicht genannt, die Marken sind
@@ -2290,6 +2378,8 @@ def seiten():
         faqs=k_faq,
         schema=["ARTICLE:2026-10-16:2026-11-04"],
         crumbs=[("Kaspa", "/cases/kaspa")],
+        # stichtag ist das ende des 30-tage-fensters der gebuehren
+        vier=dict(titel="Kaspa network measurements", stichtag="2026-10-11"),
     ))
 
     # 9b alexandria, fallseite (Ben, 1.11.2026). Freigabe des Kunden per X-DM am
@@ -2400,6 +2490,9 @@ def seiten():
         faqs=[],
         schema=["ARTICLE:%s:%s" % (ALEX_DATUM, ALEX_DATUM)],
         crumbs=[("Alexandria", "/cases/alexandria")],
+        # stichtag ist der stand der verankerung von AP-0031
+        vier=dict(titel="The Alexandria Protocol, independent technical and usability review",
+                  stichtag=ALEX_DATUM),
     ))
 
     # 10 contact
@@ -2554,13 +2647,15 @@ def seiten():
         faqs=[],
     )
     S.append(dict(spez,
-        datei="standard/upgrade-report/index.html", pfad="/standard/upgrade-report/", lastmod=datum_akt,
+        datei="standard/upgrade-report/index.html", pfad="/standard/upgrade-report/",
+        lastmod=max(datum_akt, VIER_FELDER_STAND),
         lead=("This specification fixes how a PulseHawk Upgrade Report is measured, computed and "
               "published. Version %s, dated %s, ID prefix PH-UR. Every report names the version it follows."
               % (aktuell, lang(datum_akt))),
-        body=ur.spezifikation_html(aktuell) + '<p>Older and current versions stay online, version %s at %s. The shared rules are in the %s.</p>'
+        body=ur.spezifikation_html(aktuell) + VIER_FELDER_STANDARD % (aktuell, lang(VIER_FELDER_STAND))
+             + '<p>Older and current versions stay online, version %s at %s. The shared rules are in the %s.</p>'
              % (aktuell, a(ur.versionspfad(aktuell), ur.versionspfad(aktuell)), a("/standard/", "Measurement Framework")),
-        schema=["ARTICLE:%s:%s" % (ur.VERSIONEN[0][1], datum_akt)],
+        schema=["ARTICLE:%s:%s" % (ur.VERSIONEN[0][1], max(datum_akt, VIER_FELDER_STAND))],
         crumbs=[("Measurement Framework", "/standard/"), ("Upgrade Report", "/standard/upgrade-report/")],
     ))
     for v, d, _ in ur.VERSIONEN:
@@ -2859,6 +2954,12 @@ def render(seite):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph},
                     ensure_ascii=False, indent=1)
     robots = "noindex, follow" if seite.get("noindex") else "index, follow, max-image-preview:large"
+    vier = ""
+    css2 = seite.get("css", "")
+    if seite.get("vier"):
+        import report_waechter as rw
+        vier = vier_felder(seite) + "\n"
+        css2 += rw.VIER_CSS
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2894,7 +2995,7 @@ def render(seite):
 {crumbs}
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
-{body}
+{vier}{body}
 </div></main>
 {fuss}{script}
 {beacon}
@@ -2902,11 +3003,11 @@ def render(seite):
 </html>
 """.format(title=E(seite["title"]), desc=E(seite["desc"], quote=True), robots=robots,
            can=can, og=og, ogtitle=E(seite["h1"], quote=True), beacon=CF_BEACON,
-           ld=ld, css=re.sub(r"\n", "", CSS), css2=re.sub(r"\n", "", seite.get("css", "")),
+           ld=ld, css=re.sub(r"\n", "", CSS), css2=re.sub(r"\n", "", css2), vier=vier,
            bk=' class="%s"' % seite["bodyclass"] if seite.get("bodyclass") else "", kopf=kopfleiste(seite["pfad"]),
            crumbs=cr_html, h1=seite["h1"], lead=seite["lead"], body=seite["body"].strip(),
            fuss=fuss(), script=seite.get("script", "") + (
-               KOPIER_JS if "data-copy=" in seite["body"] + seite["lead"] else ""))
+               KOPIER_JS if "data-copy=" in seite["body"] + seite["lead"] + vier else ""))
 
 
 # --- sitemap, robots, llms ----------------------------------------------

@@ -54,7 +54,7 @@
    "description": "How PulseHawk measures a network upgrade on PoW and DAG chains. Seven fixed values from 24 hours before to 72 hours after the activation height.",
    "url": "https://pulsehawk.io/standard/upgrade-report/",
    "datePublished": "2026-11-03T06:00:00+00:00",
-   "dateModified": "2026-11-03T06:00:00+00:00",
+   "dateModified": "2026-12-11T06:00:00+00:00",
    "inLanguage": "en",
    "author": {
     "@id": "https://pulsehawk.io/#org"
@@ -135,7 +135,18 @@
 </section>
 <section id="changelog"><h2>Changelog</h2>
 <ul class="list"><li><b>Version 1.0, 3 November 2026.</b> First version, with the values M1 to M7.</li></ul>
-</section><p>Older and current versions stay online, version 1.0 at <a href="/standard/upgrade-report/v1-0">/standard/upgrade-report/v1-0</a>. The shared rules are in the <a href="/standard/">Measurement Framework</a>.</p>
+</section>
+<section id="record"><h2>Which four fields does every report page show?</h2>
+<p>Directly under the lead, every report page shows the same block with four fields. They are required for every Upgrade Report, whichever version it follows, and for every page with a count of ours.</p>
+<ul class="list">
+<li><b>Published.</b> The date the page went up. A corrected page adds Updated with the date of the correction. Both match datePublished and dateModified in the structured data.</li>
+<li><b>Cite as.</b> One line to copy, with PulseHawk and the year, the title, the report ID, the cut-off of the data and the short address of the page.</li>
+<li><b>Licence.</b> Data from PulseHawk, licensed CC BY 4.0, with a link to the licence text. The structured data carries the same licence.</li>
+<li><b>Next count.</b> The next date of the series. A date that depends on a block height is given with that height as a forecast. Without a plan the field says “No further count scheduled”.</li>
+</ul>
+<p>The four fields change how a report is published, not how a value is computed, so the specification stays at version 1.0. Our checks stop the build of a page that misses a field. Added on 11 December 2026.</p>
+</section>
+<p>Older and current versions stay online, version 1.0 at <a href="/standard/upgrade-report/v1-0">/standard/upgrade-report/v1-0</a>. The shared rules are in the <a href="/standard/">Measurement Framework</a>.</p>
 </div></main>
 <footer class="foot"><div class="wrap"><div>PulseHawk, a Vizora Digital UG brand</div><div><a href="/about">About</a> · <a href="/standard/">Measurement Framework</a> · <a href="/independence">Independence</a> · <a href="/track-record">Track record</a> · <a href="/corrections">Corrections</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/contact">Contact</a></div></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "55800041c417470ba238caa057511116"}'></script><!-- End Cloudflare Web Analytics -->

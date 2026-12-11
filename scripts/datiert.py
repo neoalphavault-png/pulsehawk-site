@@ -328,7 +328,7 @@ def selbsttest():
     import tempfile
     import shutil
     falsch = 0
-    anzahl = 15
+    anzahl = 18
     with tempfile.TemporaryDirectory() as tmp:
         for d in ("data", "data/reports", "reports"):
             os.makedirs(os.path.join(tmp, d), exist_ok=True)
@@ -404,6 +404,19 @@ def selbsttest():
         ok_t = "BCHN hat nicht bestaetigt" in text and "15 November 2026" in text
         falsch += not ok_t
         print("  %s  termine meldetext nennt bestaetiger und datum" % ("ok  " if ok_t else "FEHL"))
+        # next count mit vergangenem termin (Ben, 11.12.2026)
+        with open(os.path.join(tmp, NAECHSTE), "w", encoding="utf-8") as fh:
+            json.dump({"pages": {"/weekly/a": {"art": "date", "was": "Weekly report 4", "datum": "2026-12-13"},
+                                 "/weekly/b": {"art": "none"},
+                                 "/reports/c": {"art": "published", "ziel": "/reports/d"}}}, fh)
+        for name, t_, soll in (("next count am tag selbst", "2026-12-13", []),
+                               ("next count einen tag danach", "2026-12-14", ["/weekly/a"])):
+            ist = [p for p, _ in vorbei_naechste(iso_datum(t_), tmp)]
+            falsch += ist != soll
+            print("  %s  %s, %s, erwartet %s" % ("ok  " if ist == soll else "FEHL", name, ist, soll))
+        ok_n = "13 December 2026" in naechste_text(vorbei_naechste(iso_datum("2026-12-14"), tmp))
+        falsch += not ok_n
+        print("  %s  next count meldetext nennt den termin" % ("ok  " if ok_n else "FEHL"))
     # interval score, zwei faelle von hand
     e_in = {"estimate": {"band_utc": ["2026-01-01T00:00:00Z", "2026-01-01T01:00:00Z"], "band_level": 90},
             "result": {"value_utc": "2026-01-01T00:30:00Z"}}
@@ -452,6 +465,27 @@ def termine_text(abgelaufen):
             "data/upgrades.json eintragen (status activated).\n- " % len(abgelaufen)) + "\n- ".join(zeilen)
 
 
+# --- next count mit vergangenem termin (Ben, 11.12.2026) -----------------
+NAECHSTE = "data/next-count.json"
+
+
+def vorbei_naechste(tag=None, repo=REPO):
+    """Eintraege in data/next-count.json mit art date oder height und einem
+    datum vor tag: die seite nennt einen termin, der vorbei ist."""
+    tag = (tag or heute()).isoformat()
+    if not os.path.exists(os.path.join(repo, NAECHSTE)):
+        return []
+    return [(pfad, e) for pfad, e in sorted(lade(NAECHSTE, repo)["pages"].items())
+            if e.get("art") in ("date", "height") and (e.get("datum") or "9999") < tag]
+
+
+def naechste_text(vorbei):
+    return ("pulsehawk.io next count GELB: %d seite(n) nennen einen termin, der vorbei ist. In "
+            "data/next-count.json auf published umstellen, wenn die naechste seite steht, sonst mit Ben "
+            "klaeren.\n- " % len(vorbei)) + "\n- ".join("%s, %s, termin %s" % (p, e.get("was"), lang(e["datum"]))
+                                                         for p, e in vorbei)
+
+
 def pruefen(melden=False, probe=False, tag=None, repo=REPO):
     """die taegliche pruefung: liest nur, baut nichts, schreibt nichts.
     Meldet gelb und rot nach #ops-log, ebenso echte fehler. Exit 1 bei rot
@@ -491,6 +525,17 @@ def pruefen(melden=False, probe=False, tag=None, repo=REPO):
             ops_melden.log(t_text, was="termine", probe=probe)
     else:
         print("kalender: kein termin vorbei ohne bestaetigung")
+    # next count mit vergangenem termin, eigene meldung, aendert den exit nicht
+    vorbei = vorbei_naechste(tag, repo)
+    if vorbei:
+        n_text = naechste_text(vorbei)
+        print(n_text)
+        if melden:
+            sys.path.insert(0, os.path.join(HERE, "ph"))
+            import ops_melden
+            ops_melden.log(n_text, was="next count", probe=probe)
+    else:
+        print("next count: kein termin vorbei")
     return 1 if st == "rot" else 0
 
 
