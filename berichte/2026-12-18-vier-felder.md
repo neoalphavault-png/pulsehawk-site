@@ -1,6 +1,6 @@
 # Vier Felder auf jedem Bericht (Auftrag 11.12.2026)
 
-Stand: 11.12.2026, Branch `site/vier-felder`, PR folgt unten.
+Stand: 11.12.2026, Branch `site/vier-felder`, PR #110.
 Kopf: der letzte Commit des Branch.
 
 Kurz:
