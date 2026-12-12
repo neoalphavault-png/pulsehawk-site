@@ -346,6 +346,199 @@ def zitier_html(kopf):
             '<span class="vh" aria-live="polite"></span></p></div></section>' % (E(klar), E(bib)))
 
 
+# --- vier felder auf jeder berichtsseite (Ben, 11.12.2026) -----------------
+# Jede Seite, die /reports/ auflistet, traegt direkt unter dem Lead denselben
+# Block mit genau vier Feldern: Published (mit Updated, wenn dateModified vom
+# datePublished abweicht, dieselben Daten wie im JSON-LD), Cite as, Licence und
+# Next count. Der Block entsteht in b2b_pages.render() aus seite["vier"], die
+# Pruefung steht hier und laeuft im Waechter, in b2b_check und im Selbsttest.
+# "Next count" kommt aus data/next-count.json, jeder Wert von Ben bestaetigt.
+VIER_FELDER = ("Published", "Cite as", "Licence", "Next count")
+LIZENZ_URL = "https://creativecommons.org/licenses/by/4.0/"
+LIZENZ_TEXT = "Data from PulseHawk, licensed CC BY 4.0."
+LIZENZ_HTML = 'Data from PulseHawk, licensed <a href="%s" rel="license noopener">CC BY 4.0</a>.' % LIZENZ_URL
+KEIN_TERMIN = "No further count scheduled."
+NAECHSTE_DATEI = os.path.join(REPO, "data", "next-count.json")
+NAECHSTE_ARTEN = ("none", "date", "height", "published")
+RE_DATUM = re.compile(r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|"
+                      r"October|November|December) \d{4}\b")
+RE_ZEILE = re.compile(r"^PulseHawk \((\d{4})\), (.+?), (?:(PH-[A-Z]{2}-\d{4}-\d{3}), )?"
+                      r"(cut-off %s|no data yet), pulsehawk\.io(/[a-z0-9/-]*)$" % RE_DATUM.pattern[2:-2])
+
+
+def ist_berichtsseite(datei):
+    """jede seite mit eigener zaehlung, die /reports/ auflistet: reports/,
+    weekly/, cases/ und /zcash-nu7."""
+    d = datei.replace("\\", "/").lstrip("/")
+    return d == "zcash-nu7.html" or (bool(re.fullmatch(r"(reports|weekly|cases)/[a-z0-9-]+\.html", d))
+                                     and d != "reports/index.html")
+
+
+def zitier_zeile(jahr, titel, kennung, stichtag, pfad):
+    """Cite as, nach dem muster von /zcash-nu7: PulseHawk (jahr), titel,
+    kennung falls vorhanden, stichtag der daten, kurze adresse."""
+    teile = ["PulseHawk (%s)" % jahr, titel]
+    if kennung:
+        teile.append(kennung)
+    teile.append(("cut-off " + datum_lang(stichtag)) if stichtag else "no data yet")
+    teile.append("pulsehawk.io" + pfad)
+    return ", ".join(teile)
+
+
+def lies_naechste():
+    with open(NAECHSTE_DATEI, encoding="utf-8") as fh:
+        return json.load(fh)["pages"]
+
+
+def pruefe_naechste_eintrag(pfad, e):
+    """ein eintrag aus data/next-count.json. Liefert fehlertexte."""
+    f = []
+    art = e.get("art")
+    if art not in NAECHSTE_ARTEN:
+        return ["next count %s, art %r, erlaubt %s" % (pfad, art, ", ".join(NAECHSTE_ARTEN))]
+    if art in ("date", "height"):
+        try:
+            datetime.date.fromisoformat(e.get("datum") or "")
+        except ValueError:
+            f.append("next count %s ohne datum JJJJ-MM-TT" % pfad)
+        if not e.get("was"):
+            f.append("next count %s ohne was" % pfad)
+    if art == "height" and not isinstance(e.get("hoehe"), int):
+        f.append("next count %s ohne blockhoehe" % pfad)
+    if art == "published" and not (e.get("ziel") or "").startswith("/"):
+        f.append("next count %s ohne ziel /..." % pfad)
+    return f
+
+
+def naechste_html(e, aufloesen):
+    """der text fuer Next count. aufloesen(pfad) gibt (titel, datum) einer
+    veroeffentlichten seite. Kein erfundener termin: ohne plan steht KEIN_TERMIN."""
+    art = e["art"]
+    if art == "none":
+        return KEIN_TERMIN
+    if art == "date":
+        return "%s, planned for %s." % (E(e["was"]), datum_lang(e["datum"]))
+    if art == "height":
+        # an einer blockhoehe steht das datum nur als forecast (textregel)
+        return "%s at block %s, forecast for %s." % (E(e["was"]), betrag(e["hoehe"]), datum_lang(e["datum"]))
+    titel, datum = aufloesen(e["ziel"])
+    return '<a href="%s">%s</a>, published %s.' % (E(e["ziel"], quote=True), E(titel), datum_lang(datum))
+
+
+def vier_felder_html(pub, mod, zeile, naechste):
+    """der block mit den vier feldern. pub und mod als JJJJ-MM-TT."""
+    upd = '<span class="vfu"><b>Updated</b> %s</span>' % datum_lang(mod) if mod != pub else ""
+    return ('<dl class="vf" id="record">'
+            '<div><dt>Published</dt><dd>%s%s</dd></div>'
+            '<div><dt>Cite as</dt><dd class="vfc"><code id="cite-as">%s</code>'
+            '<button type="button" class="cb" data-copy="cite-as">copy</button>'
+            '<span class="vh" aria-live="polite"></span></dd></div>'
+            '<div><dt>Licence</dt><dd>%s</dd></div>'
+            '<div><dt>Next count</dt><dd>%s</dd></div></dl>'
+            % (datum_lang(pub), upd, E(zeile), LIZENZ_HTML, naechste))
+
+
+VIER_CSS = """
+.vf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:22px;padding:16px 18px;
+border:1px solid var(--line);border-radius:12px;max-width:68ch}
+.vf dt{font:400 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.vf dd{margin:4px 0 0;font-size:15px;line-height:1.5}
+.vf .vfu{display:block;font-size:14px;color:var(--dim)}.vf .vfu b{font-weight:400}
+.vf>div:nth-child(2){grid-column:1/-1}
+.vf .vfc{display:flex;gap:12px;align-items:flex-start}
+.vf .vfc code{flex:1;font:400 14px/1.5 var(--mono);color:var(--txt);overflow-wrap:anywhere}
+@media (max-width:640px){.vf{grid-template-columns:1fr}}
+"""
+
+
+def _ld_knoten(roh):
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', roh, re.S)
+    if not m:
+        return []
+    try:
+        d = json.loads(m.group(1))
+    except ValueError:
+        return []
+    return d.get("@graph", [d])
+
+
+def _klar(s):
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    return re.sub(r" ([.,])", r"\1", t)
+
+
+def funde_vier_felder(roh):
+    """h) der block mit den vier feldern auf einer berichtsseite. Liefert
+    fehlertexte ohne buchstaben, damit b2b_check sie ebenso nutzen kann."""
+    f = []
+    bloecke = re.findall(r'<dl class="vf" id="record">(.*?)</dl>', roh, re.S)
+    if len(bloecke) != 1:
+        return ["vier felder, %d bloecke statt genau einem" % len(bloecke)]
+    if not re.search(r'<p class="lead">.*?</p>\s*<dl class="vf" id="record">', roh, re.S):
+        f.append("vier felder stehen nicht direkt unter dem lead")
+    b = bloecke[0]
+    paare = re.findall(r"<dt>(.*?)</dt><dd[^>]*>(.*?)</dd>", b, re.S)
+    namen = tuple(_klar(n) for n, _ in paare)
+    if namen != VIER_FELDER:
+        f.append("vier felder %s statt %s" % (", ".join(namen) or "keine", ", ".join(VIER_FELDER)))
+    feld = {_klar(n): d for n, d in paare}
+    knoten = _ld_knoten(roh)
+    artikel = [k for k in knoten if k.get("@type") == "Article"]
+    # published und updated, dieselben daten wie im json-ld
+    pub = mod = None
+    if len(artikel) != 1:
+        f.append("vier felder, json-ld hat %d artikel statt einem" % len(artikel))
+    else:
+        pub = str(artikel[0].get("datePublished", ""))[:10]
+        mod = str(artikel[0].get("dateModified", ""))[:10]
+    if "Published" in feld and pub:
+        t = _klar(feld["Published"])
+        try:
+            soll = datum_lang(pub) + ("" if mod == pub else " Updated " + datum_lang(mod))
+        except ValueError:
+            soll = None
+            f.append("vier felder, datePublished oder dateModified im json-ld unlesbar")
+        if soll is not None and t != soll:
+            f.append("published '%s', json-ld sagt '%s'" % (t, soll))
+    # cite as
+    if "Cite as" in feld:
+        d = feld["Cite as"]
+        m = re.search(r'<code id="([^"]+)">([^<]*)</code><button type="button" class="cb" data-copy="([^"]+)">copy</button>', d)
+        if not m or m.group(1) != m.group(3):
+            f.append("cite as ohne zeile mit knopf copy")
+        else:
+            zeile = html.unescape(m.group(2))
+            z = RE_ZEILE.match(zeile)
+            can = re.search(r'<link rel="canonical" href="https://pulsehawk\.io(/[^"]*)">', roh)
+            ids = {k.get("identifier") for k in knoten if k.get("@type") == "Dataset" and k.get("identifier")}
+            if not z:
+                f.append("cite as passt nicht zum muster '%s'" % zeile)
+            else:
+                if pub and z.group(1) != pub[:4]:
+                    f.append("cite as, jahr %s, veroeffentlicht %s" % (z.group(1), pub[:4]))
+                if can and z.group(5) != can.group(1):
+                    f.append("cite as, adresse %s, seite %s" % (z.group(5), can.group(1)))
+                if ids and z.group(3) not in ids:
+                    f.append("cite as ohne kennung %s" % ", ".join(sorted(ids)))
+    # licence, sichtbar und im json-ld
+    if "Licence" in feld:
+        if _klar(feld["Licence"]) != LIZENZ_TEXT or 'href="%s"' % LIZENZ_URL not in feld["Licence"]:
+            f.append("licence nicht '%s' mit link auf den lizenztext" % LIZENZ_TEXT)
+    for k in knoten:
+        if k.get("@type") in ("Article", "Dataset") and k.get("license") != LIZENZ_URL:
+            f.append("json-ld %s ohne license %s" % (k.get("@type"), LIZENZ_URL))
+    # next count
+    if "Next count" in feld:
+        t = _klar(feld["Next count"])
+        if not t:
+            f.append("next count leer")
+        elif t != KEIN_TERMIN and not RE_DATUM.search(t):
+            f.append("next count ohne datum und nicht '%s'" % KEIN_TERMIN)
+        elif re.search(r"\bblock\b", t) and "forecast" not in t:
+            f.append("next count an einer blockhoehe ohne 'forecast'")
+    return f
+
+
 REPORT_CSS = """
 .rcite pre{background:var(--card);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;
 word-break:break-word;font:400 13.5px/1.55 var(--mono);color:var(--txt);margin-top:6px}
@@ -432,7 +625,8 @@ def pruefe_seite_html(roh, soll, datei):
     f += funde_e(inhalt, "seite")
     sys.path.insert(0, HERE)
     import b2b_check
-    f += [("f", x) for x in b2b_check.pruefe(datei, roh)]
+    # die vier felder prueft pruefe_report unter h), nicht doppelt unter f)
+    f += [("f", x) for x in b2b_check.pruefe(datei, roh) if not x.startswith(b2b_check.VIER_PRAEFIX)]
     text = html.unescape(re.sub(r"<style.*?</style>|<script.*?</script>|<[^>]+>", " ", roh, flags=re.S))
     for muster, name in ((r"(?<![a-z])now(?![a-z])", "now"), (r"(?<![a-z])live(?![a-z])", "live"),
                          (r"\bwe offer\b", "we offer"),
@@ -502,6 +696,7 @@ def pruefe_report(kopf, csv_text, render, css=""):
     roh = render(s)
     f = pruefe_seite_html(roh, m.seiten_werte(w) if w else None, s["datei"])
     f += pruefe_verfahren_unsicherheit(roh)
+    f += [("h", x) for x in funde_vier_felder(roh)]
     if f:
         raise Rot(f)
     return s, w
@@ -531,6 +726,33 @@ def alle(render, css=""):
             raise SystemExit("report %s nicht gebaut\n%s"
                              % (kopf.get("id"), "\n".join("  %s) %s" % x for x in rot.funde)))
         aus.append(s)
+    return aus
+
+
+def pruefe_berichtsseiten():
+    """h) die vier felder auf jeder gebauten berichtsseite, und jede seite, die
+    /reports/ auflistet, muss eine berichtsseite sein. Liefert [(datei, funde)]."""
+    with open(os.path.join(REPO, "reports", "index.html"), encoding="utf-8") as fh:
+        liste = fh.read()
+    inhalt = re.search(r'<section id="reports">.*?<section id="weekly">.*?</section>', liste, re.S)
+    gelistet = set()
+    for h in re.findall(r'href="(/[^"#]*)"', inhalt.group(0) if inhalt else ""):
+        if not h.endswith(".csv"):
+            gelistet.add(h.strip("/") + ".html")
+    dateien = sorted(gelistet | {os.path.relpath(p_, REPO) for p_ in
+                                 glob.glob(os.path.join(REPO, "reports", "*.html")) + glob.glob(os.path.join(REPO, "weekly", "*.html"))
+                                 + glob.glob(os.path.join(REPO, "cases", "*.html")) + [os.path.join(REPO, "zcash-nu7.html")]})
+    aus = []
+    for d in dateien:
+        if d == "reports/index.html":
+            continue
+        if not ist_berichtsseite(d):
+            aus.append((d, ["auf /reports/ gelistet, aber keine berichtsseite fuer die vier felder"]))
+            continue
+        with open(os.path.join(REPO, d), encoding="utf-8") as fh:
+            aus.append((d, funde_vier_felder(fh.read())))
+    if not gelistet:
+        aus.append(("reports/index.html", ["keine gelisteten seiten gefunden"]))
     return aus
 
 
@@ -683,6 +905,75 @@ def selbsttest():
         rot("preis", "f", dict(gut, hinweis="The token traded at $40 that day."), text)
         rot("doppelpunkt", "f", dict(gut, hinweis="Result: as computed."), text)
 
+        # h) die vier felder unter dem lead (Ben, 11.12.2026)
+        def roh_mit(f_):
+            return lambda s_: f_(b2b_pages.render(s_))
+        roh = b2b_pages.render(lauf(gut, text)[0])
+        ok("vier felder direkt unter dem lead", re.search(r'<p class="lead">.*?</p>\s*<dl class="vf" id="record">', roh, re.S)
+           and not funde_vier_felder(roh))
+        ok("cite as mit jahr, titel, kennung, stichtag und adresse",
+           "PulseHawk (2026), Testchain UP1 upgrade report, PH-UR-2026-999, cut-off " in roh
+           and ", pulsehawk.io/reports/test-chain-up1</code>" in roh)
+        ok("next count an einer blockhoehe als forecast", "Follow-up report at block 200,000, forecast for 15 January 2027." in roh)
+        ok("lizenz im json-ld von artikel und dataset", roh.count('"license": "%s"' % LIZENZ_URL) == 2)
+        s_upd, _ = lauf(dict(gut, geaendert="2026-11-05"), text)
+        roh_upd = b2b_pages.render(s_upd)
+        ok("berichtigte seite zeigt updated", "<b>Updated</b> 5 November 2026" in roh_upd and not funde_vier_felder(roh_upd))
+        ok("ohne berichtigung kein updated", "Updated" not in re.search(r'<dl class="vf".*?</dl>', roh, re.S).group(0))
+        rot("block fehlt", "h", gut, text, roh_mit(lambda r_: re.sub(r'<dl class="vf".*?</dl>', "", r_, flags=re.S)))
+        for feld_ in VIER_FELDER:
+            rot("feld %s fehlt" % feld_, "h", gut, text,
+                roh_mit(lambda r_, f_=feld_: re.sub(r"<div><dt>%s</dt>.*?</dd></div>" % f_, "", r_, count=1, flags=re.S)))
+        rot("block nicht unter dem lead", "h", gut, text,
+            roh_mit(lambda r_: (lambda b_: r_.replace(b_, "").replace("</main>", b_ + "</main>"))(
+                re.search(r'<dl class="vf".*?</dl>', r_, re.S).group(0))))
+        rot("published weicht vom json-ld ab", "h", gut, text,
+            roh_mit(lambda r_: r_.replace("<dt>Published</dt><dd>3 November 2026", "<dt>Published</dt><dd>4 November 2026")))
+        rot("updated fehlt bei berichtigter seite", "h", dict(gut, geaendert="2026-11-05"), text,
+            roh_mit(lambda r_: re.sub(r'<span class="vfu">.*?</span>', "", r_)))
+        rot("cite as ohne kennung", "h", gut, text, roh_mit(lambda r_: r_.replace("PH-UR-2026-999, cut-off", "cut-off")))
+        rot("cite as mit falschem jahr", "h", gut, text, roh_mit(lambda r_: r_.replace("PulseHawk (2026),", "PulseHawk (2025),")))
+        rot("cite as ohne stichtag", "h", gut, text, roh_mit(lambda r_: re.sub(r", cut-off \d+ \w+ \d{4},", ",", r_)))
+        rot("cite as ohne knopf copy", "h", gut, text, roh_mit(lambda r_: r_.replace('data-copy="cite-as"', 'data-copy="x"')))
+        rot("licence ohne link", "h", gut, text, roh_mit(lambda r_: r_.replace(' href="%s" rel="license noopener"' % LIZENZ_URL, "")))
+        rot("licence fehlt im json-ld", "h", gut, text,
+            roh_mit(lambda r_: r_.replace('"license": "%s"' % LIZENZ_URL, '"license": ""', 1)))
+        rot("next count leer", "h", gut, text, roh_mit(lambda r_: re.sub(r"(<dt>Next count</dt><dd>).*?(</dd>)", r"\1\2", r_)))
+        rot("next count an einer blockhoehe ohne forecast", "h", gut, text,
+            roh_mit(lambda r_: r_.replace("forecast for 15 January", "around 15 January")))
+        ok("kein termin heisst no further count scheduled", naechste_html({"art": "none"}, None) == KEIN_TERMIN)
+        ok("geplanter termin mit datum", naechste_html({"art": "date", "was": "Weekly report 9", "datum": "2027-01-03"}, None)
+           == "Weekly report 9, planned for 3 January 2027.")
+        ok("veroeffentlichte naechste seite mit link", naechste_html({"art": "published", "ziel": "/weekly/x"},
+                                                                    lambda p_: ("Weekly report 9", "2027-01-03"))
+           == '<a href="/weekly/x">Weekly report 9</a>, published 3 January 2027.')
+        ok("eintrag ohne datum faellt auf", pruefe_naechste_eintrag("/x", {"art": "date", "was": "W"}) != [])
+        ok("unbekannte art faellt auf", pruefe_naechste_eintrag("/x", {"art": "soon"}) != [])
+        ok("berichtsseiten erkannt", all(ist_berichtsseite(d) for d in ("reports/zcash-nu7.html", "weekly/2026-12-06.html",
+                                                                        "cases/kaspa.html", "zcash-nu7.html"))
+           and not any(ist_berichtsseite(d) for d in ("reports/index.html", "method.html", "standard/index.html")))
+        alt_env = os.environ.pop("PH_VORSCHLAG", None)
+        import report_waechter as rw_   # das modul, das b2b_pages benutzt, auch wenn dies __main__ ist
+        alt_lies = rw_.lies_naechste
+        try:
+            rw_.lies_naechste = lambda: {"/weekly/x": {"art": "none", "bestaetigt": None}}
+            try:
+                b2b_pages.naechste_eintrag("/weekly/x")
+                ok("unbestaetigter next count haelt den bau an", False)
+            except SystemExit:
+                ok("unbestaetigter next count haelt den bau an", True)
+            rw_.lies_naechste = lambda: {"/weekly/x": {"art": "none", "bestaetigt": "2026-12-11"}}
+            ok("bestaetigter next count geht durch", b2b_pages.naechste_eintrag("/weekly/x")["art"] == "none")
+            try:
+                b2b_pages.naechste_eintrag("/weekly/y")
+                ok("fehlender next count haelt den bau an", False)
+            except SystemExit:
+                ok("fehlender next count haelt den bau an", True)
+        finally:
+            rw_.lies_naechste = alt_lies
+            if alt_env is not None:
+                os.environ["PH_VORSCHLAG"] = alt_env
+
         # g) die meldung nach #ops-log
         gemeldet.clear()
         try:
@@ -690,7 +981,7 @@ def selbsttest():
         except Rot as r:
             melden(k2, r)
         ok("rote pruefung geht nach #ops-log", gemeldet and "nicht gebaut" in gemeldet[-1])
-        for b_ in "abcdef":
+        for b_ in "abcdefh":
             ok("pruefung %s) mindestens einmal ausgeloest" % b_, b_ in ausgeloest)
     finally:
         ops_melden.log = echt_log
@@ -718,6 +1009,10 @@ def main(argv):
                 print("ROT  %s %s" % (kopf["id"], kopf["slug"]))
                 for x in r.funde:
                     print("     %s) %s" % x)
+        if not rest:
+            for datei, funde in pruefe_berichtsseiten():
+                print("%s %s%s" % ("ok  " if not funde else "ROT ", datei, "".join("\n     h) " + x for x in funde)))
+                rc = rc or (1 if funde else 0)
         return rc
     print(__doc__)
     return 2

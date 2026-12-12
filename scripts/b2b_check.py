@@ -170,6 +170,7 @@ def funde_messseite(roh):
     return f
 
 
+VIER_PRAEFIX = "4f "   # funde aus report_waechter.funde_vier_felder
 CF_TOKEN = "55800041c417470ba238caa057511116"   # oeffentlich, kein secret
 RE_ZEITPUNKT = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$")
 
@@ -395,6 +396,11 @@ def pruefe(datei, roh=None):
         f += funde_messseite(roh)
     if rel in DATIERTE_SEITEN:
         f += funde_datiert(roh)
+    # vier felder auf jeder berichtsseite (Ben, 11.12.2026), pruefung im waechter
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import report_waechter
+    if report_waechter.ist_berichtsseite(rel):
+        f += [VIER_PRAEFIX + x for x in report_waechter.funde_vier_felder(roh)]
     # Kaspa Pulse steht nirgends auf pulsehawk.io, auch nicht im schema oder in
     # einem link; die marken sind getrennt (Ben, 3.11.2026)
     m = re.search(r"kaspa[ _-]?pulse", roh, re.I)
