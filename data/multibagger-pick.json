@@ -1,27 +1,27 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "pick": {
-  "ticker": "IRDM",
-  "name": "Iridium Communications",
-  "sector": "Communication Services",
-  "industry": "Alternative Carriers",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
-   "sp600"
+   "sp500"
   ],
-  "mult": 2.4296,
-  "pct": 143.0,
-  "from_1000": 2430,
+  "mult": 7.9349,
+  "pct": 693.5,
+  "from_1000": 7935,
   "d": "2026-12-11",
-  "close": 45.7,
+  "close": 235.11,
   "d_1y": "2025-12-11",
-  "close_1y": 18.81,
-  "low": 16.56,
-  "high": 55.72,
-  "drawdown_pct": -12.0,
+  "close_1y": 29.63,
+  "low": 29.46,
+  "high": 269.0,
+  "drawdown_pct": -0.6,
   "verified": {
    "source": "tiingo",
-   "mult": 2.4285,
-   "diff_pct": 0.05
+   "mult": 7.9349,
+   "diff_pct": 0
   },
   "company_sentence": null,
   "wiki": null
@@ -34,24 +34,20 @@
  "benchmarks": {
   "s&p 500": {
    "pct": 2.3,
-   "d": "2026-12-10",
-   "d_1y": "2025-12-10"
+   "d": "2026-12-11",
+   "d_1y": "2025-12-11"
   },
   "gold": {
-   "pct": -13.1,
-   "d": "2026-12-10",
-   "d_1y": "2025-12-10"
+   "pct": -13.3,
+   "d": "2026-12-11",
+   "d_1y": "2025-12-11"
   }
  },
  "candidates_total": 22,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 8.2208
-  },
-  {
-   "ticker": "DELL",
-   "mult": 2.5457
+   "mult": 7.9349
   },
   {
    "ticker": "IRDM",
@@ -67,11 +63,15 @@
   },
   {
    "ticker": "GKOS",
-   "mult": 2.3426
+   "mult": 2.3423
   },
   {
    "ticker": "HZO",
    "mult": 2.3257
+  },
+  {
+   "ticker": "PANW",
+   "mult": 2.3105
   },
   {
    "ticker": "ACHC",
@@ -82,19 +82,10 @@
    "mult": 2.2786
   },
   {
-   "ticker": "PANW",
-   "mult": 2.2762
+   "ticker": "XNCR",
+   "mult": 2.2222
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (3.48%)"
-  },
-  {
-   "ticker": "DELL",
-   "reason": "quellen weichen ab (14.75%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
