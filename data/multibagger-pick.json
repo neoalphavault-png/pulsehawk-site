@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -51,11 +51,11 @@
   },
   {
    "ticker": "IRDM",
-   "mult": 2.4296
+   "mult": 2.4285
   },
   {
    "ticker": "CBRL",
-   "mult": 2.3953
+   "mult": 2.3964
   },
   {
    "ticker": "MXL",
@@ -75,7 +75,7 @@
   },
   {
    "ticker": "ACHC",
-   "mult": 2.3024
+   "mult": 2.3017
   },
   {
    "ticker": "VSTS",
