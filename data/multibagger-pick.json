@@ -1,5 +1,5 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -8,19 +8,19 @@
   "indices": [
    "sp500"
   ],
-  "mult": 7.9349,
-  "pct": 693.5,
-  "from_1000": 7935,
-  "d": "2026-12-11",
-  "close": 235.11,
-  "d_1y": "2025-12-11",
-  "close_1y": 29.63,
-  "low": 29.46,
+  "mult": 7.5927,
+  "pct": 659.3,
+  "from_1000": 7593,
+  "d": "2026-12-14",
+  "close": 227.175,
+  "d_1y": "2025-12-15",
+  "close_1y": 29.92,
+  "low": 29.49,
   "high": 269.0,
-  "drawdown_pct": -0.6,
+  "drawdown_pct": -1.4,
   "verified": {
    "source": "tiingo",
-   "mult": 7.9349,
+   "mult": 7.5927,
    "diff_pct": 0
   },
   "company_sentence": null,
@@ -29,7 +29,7 @@
  "base_rate": {
   "sp500_scanned": 498,
   "sp500_doubled": 8,
-  "sp500_tripled": 1
+  "sp500_tripled": 3
  },
  "benchmarks": {
   "s&p 500": {
@@ -43,11 +43,11 @@
    "d_1y": "2025-12-11"
   }
  },
- "candidates_total": 22,
+ "candidates_total": 23,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 7.9349
+   "mult": 7.5927
   },
   {
    "ticker": "IRDM",
@@ -63,7 +63,7 @@
   },
   {
    "ticker": "GKOS",
-   "mult": 2.3423
+   "mult": 2.3401
   },
   {
    "ticker": "HZO",
@@ -71,19 +71,19 @@
   },
   {
    "ticker": "PANW",
-   "mult": 2.3105
+   "mult": 2.314
   },
   {
    "ticker": "ACHC",
    "mult": 2.3017
   },
   {
-   "ticker": "VSTS",
-   "mult": 2.2786
+   "ticker": "DELL",
+   "mult": 2.288
   },
   {
-   "ticker": "XNCR",
-   "mult": 2.2222
+   "ticker": "VSTS",
+   "mult": 2.2786
   }
  ],
  "rejected": [],
