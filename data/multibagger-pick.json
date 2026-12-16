@@ -1,26 +1,26 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "pick": {
-  "ticker": "MRNA",
-  "name": "Moderna",
-  "sector": "Health Care",
-  "industry": "Biotechnology",
+  "ticker": "IRDM",
+  "name": "Iridium Communications",
+  "sector": "Communication Services",
+  "industry": "Alternative Carriers",
   "indices": [
-   "sp500"
+   "sp600"
   ],
-  "mult": 7.5927,
-  "pct": 659.3,
-  "from_1000": 7593,
-  "d": "2026-12-14",
-  "close": 227.175,
+  "mult": 2.7324,
+  "pct": 173.2,
+  "from_1000": 2732,
+  "d": "2026-12-15",
+  "close": 48.09,
   "d_1y": "2025-12-15",
-  "close_1y": 29.92,
-  "low": 29.49,
-  "high": 269.0,
-  "drawdown_pct": -1.4,
+  "close_1y": 17.6,
+  "low": 16.56,
+  "high": 55.72,
+  "drawdown_pct": -5.9,
   "verified": {
    "source": "tiingo",
-   "mult": 7.5927,
+   "mult": 2.7324,
    "diff_pct": 0
   },
   "company_sentence": null,
@@ -33,17 +33,17 @@
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 2.3,
-   "d": "2026-12-11",
-   "d_1y": "2025-12-11"
+   "pct": 2.4,
+   "d": "2026-12-14",
+   "d_1y": "2025-12-15"
   },
   "gold": {
-   "pct": -13.3,
-   "d": "2026-12-11",
-   "d_1y": "2025-12-11"
+   "pct": -15.3,
+   "d": "2026-12-14",
+   "d_1y": "2025-12-15"
   }
  },
- "candidates_total": 23,
+ "candidates_total": 22,
  "top10": [
   {
    "ticker": "MRNA",
@@ -51,41 +51,46 @@
   },
   {
    "ticker": "IRDM",
-   "mult": 2.4285
-  },
-  {
-   "ticker": "CBRL",
-   "mult": 2.3964
+   "mult": 2.7324
   },
   {
    "ticker": "MXL",
-   "mult": 2.3479
+   "mult": 2.5041
+  },
+  {
+   "ticker": "ACHC",
+   "mult": 2.3481
   },
   {
    "ticker": "GKOS",
    "mult": 2.3401
   },
   {
+   "ticker": "CBRL",
+   "mult": 2.3325
+  },
+  {
    "ticker": "HZO",
    "mult": 2.3257
+  },
+  {
+   "ticker": "RNG",
+   "mult": 2.3174
   },
   {
    "ticker": "PANW",
    "mult": 2.314
   },
   {
-   "ticker": "ACHC",
-   "mult": 2.3017
-  },
-  {
    "ticker": "DELL",
    "mult": 2.288
-  },
-  {
-   "ticker": "VSTS",
-   "mult": 2.2786
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "ticker": "MRNA",
+   "reason": "quellen weichen ab (3.76%)"
+  }
+ ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
