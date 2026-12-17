@@ -663,6 +663,10 @@ def seite(kopf, w, csv_text):
         faqs=[], schema=["ARTICLE:%s:%s" % (kopf["veroeffentlicht"], kopf["geaendert"]), ds],
         crumbs=[("Measurement Framework", "/standard/"), (titel_, "/reports/" + kopf["slug"])],
         report=kopf["id"],
+        # die vier felder unter dem lead (Ben, 11.12.2026); stichtag ist das
+        # ende des fensters, next count aus data/next-count.json (im test aus dem kopf)
+        vier=dict(titel=titel_, kennung=kopf["id"], stichtag=iso(w["_fenster"]["bis"])[:10] if w else None,
+                  naechste=kopf.get("next_count")),
     )
 
 
@@ -688,6 +692,7 @@ def testkopf():
                        "band_von_utc": "2026-11-06T00:20:00Z", "band_bis_utc": "2026-11-06T04:50:00Z"},
         "kettenspaltung": {"min_peers": 2, "min_tiefe": 2}, "min_protokoll": 170190,
         "csv": "reports/test-chain-up1.csv", "werte": None, "og": "zcash-nu7",
+        "next_count": {"art": "height", "was": "Follow-up report", "hoehe": 200000, "datum": "2027-01-15"},
     }
 
 

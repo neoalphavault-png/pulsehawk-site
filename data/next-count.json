@@ -1,0 +1,50 @@
+{
+ "note": "Feld Next count je Berichtsseite (Ben, 11.12.2026). Schluessel ist der Pfad der Seite. art none heisst No further count scheduled; date braucht was und datum (JJJJ-MM-TT); height braucht was, hoehe und datum, das Datum steht als forecast; published braucht ziel, den Pfad der schon veroeffentlichten naechsten Seite, Titel und Datum kommen aus data/reports.json oder data/weekly. Kein Wert geht online, bevor Ben ihn bestaetigt hat: bestaetigt ist das Datum seiner Bestaetigung, ohne bricht der Bau ab (Vorschau mit PH_VORSCHLAG=1). Kommt eine neue Berichtsseite dazu, braucht sie hier einen Eintrag, und der Eintrag der vorigen Seite der Reihe wird auf published umgestellt. Nach dem Aendern: python3 scripts/b2b_pages.py",
+ "pages": {
+  "/reports/zcash-nu7": {
+   "art": "published",
+   "ziel": "/reports/zcash-nu7-30-days",
+   "vorschlag": "Die naechste Zaehlung dieser Reihe war der Follow-up nach 30 Tagen, PH-UR-2026-002, veroeffentlicht am 7.12.2026.",
+   "bestaetigt": null
+  },
+  "/reports/zcash-nu7-30-days": {
+   "art": "none",
+   "vorschlag": "Kein weiterer Follow-up zu NU7 bekannt.",
+   "bestaetigt": null
+  },
+  "/zcash-nu7": {
+   "art": "none",
+   "vorschlag": "Die Seite wird seit dem Mainnet-Stand vom 7.11.2026 nicht mehr nachgezogen. Zcash Mainnet zaehlen die Wochenberichte weiter.",
+   "bestaetigt": null
+  },
+  "/weekly/2026-11-22": {
+   "art": "published",
+   "ziel": "/weekly/2026-11-29",
+   "vorschlag": "Wochenbericht 2 ist erschienen.",
+   "bestaetigt": null
+  },
+  "/weekly/2026-11-29": {
+   "art": "published",
+   "ziel": "/weekly/2026-12-06",
+   "vorschlag": "Wochenbericht 3 ist erschienen.",
+   "bestaetigt": null
+  },
+  "/weekly/2026-12-06": {
+   "art": "date",
+   "was": "Weekly report 4",
+   "datum": "2026-12-13",
+   "vorschlag": "Die Wochenberichte erschienen am 22.11., 29.11. und 6.12.2026, jeweils sonntags. Der naechste waere Sonntag, 13.12.2026.",
+   "bestaetigt": null
+  },
+  "/cases/kaspa": {
+   "art": "none",
+   "vorschlag": "Keine Kaspa-Zaehlung geplant.",
+   "bestaetigt": null
+  },
+  "/cases/alexandria": {
+   "art": "none",
+   "vorschlag": "Keine erneute Pruefung der Verankerung von AP-0031 geplant.",
+   "bestaetigt": null
+  }
+ }
+}
