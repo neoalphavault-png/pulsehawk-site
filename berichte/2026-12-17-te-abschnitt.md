@@ -7,7 +7,7 @@
 - **Vorschlag:** Fix-PR ohne Workflow-Änderung (dieser Branch). Die Prognosestufen und das Ergebnis bekommen einen eigenen Abschnitt, und Bänder am Tag der Prognose stehen nur mit Uhrzeit.
 - **In den Repo-Einstellungen:** nichts zu setzen.
 - **Nicht gemergt.** Nach dem Merge trägt der nächste stündliche Lauf 2d, 24h und das Ergebnis von TE-001 automatisch aus der Quelle ein. Das soll erst geschehen, wenn Ben entschieden hat, ob der Test weiterläuft.
-- **Kopf:** der letzte Commit des Branch `site/te-abschnitt`, PR siehe unten.
+- **Kopf:** der letzte Commit des Branch `site/te-abschnitt`, PR #111.
 
 ## Was das Job-Log zeigt
 
