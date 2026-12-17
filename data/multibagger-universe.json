@@ -1,6 +1,6 @@
 {
- "date": "2026-12-09",
- "count": 1500,
+ "date": "2026-12-17",
+ "count": 1502,
  "rows": [
   {
    "ticker": "MMM",
@@ -6541,8 +6541,7 @@
    "sector": "Information Technology",
    "industry": "Semiconductor Materials & Equipment",
    "indices": [
-    "sp400",
-    "sp600"
+    "sp400"
    ]
   },
   {
@@ -7758,7 +7757,7 @@
   },
   {
    "ticker": "PAYC",
-   "name": "Paycom Software, Inc.",
+   "name": "Paycom",
    "wiki": null,
    "sector": "Industrials",
    "industry": "Human Resource & Employment Services[25]",
@@ -8039,7 +8038,7 @@
   },
   {
    "ticker": "RIG",
-   "name": "Transocean Ltd.",
+   "name": "Transocean",
    "wiki": null,
    "sector": "Energy",
    "industry": "Oil & Gas Drilling[29]",
@@ -8618,6 +8617,16 @@
    ]
   },
   {
+   "ticker": "TXCP",
+   "name": "Texas Capital Bancshares[35]",
+   "wiki": null,
+   "sector": "Financials",
+   "industry": "Regional Banks",
+   "indices": [
+    "sp400"
+   ]
+  },
+  {
    "ticker": "TXNM",
    "name": "TXNM Energy",
    "wiki": null,
@@ -9093,16 +9102,6 @@
    "wiki": null,
    "sector": "Financials",
    "industry": "Mortgage REITs",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "ACA",
-   "name": "Arcosa, Inc.",
-   "wiki": null,
-   "sector": "Industrials",
-   "industry": "Construction & Engineering",
    "indices": [
     "sp600"
    ]
@@ -11428,6 +11427,16 @@
    ]
   },
   {
+   "ticker": "HHH",
+   "name": "Howard Hughes Holdings",
+   "wiki": null,
+   "sector": "Real Estate",
+   "industry": "Real Estate Development",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
    "ticker": "HIW",
    "name": "Highwoods Properties",
    "wiki": null,
@@ -12898,6 +12907,16 @@
    ]
   },
   {
+   "ticker": "OLN",
+   "name": "Olin Corporation",
+   "wiki": null,
+   "sector": "Materials",
+   "industry": "Diversified Chemicals",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
    "ticker": "OMCL",
    "name": "Omnicell",
    "wiki": null,
@@ -13413,16 +13432,6 @@
    "wiki": null,
    "sector": "Communication Services",
    "industry": "Interactive Media & Services",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "QRVO",
-   "name": "Qorvo",
-   "wiki": null,
-   "sector": "Information Technology",
-   "industry": "Semiconductors",
    "indices": [
     "sp600"
    ]
@@ -14813,6 +14822,16 @@
    "wiki": null,
    "sector": "Consumer Discretionary",
    "industry": "Other Specialty Retail",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
+   "ticker": "WK",
+   "name": "Workiva",
+   "wiki": null,
+   "sector": "Information Technology",
+   "industry": "Application Software",
    "indices": [
     "sp600"
    ]
