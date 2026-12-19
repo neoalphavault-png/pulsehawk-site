@@ -1,5 +1,5 @@
 {
- "hinweis": "Track record, Rubrik scheduled protocol events (Ben, 16.11.2026). Getrennt von den Upgrade-Prognosen in track-record.json, mit eigener Zaehlung. Kleiner Test ohne Fixkosten bis nach dem Kaspa-Reward-Schritt um den 5.12.2026, dann entscheidet Ben. Prognosen 14 Tage, 7 Tage, 2 Tage und 24 Stunden vorher nach Activation Forecast v1 (PH-M-006) mit 80- und 95-%-Band. forecasts und result fuellt nur scripts/te_sync.py aus dem Zustand des Prognoselaufs; eine veroeffentlichte Prognose wird nie geaendert, der Commit dieser Datei ist ihr Zeitstempel. Wortlaut forecast, nie ein festes Datum. Nach dem Aendern: python3 scripts/b2b_pages.py",
+ "hinweis": "Track record, Rubrik scheduled protocol events (Ben, 16.11.2026). Getrennt von den Upgrade-Prognosen in track-record.json, mit eigener Zaehlung. Kleiner Test ohne Fixkosten bis nach dem Kaspa-Reward-Schritt um den 5.12.2026, dann entscheidet Ben. Prognosen 14 Tage, 7 Tage, 2 Tage und 24 Stunden vorher nach Activation Forecast v1 (PH-M-006) mit 80- und 95-%-Band. forecasts und result fuellt nur scripts/te_sync.py aus dem Zustand des Prognoselaufs, note und note_commits stehen von Hand (Ben, 19.12.2026) und bleiben beim Uebernehmen erhalten; eine veroeffentlichte Prognose wird nie geaendert, der Commit dieser Datei ist ihr Zeitstempel. Wortlaut forecast, nie ein festes Datum. Nach dem Aendern: python3 scripts/b2b_pages.py",
  "updated": "2026-11-16",
  "entries": [
   {
@@ -21,6 +21,19 @@
     "7d",
     "2d",
     "24h"
+   ],
+   "note": "The 2 day and 24 hour forecasts were stored in the public data branch of our counting repository on 2 and 3 December 2026, before the event. They were added to this page after the event, because our site update failed from 3 December on.",
+   "note_commits": [
+    {
+     "stufe": "2d",
+     "sha": "65e2e0a214c3aa5d73485289751d48c22e81cca6",
+     "utc": "2026-12-02T14:23:45Z"
+    },
+    {
+     "stufe": "24h",
+     "sha": "eb11b1cd3e18013a3c729a23bac10a0c33a239dc",
+     "utc": "2026-12-03T18:17:03Z"
+    }
    ],
    "forecasts": [
     {

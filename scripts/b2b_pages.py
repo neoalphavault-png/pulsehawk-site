@@ -828,6 +828,12 @@ def lies_te():
         for k in ("id", "event", "network", "trigger_daa", "trigger", "source", "counted_as", "methods", "stages"):
             if not e.get(k):
                 f.append("%s ohne %s" % (e.get("id", "?"), k))
+        for c in e.get("note_commits") or []:
+            if not re.fullmatch(r"[0-9a-f]{40}", c.get("sha") or "") or c.get("stufe") not in TE_STUFEN \
+                    or not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", c.get("utc") or ""):
+                f.append("%s note_commits mit falscher kennung, stufe oder zeit" % e["id"])
+        if e.get("note_commits") and not e.get("note"):
+            f.append("%s note_commits ohne note" % e["id"])
         for x in e.get("forecasts") or []:
             for k in ("stufe", "erstellt_utc", "p50_utc", "band80_utc", "band95_utc"):
                 if not x.get(k):
@@ -846,38 +852,64 @@ def te_zeit(s):
     return "%s, %s UTC" % (lang(s[:10]), s[11:16])
 
 
+def te_band(von, bis, bezug):
+    """ein band; liegt es ganz am tag der prognose (bezug), nur die uhrzeiten,
+    das datum steht direkt davor. Sonst mit vollem datum."""
+    if von[:10] == bis[:10] == bezug[:10]:
+        return "%s to %s UTC" % (von[11:16], bis[11:16])
+    return "%s to %s" % (te_zeit(von), te_zeit(bis))
+
+
 def te_eintrag(e):
     wert = {w["stufe"]: w for w in (e.get("result") or {}).get("wertung") or []}
     zeilen = [("Network", E(e["network"])),
               ("Trigger", "DAA score %s, %s, see %s" % (betrag(e["trigger_daa"]), E(e["trigger"]),
                                                        a(e["source"], E(e["source_title"])))),
               ("Counted as", E(e["counted_as"][:1].upper() + e["counted_as"][1:]))]
+    # die prognosestufen stehen in einem eigenen abschnitt: mit allen vier
+    # stufen und dem ergebnis hatte ein abschnitt 318 woerter, die textregel
+    # erlaubt unter 250, und track record events blieb seit 3.12.2026 rot
+    stufen = []
     da = {x["stufe"]: x for x in e.get("forecasts") or []}
     for st in e["stages"]:
         x = da.get(st)
         name = "Forecast %s before" % TE_STUFEN[st]
         if not x:
-            zeilen.append((name, "Not published yet"))
+            stufen.append((name, "Not published yet"))
             continue
         lead = int(x.get("vorlauf_s") or 0)
-        txt = ("%s, published %s with a lead of %d d %d h, 80%% band %s to %s, 95%% band %s to %s"
+        txt = ("%s, published %s with a lead of %d d %d h, 80%% band %s, 95%% band %s"
                % (te_zeit(x["p50_utc"]), te_zeit(x["erstellt_utc"]), lead // 86400, lead % 86400 // 3600,
-                  te_zeit(x["band80_utc"][0]), te_zeit(x["band80_utc"][1]),
-                  te_zeit(x["band95_utc"][0]), te_zeit(x["band95_utc"][1])))
+                  te_band(x["band80_utc"][0], x["band80_utc"][1], x["p50_utc"]),
+                  te_band(x["band95_utc"][0], x["band95_utc"][1], x["p50_utc"])))
         if st in wert:
             txt += ", %s" % tr_status(wert[st]["status"])
-        zeilen.append((name, txt))
+        stufen.append((name, txt))
     r = e.get("result")
     if r and r.get("zeit_utc"):
-        zeilen.append(("Result", "%s by header time, counted, DAA score %s" % (te_zeit(r["zeit_utc"]), betrag(r["daa"]))))
+        stufen.append(("Result", "%s by header time, counted, DAA score %s" % (te_zeit(r["zeit_utc"]), betrag(r["daa"]))))
     elif r:
-        zeilen.append(("Result", "Not counted, the trigger block fell outside the window of our node"))
+        stufen.append(("Result", "Not counted, the trigger block fell outside the window of our node"))
     else:
-        zeilen.append(("Result", "Not counted yet"))
+        stufen.append(("Result", "Not counted yet"))
+    if e.get("note"):
+        # hinweis zu nachgetragenen stufen (Ben, 19.12.2026), im ersten abschnitt,
+        # der abschnitt mit den stufen hat schon 189 woerter. Die commits stehen
+        # nur als kennung ohne link, ein link auf das zaehl-repo nennt dessen
+        # namen, und den darf pulsehawk.io nicht zeigen (Ben, 3.11.2026)
+        txt = E(e["note"])
+        cs = ["commit <code>%s</code> of %s holds the %s forecast" % (E(c["sha"][:8]), te_zeit(c["utc"]), TE_STUFEN[c["stufe"]].rstrip("s"))
+              for c in e.get("note_commits") or []]
+        if cs:
+            satz = ", ".join(cs)
+            txt += " " + satz[:1].upper() + satz[1:] + "."
+        zeilen.append(("Note", txt))
     zeilen.append(("Methods", ", ".join(a("/method#" + m.lower(), m) for m in e["methods"])))
+    dl = lambda zs: "".join("<dt>%s</dt><dd>%s</dd>" % z for z in zs)
     return ('<div class="tre" id="%s"><h2>%s, %s</h2><dl>%s</dl></div>'
-            % (e["id"].lower(), E(e["id"]), E(e["event"]),
-               "".join("<dt>%s</dt><dd>%s</dd>" % z for z in zeilen)))
+            '<div class="tre" id="%s-forecasts"><h2>Which forecasts did we publish for %s?</h2><dl>%s</dl></div>'
+            % (e["id"].lower(), E(e["id"]), E(e["event"]), dl(zeilen),
+               e["id"].lower(), E(e["id"]), dl(stufen)))
 
 
 def te_zahl(eintraege):
