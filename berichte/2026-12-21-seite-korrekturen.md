@@ -1,25 +1,49 @@
 FÜR DAS FENSTER
 
-- **Roter Lauf:** track record events ist seit 3.12.2026 rot, bis 19.12. 40 Läufe in Folge. Ursache: Seit der 2d-Stufe hat der TE-001-Abschnitt auf /track-record mehr als 250 Wörter, `b2b_check` bricht vor dem Commit ab. TE_QUELLE ist in Ordnung. Der Fix ist PR #111 und wartet auf Bens Entscheidung, ob TE-001 weiterläuft.
+- **Roter Lauf behoben:** PR #111 ist gemergt (Selbst-Merge, Merge-Commit f6066e1). Der Bot-Lauf vom 19.12., 21:39 UTC war grün und hat 2d, 24h und das Ergebnis von TE-001 eingetragen (Commit 10afd0d).
+  - Auf pulsehawk.io/track-record steht jetzt ein Hinweis, dass die beiden Stufen vor dem Ereignis im Zähl-Repo lagen.
+  - Die Commits stehen dort ohne Link, siehe Punkt 1.
 - **/contact:** X-Link zeigt auf x.com/pulsehawkio. Das Budget-Feld und die Budget-Frage sind weg, das Formular schickt `BUDGET=not asked`. Der Platzhalter lautet „Two weeks around a hard fork“.
 - **NU8 auf der Startseite: nicht gebaut.** In pulsehawk/methods gibt es keine NU8-Datendatei (letzter Commit auf main 7.12.2026). Zahlen aus dem Auftragstext übernehme ich nicht.
-- **Vergangene Termine:** fünf Stellen, unten aufgelistet, nichts geändert. Am wichtigsten ist /track-record mit TE-001 ohne 2d, 24h und Ergebnis.
-- **Kopf:** PR #112, Branch `site/seite-korrekturen`, inhaltlicher Commit 07b706f. Ben merged.
+- **Vergangene Termine:** sechs Stellen, unten aufgelistet. Behoben sind /track-record (durch #111) und der Platzhalter auf /contact. Die übrigen vier bleiben bis zu deiner Entscheidung.
+- **Kopf:** PR #112, Branch `site/seite-korrekturen`, nach dem Merge von #111 auf main 10afd0d gerebaset. Ben merged.
 
 # Seite zur Zcash-Abstimmung: sechs Korrekturen (Auftrag 19.12.2026)
 
-## 1. Ursache des roten Laufs track record events
+## 1. Roter Lauf track record events: behoben
 
-Der ausführliche Bericht steht in `berichte/2026-12-17-te-abschnitt.md` im Branch von PR #111. Weil #111 nicht gemergt ist, war er auf main nicht zu sehen. Kurzfassung:
+Der ausführliche Bericht steht in `berichte/2026-12-17-te-abschnitt.md`, seit dem Merge von #111 auch auf main.
 
-- **Rot seit:** 3.12.2026, 05:19 UTC (Run 47041761642), nicht erst seit 12.12. Seitdem ist jeder Lauf rot, bis 19.12., 18:37 UTC (Run 50524632862) 40 Läufe in Folge. Der letzte grüne Lauf war am 2.12., 04:44 UTC.
-- **Job-Log:** `te_sync.py` liest TE_QUELLE ohne Fehler und meldet „neu: prognose 2d, prognose 24h, ergebnis“. `b2b_check` meldet dann „track-record.html, abschnitt 11 hat 318 woerter“ (Regel unter 250). Der Lauf endet mit Exit 1 und committet nichts.
-- **Ursache:** TE-001 steht mit Definition, vier Prognosestufen und Ergebnis unter einer einzigen h2. Ab der 2d-Stufe ist das zu lang.
-- **Repo-Einstellungen:** Nichts zu setzen, TE_QUELLE ist richtig.
-- **Fix in PR #111:** nur `te_eintrag` in `scripts/b2b_pages.py`, ohne Workflow-Änderung.
-  - Prognosestufen und Ergebnis bekommen einen eigenen Abschnitt, Bänder am Tag der Prognose stehen nur mit Uhrzeit.
-  - Mit dem nachgestellten nächsten Bot-Lauf haben die Abschnitte 57 und 189 Wörter, alle Prüfungen grün.
-- **Warum nicht gemergt:** Nach dem Merge trägt der nächste stündliche Lauf 2d, 24h und das Ergebnis von TE-001 aus der Quelle ein. Das soll erst geschehen, wenn Ben entschieden hat, ob der Test weiterläuft. Nichts ist von Hand eingetragen.
+**Ursache**
+- Rot seit 3.12.2026, 05:19 UTC, nicht erst seit 12.12. Bis 19.12. waren es 40 rote Läufe in Folge.
+- Seit der 2d-Stufe hatte der TE-001-Abschnitt auf /track-record mehr als 250 Wörter (zuletzt 318). `b2b_check` brach deshalb vor dem Commit ab.
+- TE_QUELLE war in Ordnung, in den Repo-Einstellungen ist nichts zu setzen.
+
+**Fix (PR #111)**
+- TE-001 steht jetzt in zwei Abschnitten. Bänder am Tag der Prognose stehen nur mit Uhrzeit.
+- Neu nach Bens Auftrag vom 19.12.: eine Zeile „Note“ im ersten Abschnitt. Sie hat Bens Text Wort für Wort, dazu die Commits 65e2e0a2 (2.12.2026, 14:23 UTC) und eb11b1cd (3.12.2026, 18:17 UTC).
+  - Beide Commits habe ich im Zähl-Repo gelesen. Sie enthalten die 2d- und die 24h-Prognose genau so, wie sie jetzt auf der Seite stehen.
+- **Abweichung vom Auftrag:** Die Commits stehen ohne Link.
+  - Die Adresse eines Commits dort enthält den Repo-Namen „kaspa-pulse“. Seit 3.11. darf pulsehawk.io Kaspa Pulse auch in Links nicht nennen.
+  - `b2b_check` prüft das im rohen HTML. Mit Link wäre der Bot-Lauf an derselben Stelle wieder rot geworden.
+- `te_sync.py` übernimmt nur `forecasts` und `result`. `note` und `note_commits` bleiben erhalten, ein neuer Fall im Selbsttest prüft das.
+- Den nächsten Bot-Lauf habe ich vorher in einer getrennten Arbeitskopie nachgestellt.
+  - Die Schritte `te_sync`, `b2b_pages`, `b2b_check track-record.html` und `secret_scan --baum` waren alle grün.
+  - Die Abschnitte hatten 129 und 170 Wörter.
+- Keine Workflow-Datei geändert.
+
+**Selbst-Merge und Abnahme**
+- **PR #111:** Merge-Commit f6066e1, 19.12., 19:38 UTC, nach der Regel vom 26.10.: keine Workflow-, deploy- oder c2-Datei, Checks grün, Textregeln bestanden.
+- **Live nach dem Merge:** Die Zeile „Note“ steht auf pulsehawk.io/track-record.
+- **Erster Bot-Lauf nach dem Merge:** Run 50543063327, 19.12., 21:39 UTC, grün, Commit 10afd0d „prognose 2d, prognose 24h, ergebnis“.
+  - Den stündlichen Termin habe ich nicht abgewartet. Der Zeitplan war seit 18:37 UTC ausgeblieben, GitHub startete ihn zuletzt nur alle 4 bis 6 Stunden.
+  - Deshalb habe ich denselben Workflow über `workflow_dispatch` gestartet. Die Schritte sind dieselben.
+- **Abnahme auf pulsehawk.io/track-record, 19.12., nach 21:40 UTC:**
+  - Forecast 2 days before 5 December 2026, 00:35 UTC, published 2 December 2026, 14:23 UTC.
+  - Forecast 24 hours before 5 December 2026, 00:40 UTC, published 3 December 2026, 18:16 UTC.
+  - Result 5 December 2026, 00:32 UTC by header time, counted, DAA score 610,101,003.
+  - Zähler: 2 im 80-%-Band, 0 nur im 95-%-Band, 2 außerhalb, 0 offen.
+  - Die Zeile „Note“ ist noch da. „Not published yet“ und „Not counted yet“ stehen nicht mehr auf der Seite.
 
 ## 2. /contact, X-Link
 
@@ -59,8 +83,8 @@ Durchsucht habe ich alle gebauten Seiten und llms.txt, Stand 19.12.2026. Gesucht
 
 | Seite | Stelle | Warum vorbei |
 |---|---|---|
-| /track-record | TE-001: „Forecast 2 days before Not published yet“, „Forecast 24 hours before Not published yet“, „Result Not counted yet“; Zähler „2 published forecasts … 2 open“ | Der Schritt fiel am 5.12.2026, 00:32 UTC. Beide Stufen und das Ergebnis liegen in der Quelle. Ursache ist der rote Lauf, siehe Punkt 1. |
-| /upgrades (live) | BNB Chain Jenner mainnet, 8 December 2026, Status „scheduled“ unter „Which upgrades are coming?“ | Live seit 8.12. vorbei. Die Seite wurde seit 7.12. nicht neu gebaut. Der Neubau in diesem PR zeigt „awaiting confirmation“ (aus dem Erzeuger, nicht von Hand). |
+| /track-record | TE-001: „Forecast 2 days before Not published yet“, „Forecast 24 hours before Not published yet“, „Result Not counted yet“; Zähler „2 published forecasts … 2 open“ | Der Schritt fiel am 5.12.2026, 00:32 UTC. **Behoben** durch #111 und den Bot-Lauf vom 19.12., 21:39 UTC, siehe Punkt 1. |
+| /upgrades | BNB Chain Jenner mainnet, 8 December 2026, Status „scheduled“ unter „Which upgrades are coming?“ | Seit 8.12. vorbei. **Behoben** durch den Neubau mit #111: Live steht jetzt „awaiting confirmation“ (aus dem Erzeuger, nicht von Hand). |
 | /upgrades | Bitcoin Cash chipnet, 15 November 2026, und nach dem Neubau BNB Jenner stehen weiter unter der Überschrift „Which upgrades are coming?“ | Beide sind als „awaiting confirmation“ markiert, die Überschrift sagt aber „coming“. |
 | /upgrades | Zcash NU8 mainnet „proposed“, kein Datum | Laut Auftrag am 17.12.2026 aktiviert. Für den Kalender fehlt eine Quelle im Repo. |
 | /zcash-nu7 | FAQ „When does Zcash NU7 activate?“ und „The block target spacing drops from 75 s to 25 s with NU7“ | NU7 aktivierte am 6.11.2026. Die Antwort steht schon in der Vergangenheit, Frage und Satz in der Gegenwart. |
@@ -76,11 +100,12 @@ Fehltreffer der Suche, kein Handlungsbedarf:
 - Selbsttests: `b2b_check` 0 von 32 falsch, `report_waechter` 0 von 55 falsch, `datiert` 0 von 15 falsch. pyflakes ohne Befund.
 - Kein Treffer für Kaspa Pulse und gokugalax auf /contact und in llms.txt. Die Textprüfung prüft Kaspa Pulse auf jeder Seite.
 - /contact bei 390 und 1440 px: keine waagrechte Scrollbreite, keine JS-Fehler. Das Formular sendet NETWORK, SCOPE, TIMING, BUDGET und EMAIL sowie Brevos versteckte Felder. Bilder liegen in `berichte/2026-12-21-seite-korrekturen/`.
-- Nicht angefasst: Method, Independence, Corrections, Rohdaten, „Who pays us“, Workflow-Dateien. Neu gebaut haben sich nur /contact, llms.txt, die Startseite (Baudatum) und /upgrades (BNB Jenner).
+- Nicht angefasst: Method, Independence, Corrections, Rohdaten, „Who pays us“, Workflow-Dateien.
+- Nach dem Rebase auf main (10afd0d) neu gebaut: 0 von 29 Seiten mit Funden. Der PR ändert nur noch /contact, llms.txt, die beiden Skripte und den Bericht. Startseite und /upgrades sind schon über #111 auf main.
 
 ## Offene Fragen an Ben
 
-1. **TE-001:** Läuft der Test weiter, und soll PR #111 gemergt werden? Danach trägt der Bot 2d, 24h und das Ergebnis ein.
+1. **Commit-Links auf /track-record:** Sollen die beiden Commits trotz der Markenregel verlinkt werden? Dafür braucht es eine Ausnahme für genau diese Adresse, in der Regel und in `b2b_check.py`.
 2. **NU8:** Wann liegt die Datendatei in pulsehawk/methods? Ohne sie gibt es keinen Eintrag auf der Startseite. Soll ich den Kalendereintrag NU8 auf „activated“ setzen, sobald es eine Quelle gibt (ZIP oder Release plus unsere Zählung)?
 3. **/upgrades:** Soll ich vergangene Termine aus „Which upgrades are coming?“ in einen eigenen Abschnitt verschieben, etwa „Which upgrades await confirmation?“?
 4. **/zcash-nu7:** FAQ-Frage und Satz zur Blockzeit in die Vergangenheit setzen? Nach dem Auftrag bisher nur gelistet.
@@ -89,4 +114,5 @@ Fehltreffer der Suche, kein Handlungsbedarf:
 ## Was Ben tun muss
 
 - PR #112 prüfen und mergen (Wunsch: bis Mo 21.12., 12:00).
-- Die Fragen 1 und 2 entscheiden. Davon hängen /track-record und der NU8-Eintrag ab.
+- Frage 2 entscheiden, davon hängt der NU8-Eintrag ab. In pulsehawk/methods liegt am 19.12., 21:45 UTC weiter keine NU8-Datei.
+- Frage 1 entscheiden (Links ja oder nein).
