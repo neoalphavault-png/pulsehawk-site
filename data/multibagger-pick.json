@@ -1,26 +1,26 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "pick": {
-  "ticker": "MXL",
-  "name": "MaxLinear, Inc.",
-  "sector": "Information Technology",
-  "industry": "Semiconductors",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
-   "sp600"
+   "sp500"
   ],
-  "mult": 3.2285,
-  "pct": 222.8,
-  "from_1000": 3228,
-  "d": "2026-12-17",
-  "close": 54.82,
-  "d_1y": "2025-12-17",
-  "close_1y": 16.98,
-  "low": 15.72,
-  "high": 128.03,
-  "drawdown_pct": -7.4,
+  "mult": 7.779,
+  "pct": 677.9,
+  "from_1000": 7779,
+  "d": "2026-12-18",
+  "close": 240.76,
+  "d_1y": "2025-12-18",
+  "close_1y": 30.95,
+  "low": 29.49,
+  "high": 269.0,
+  "drawdown_pct": -4.7,
   "verified": {
    "source": "tiingo",
-   "mult": 3.2285,
+   "mult": 7.779,
    "diff_pct": 0
   },
   "company_sentence": null,
@@ -28,26 +28,26 @@
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 11,
+  "sp500_doubled": 18,
   "sp500_tripled": 3
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 7.1,
-   "d": "2026-12-17",
-   "d_1y": "2025-12-17"
+   "pct": 7.5,
+   "d": "2026-12-18",
+   "d_1y": "2025-12-18"
   },
   "gold": {
-   "pct": -15.0,
-   "d": "2026-12-17",
-   "d_1y": "2025-12-17"
+   "pct": -16.2,
+   "d": "2026-12-18",
+   "d_1y": "2025-12-18"
   }
  },
- "candidates_total": 31,
+ "candidates_total": 40,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 7.3881
+   "mult": 7.779
   },
   {
    "ticker": "MXL",
@@ -58,39 +58,34 @@
    "mult": 2.921
   },
   {
+   "ticker": "DELL",
+   "mult": 2.8815
+  },
+  {
+   "ticker": "BE",
+   "mult": 2.6539
+  },
+  {
+   "ticker": "PANW",
+   "mult": 2.6224
+  },
+  {
+   "ticker": "AMD",
+   "mult": 2.5507
+  },
+  {
    "ticker": "LSCC",
    "mult": 2.5238
   },
   {
-   "ticker": "ALKS",
-   "mult": 2.4611
+   "ticker": "OKTA",
+   "mult": 2.4812
   },
   {
-   "ticker": "PANW",
-   "mult": 2.4334
-  },
-  {
-   "ticker": "DELL",
-   "mult": 2.4127
-  },
-  {
-   "ticker": "CBRL",
-   "mult": 2.3932
-  },
-  {
-   "ticker": "ACHC",
-   "mult": 2.3462
-  },
-  {
-   "ticker": "GKOS",
-   "mult": 2.3323
+   "ticker": "XNCR",
+   "mult": 2.4665
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (7.38%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
