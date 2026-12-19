@@ -3,6 +3,13 @@
 Stand: 11.12.2026, Branch `site/vier-felder`, PR #110.
 Kopf: der letzte Commit des Branch.
 
+Rebase 19.12.2026, nach dem Merge von #111 (Bens Auftrag):
+- Der Branch liegt jetzt auf main 10afd0d.
+- Einziger Konflikt war das erzeugte `index.html`. Ich habe den Stand von main übernommen und dann mit `PH_VORSCHLAG=1` neu gebaut.
+- Ergebnis: 0 von 29 Seiten mit Funden, kein Unterschied zum committeten Stand. /track-record behält den TE-001-Hinweis und das Ergebnis.
+- Ohne `PH_VORSCHLAG` bricht der Bau weiter ab, wie vorgesehen, bis Ben die Next-count-Werte bestätigt.
+- Selbsttests: `b2b_check` 0 von 32 falsch, `report_waechter` 0 von 87 falsch, `datiert` 0 von 18 falsch, `te_sync` 6 von 6 richtig.
+
 Kurz:
 - Alle acht Berichtsseiten tragen direkt unter dem Lead denselben Block mit Published, Cite as, Licence und Next count.
 - Wächter, `b2b_check` und Selbsttest schlagen fehl, sobald eines der vier Felder fehlt.
