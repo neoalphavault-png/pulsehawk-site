@@ -4,7 +4,7 @@ FÜR DAS FENSTER
 - **/contact:** X-Link zeigt auf x.com/pulsehawkio. Das Budget-Feld und die Budget-Frage sind weg, das Formular schickt `BUDGET=not asked`. Der Platzhalter lautet „Two weeks around a hard fork“.
 - **NU8 auf der Startseite: nicht gebaut.** In pulsehawk/methods gibt es keine NU8-Datendatei (letzter Commit auf main 7.12.2026). Zahlen aus dem Auftragstext übernehme ich nicht.
 - **Vergangene Termine:** fünf Stellen, unten aufgelistet, nichts geändert. Am wichtigsten ist /track-record mit TE-001 ohne 2d, 24h und Ergebnis.
-- **Kopf:** der letzte Commit des Branch `site/seite-korrekturen`, PR siehe unten. Ben merged.
+- **Kopf:** PR #112, Branch `site/seite-korrekturen`, inhaltlicher Commit 07b706f. Ben merged.
 
 # Seite zur Zcash-Abstimmung: sechs Korrekturen (Auftrag 19.12.2026)
 
@@ -88,5 +88,5 @@ Fehltreffer der Suche, kein Handlungsbedarf:
 
 ## Was Ben tun muss
 
-- Diesen PR prüfen und mergen (Wunsch: bis Mo 21.12., 12:00).
+- PR #112 prüfen und mergen (Wunsch: bis Mo 21.12., 12:00).
 - Die Fragen 1 und 2 entscheiden. Davon hängen /track-record und der NU8-Eintrag ab.
