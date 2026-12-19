@@ -828,6 +828,12 @@ def lies_te():
         for k in ("id", "event", "network", "trigger_daa", "trigger", "source", "counted_as", "methods", "stages"):
             if not e.get(k):
                 f.append("%s ohne %s" % (e.get("id", "?"), k))
+        for c in e.get("note_commits") or []:
+            if not re.fullmatch(r"[0-9a-f]{40}", c.get("sha") or "") or c.get("stufe") not in TE_STUFEN \
+                    or not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", c.get("utc") or ""):
+                f.append("%s note_commits mit falscher kennung, stufe oder zeit" % e["id"])
+        if e.get("note_commits") and not e.get("note"):
+            f.append("%s note_commits ohne note" % e["id"])
         for x in e.get("forecasts") or []:
             for k in ("stufe", "erstellt_utc", "p50_utc", "band80_utc", "band95_utc"):
                 if not x.get(k):
@@ -886,6 +892,18 @@ def te_eintrag(e):
         stufen.append(("Result", "Not counted, the trigger block fell outside the window of our node"))
     else:
         stufen.append(("Result", "Not counted yet"))
+    if e.get("note"):
+        # hinweis zu nachgetragenen stufen (Ben, 19.12.2026), im ersten abschnitt,
+        # der abschnitt mit den stufen hat schon 189 woerter. Die commits stehen
+        # nur als kennung ohne link, ein link auf das zaehl-repo nennt dessen
+        # namen, und den darf pulsehawk.io nicht zeigen (Ben, 3.11.2026)
+        txt = E(e["note"])
+        cs = ["commit <code>%s</code> of %s holds the %s forecast" % (E(c["sha"][:8]), te_zeit(c["utc"]), TE_STUFEN[c["stufe"]].rstrip("s"))
+              for c in e.get("note_commits") or []]
+        if cs:
+            satz = ", ".join(cs)
+            txt += " " + satz[:1].upper() + satz[1:] + "."
+        zeilen.append(("Note", txt))
     zeilen.append(("Methods", ", ".join(a("/method#" + m.lower(), m) for m in e["methods"])))
     dl = lambda zs: "".join("<dt>%s</dt><dd>%s</dd>" % z for z in zs)
     return ('<div class="tre" id="%s"><h2>%s, %s</h2><dl>%s</dl></div>'

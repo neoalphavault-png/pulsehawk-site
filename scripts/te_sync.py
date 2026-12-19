@@ -79,6 +79,9 @@ def selbsttest():
         fall.append(True)
     e3, neu3 = uebernehmen(e1, dict(z, ergebnis={"zeit_utc": "x"}))
     fall.append(e3["result"] == {"zeit_utc": "x"} and neu3 == ["ergebnis"])
+    # von hand gesetzte felder wie note bleiben beim uebernehmen erhalten (Ben, 19.12.2026)
+    e4, _ = uebernehmen(dict(e, note="n", note_commits=[{"sha": "a"}]), dict(z, ergebnis={"zeit_utc": "x"}))
+    fall.append(e4["note"] == "n" and e4["note_commits"] == [{"sha": "a"}] and e4["result"] == {"zeit_utc": "x"})
     print("%d von %d faellen richtig" % (sum(fall), len(fall)))
     return 0 if all(fall) else 1
 
