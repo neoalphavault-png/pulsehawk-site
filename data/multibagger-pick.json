@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -43,7 +43,7 @@
    "d_1y": "2025-12-18"
   }
  },
- "candidates_total": 40,
+ "candidates_total": 41,
  "top10": [
   {
    "ticker": "MRNA",
@@ -51,7 +51,7 @@
   },
   {
    "ticker": "MXL",
-   "mult": 3.2285
+   "mult": 3.0797
   },
   {
    "ticker": "IRDM",
@@ -75,15 +75,15 @@
   },
   {
    "ticker": "LSCC",
-   "mult": 2.5238
+   "mult": 2.5344
+  },
+  {
+   "ticker": "ALKS",
+   "mult": 2.502
   },
   {
    "ticker": "OKTA",
    "mult": 2.4812
-  },
-  {
-   "ticker": "XNCR",
-   "mult": 2.4665
   }
  ],
  "rejected": [],
