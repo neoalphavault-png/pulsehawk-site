@@ -21,8 +21,8 @@ Blockhoehe plus "forecast" (bis 8.11. "estimate"); Mess- und Report-Seiten trage
 Zeile "Measurement uncertainty" und den Block "reproduce this".
 Ab 5.11.2026 (Ben): "now" und "live" als ganzes Wort sind rot; ein Betrag mit
 €, EUR, $ oder USD im sichtbaren Text, in Title, Description oder Schema ist
-rot, ausser in den Optionen des Budget-Felds auf /contact; im Schema sind
-Offer, price und priceCurrency rot.
+rot, seit 19.12.2026 auch auf /contact (das Budget-Feld ist entfernt); im
+Schema sind Offer, price und priceCurrency rot.
 
     python3 scripts/b2b_check.py datei.html ...
     python3 scripts/b2b_check.py --selbsttest
@@ -80,9 +80,9 @@ PROGNOSE = re.compile(r"\b(forecasts?|expected|expect|arrives?|will (activate|re
 ZEITANGABE = re.compile(r"\b\d{1,2}:\d{2}\b|\b\d{1,2} (January|February|March|April|May|June|July|"
                         r"August|September|October|November|December)\b")
 # Keine Preise oeffentlich (Ben, 5.11.2026). Ein Betrag mit €, EUR, $ oder USD
-# im sichtbaren Text, in Title, Description oder Schema ist rot. Ausnahme nur die
-# Optionen des Budget-Felds im Formular auf /contact. Im Schema sind Offer,
-# price und priceCurrency rot.
+# im sichtbaren Text, in Title, Description oder Schema ist rot, auf jeder Seite.
+# Die Ausnahme fuer das Budget-Feld auf /contact ist mit dem Feld entfallen
+# (Ben, 19.12.2026). Im Schema sind Offer, price und priceCurrency rot.
 RE_BETRAG = re.compile(r"(€|\$)\s?\d|\d\s?(€|\$)|\b(eur|usd)\s?\d|\d\s?(eur|usd)\b", re.I)
 BUDGET_SEITE = "contact.html"
 
@@ -373,11 +373,8 @@ def pruefe(datei, roh=None):
     sichtbar = " ".join(p.teile + p.attrtext)
     sichtbar = re.sub(r"\s+", " ", sichtbar)
     f += funde_text(sichtbar, datei)
-    # betraege, auf /contact ohne die optionen des budget-felds
-    if os.path.basename(datei) == BUDGET_SEITE:
-        f += funde_betrag(re.sub(r"\s+", " ", " ".join(p.ohne_budget + p.attrtext)))
-    else:
-        f += funde_betrag(sichtbar)
+    # betraege auf jeder seite, auch auf /contact (Ben, 19.12.2026)
+    f += funde_betrag(sichtbar)
     for block in p.bloecke:
         # abkuerzungen beenden keinen satz ("Art. 6 (1)(f) GDPR"), und eine
         # nummerierte ueberschrift ("1. Controller") ist kein satz
@@ -511,17 +508,17 @@ def selbsttest():
     soll = ["echtzeit-wort 'live'", "echtzeit-wort 'now'"]
     falsch += k != soll
     print("  %s  echtzeit %s, erwartet %s" % ("ok  " if k == soll else "FEHL", k, soll))
-    # betraege im sichtbaren text rot, die budget-optionen auf /contact nicht
-    # (Ben, 5.11.2026)
+    # betraege im sichtbaren text rot (Ben, 5.11.2026), seit 19.12.2026 auch
+    # in einem auswahlfeld auf /contact
     seite = ('<html><head><title>T</title></head><body><h1>T</h1><p>Review from 250 € per window.</p>'
              '<select name="BUDGET"><option>Under 1,000 €</option></select></body></html>')
     k_andere = [x for x in pruefe("x.html", seite) if x.startswith("betrag")]
     k_contact = [x for x in pruefe(BUDGET_SEITE, seite) if x.startswith("betrag")]
     k_nur_budget = [x for x in pruefe(BUDGET_SEITE, seite.replace("Review from 250 € per window.", "Ask for a quote."))
                     if x.startswith("betrag")]
-    ok = len(k_andere) == 1 and len(k_contact) == 1 and not k_nur_budget
+    ok = len(k_andere) == 1 and len(k_contact) == 1 and len(k_nur_budget) == 1
     falsch += not ok
-    print("  %s  betrag, andere seite %d, contact mit betrag %d, contact nur budget %d, erwartet 1, 1, 0"
+    print("  %s  betrag, andere seite %d, contact mit betrag %d, contact nur budget %d, erwartet 1, 1, 1"
           % ("ok  " if ok else "FEHL", len(k_andere), len(k_contact), len(k_nur_budget)))
     k = [x for x in funde_text("Our estimate was early. Our forecast was late.", "x.html") if "forecast" in x]
     falsch += len(k) != 1

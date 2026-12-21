@@ -85,8 +85,8 @@ def lang(iso):
 
 # --- keine preise oeffentlich (Ben, 5.11.2026) ------------------------------
 # Preise nennen wir nur noch im Angebot nach einem Gespraech. An der Stelle der
-# Preise steht ein Satz mit Link auf /contact. Die Budgetspannen im Formular
-# auf /contact bleiben.
+# Preise steht ein Satz mit Link auf /contact. Seit 19.12.2026 fragt das
+# Formular auf /contact auch nicht mehr nach einem Budget (Ben).
 ANGEBOT_SATZ = "Scoped per network and window."
 PREIS_FREI_STAND = "2026-11-05"
 UPGRADE_V2_STAND = "2026-11-10"
@@ -2438,8 +2438,6 @@ def seiten():
     c_faq = [
         ("What happens after I send the form?",
          "We reply from hello@pulsehawk.io within one business day, with questions or a written offer."),
-        ("Do I need a fixed budget?",
-         "No. The range helps us suggest a scope, and not sure yet is a fine answer."),
     ]
     if BREVO_FORM_URL:
         # mit Brevo zaehlt der Tracker das Absenden ueber die Klasse, genau
@@ -2455,15 +2453,16 @@ def seiten():
         form_open = ('<form class="form" method="post" '
                      'enctype="text/plain" action="mailto:%s?subject=Measurement%%20request" '
                      'data-mailto="%s">' % (E(KONTAKT_MAIL), E(KONTAKT_MAIL)))
-    budgets = ["Under 1,000 €", "1,000 to 2,500 €", "2,500 to 5,000 €",
-               "5,000 to 15,000 €", "Over 15,000 €", "Not sure yet"]
+    # kein budget-feld mehr (Ben, 19.12.2026). Die Brevo-Liste kennt BUDGET; das
+    # formular schickt einen festen neutralen wert, falls Brevo das feld verlangt.
+    BUDGET_FEST = "not asked"
     S.append(dict(
         datei="contact.html", pfad="/contact", og="contact",
         title="Request a measurement | PulseHawk",
-        desc=("Request an independent blockchain measurement. Tell us network, scope, timing "
-              "and budget. We reply to each request by email within one business day."),
+        desc=("Request an independent blockchain measurement. Tell us the network, what to "
+              "measure and when. We reply to each request by email within one business day."),
         h1="Request a measurement",
-        lead=("Four questions and your email. Tell us which network, what you want measured "
+        lead=("Three questions and your email. Tell us which network, what you want measured "
               "and when, and we answer with questions or an offer. You can also write to %s."
               % a("mailto:" + KONTAKT_MAIL, E(KONTAKT_MAIL))),
         body="""
@@ -2474,9 +2473,8 @@ def seiten():
 <label for="f-scope">What to measure</label>
 <textarea id="f-scope" name="SCOPE" rows="4" maxlength="200" required placeholder="A TPS claim, a launch week, an upcoming hard fork"></textarea>
 <label for="f-when">When</label>
-<input id="f-when" name="TIMING" type="text" maxlength="200" required placeholder="Launch on 3 December 2026">
-<label for="f-budget">Budget range</label>
-<select id="f-budget" name="BUDGET" required><option value="">Choose a range</option>%s</select>
+<input id="f-when" name="TIMING" type="text" maxlength="200" required placeholder="Two weeks around a hard fork">
+<input type="hidden" name="BUDGET" value="%s">
 <label for="f-email">Your email</label>
 <input id="f-email" name="EMAIL" type="email" required autocomplete="email">
 <input type="text" name="email_address_check" value="" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -2492,9 +2490,9 @@ def seiten():
 <div class="person"><img src="/hawk.png" alt="" width="48" height="51" loading="lazy"><div><b>Your contact</b><br>Ben, founder<br>%s · %s</div></div>
 </section>
 %s
-""" % (form_open, "".join('<option>%s</option>' % b for b in budgets),
+""" % (form_open, E(BUDGET_FEST, quote=True),
        a("/datenschutz.html", "privacy"), E(KONTAKT_MAIL), a("mailto:" + KONTAKT_MAIL, E(KONTAKT_MAIL)),
-       a("https://x.com/gokugalax", "x.com/gokugalax"),
+       a("https://x.com/pulsehawkio", "x.com/pulsehawkio"),
        a("mailto:" + KONTAKT_MAIL, E(KONTAKT_MAIL)), faq_html(c_faq)),
         faqs=c_faq,
         schema=[],
@@ -2635,7 +2633,7 @@ MAILTO_JS = """
 (function(){var f=document.querySelector('form[data-mailto]');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;
 var g=function(n){var x=f.elements[n];return x?x.value:'';};
-var b='Network '+g('NETWORK')+'\\nWhat to measure '+g('SCOPE')+'\\nWhen '+g('TIMING')+'\\nBudget '+g('BUDGET')+'\\nEmail '+g('EMAIL');
+var b='Network '+g('NETWORK')+'\\nWhat to measure '+g('SCOPE')+'\\nWhen '+g('TIMING')+'\\nEmail '+g('EMAIL');
 location.href='mailto:'+f.getAttribute('data-mailto')+'?subject='+encodeURIComponent('Measurement request')+'&body='+encodeURIComponent(b);});})();
 </script>"""
 
