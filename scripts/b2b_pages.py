@@ -711,7 +711,7 @@ var ss=document.querySelectorAll('.home main section');d.classList.add('mo');for
 # juengsten Mainnet-Stand, gekuerzt nach data/zcash-nu7/mainnet-stand.json
 # (scripts/zcash_stand.py). Jede Zahl traegt Datum und counted, computed
 # oder source.
-ZCASH_TEXT_STAND = "2026-11-09"   # letzte aenderung am text der seite (forecast statt estimate, Ben 9.11.2026)
+ZCASH_TEXT_STAND = "2026-12-21"   # letzte aenderung am text der seite (FAQ zu NU7 in der vergangenheit, Ben 21.12.2026)
 ZCASH_STAND_DATEI = "data/zcash-nu7/mainnet-stand.json"
 ZEBRA_700 = "https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0"
 ZIP_218 = "https://github.com/zcash/zips/blob/main/zips/zip-0218.md"
@@ -738,7 +738,7 @@ VIER_FELDER_STANDARD = """
 <li><b>Published.</b> The date the page went up. A corrected page adds Updated with the date of the correction. Both match datePublished and dateModified in the structured data.</li>
 <li><b>Cite as.</b> One line to copy, with PulseHawk and the year, the title, the report ID, the cut-off of the data and the short address of the page.</li>
 <li><b>Licence.</b> Data from PulseHawk, licensed CC BY 4.0, with a link to the licence text. The structured data carries the same licence.</li>
-<li><b>Next count.</b> The next date of the series. A date that depends on a block height is given with that height as a forecast. Without a plan the field says \u201cNo further count scheduled\u201d.</li>
+<li><b>Next count.</b> The next date of the series. A date that depends on a block height is given with that height as an estimate. Without a plan the field says \u201cNo further count scheduled\u201d.</li>
 </ul>
 <p>The four fields change how a report is published, not how a value is computed, so the specification stays at version %s. Our checks stop the build of a page that misses a field. Added on %s.</p>
 </section>
@@ -2152,7 +2152,7 @@ def seiten():
         schema=about_schema,
     ))
 
-    # 7 upgrades. Zwei Tabellen, kommend und aktiviert, damit kein Abschnitt
+    # 7 upgrades. Tabellen kommend, wartend und aktiviert, damit kein Abschnitt
     # ueber 250 Woerter kommt (16.11.2026). Jede Zeile hat ihr eigenes
     # Pruefdatum in data/upgrades.json, die Seite nennt nur die letzte Aenderung.
     u_faq = [
@@ -2161,6 +2161,16 @@ def seiten():
         ("How often is the calendar updated?",
          "When a source changes. The date each entry was checked is part of the data, and the page shows when it last changed."),
     ]
+    # vergangene termine ohne bestaetigung stehen in einem eigenen abschnitt,
+    # nicht unter "coming" (Ben, 21.12.2026)
+    up_offen = [e for e in up if e["status"] != "activated"]
+    up_wartend = [e for e in up_offen if upgrade_stand(e)[0] == WARTET]
+    up_kommend = [e for e in up_offen if upgrade_stand(e)[0] != WARTET]
+    up_wartet_html = ("""<section id="awaiting"><h2>Which upgrades await confirmation?</h2>
+<p>The scheduled time of these upgrades has passed, but the project has not confirmed the activation yet. An entry moves to the activated table once a source from the project confirms it.</p>
+%s
+</section>
+""" % kalender_tabelle(up_wartend)) if up_wartend else ""
     S.append(dict(
         datei="upgrades.html", pfad="/upgrades", og="upgrades", lastmod=up_stand,
         title="Network upgrade calendar | PulseHawk",
@@ -2173,9 +2183,9 @@ def seiten():
         body="""
 <section><h2>Which upgrades are coming?</h2>
 %s
-<p class="note">%d entries in both tables, last updated on %s. Around marks an approximate date, for example from an announced block height. Measured by us means we measured that upgrade ourselves and a case page follows.</p>
+<p class="note">%d entries on this page, last updated on %s. Around marks an approximate date, for example from an announced block height. Measured by us means we measured that upgrade ourselves and a case page follows.</p>
 </section>
-<section><h2>Which upgrades have activated?</h2>
+%s<section><h2>Which upgrades have activated?</h2>
 %s
 </section>
 <section><h2>How does an upgrade get on this calendar?</h2>
@@ -2186,7 +2196,7 @@ def seiten():
 </section>
 %s
 <p class="cta">%s</p>
-""" % (kalender_tabelle([e for e in up if e["status"] != "activated"]), len(up), lang(up_stand),
+""" % (kalender_tabelle(up_kommend), len(up), lang(up_stand), up_wartet_html,
        kalender_tabelle([e for e in up if e["status"] == "activated"]),
        a("/upgrade-monitoring", "upgrade readiness"), faq_html(u_faq), contact_button()),
         faqs=u_faq,
@@ -2247,10 +2257,10 @@ def seiten():
     z_stand = lies_mainnet_stand()
     z_fakten, z_mainnet, z_faq_akt, z_faq_zeit, z_mod = zcash_mainnet_teile(z_stand)
     z_faq = [
-        ("When does Zcash NU7 activate?",
+        ("When did Zcash NU7 activate?",
          z_faq_akt or "At block 3,543,405 on mainnet, the height fixed in Zebra 7.0.0."),
         ("What is the Zcash block time after NU7?",
-         "The block target spacing drops from 75 s to 25 s with NU7, per ZIP 218. On the testnet "
+         "The block target spacing dropped from 75 s to 25 s with NU7, per ZIP 218. On the testnet "
          "after NU7 we counted a mean of 23.68 s and a median of 17.0 s over 49,202 intervals, "
          "4 to 18 October 2026." + z_faq_zeit),
         ("How long do 500 blocks take after NU7?",
