@@ -1,5 +1,5 @@
 {
- "hinweis": "Wochenbericht 1 (Ben 20.11.2026). Werte aus kaspa-pulse, Datenbranches messung/zcash-mainnet und messung/bch-chipnet-xo, je Zahl label, Fenster und Quelle. Erzeugt aus dem Rechenlauf, nicht von Hand. Nach dem Aendern: python3 scripts/b2b_pages.py",
+ "hinweis": "Wochenbericht 1 (Ben 20.11.2026). Werte aus unserem Zaehl-Repo, Datenbranches messung/zcash-mainnet und messung/bch-chipnet-xo, je Zahl label, Fenster und Quelle. Erzeugt aus dem Rechenlauf, nicht von Hand. Nach dem Aendern: python3 scripts/b2b_pages.py",
  "published": "2026-11-22",
  "number": 1,
  "zcash": {

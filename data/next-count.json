@@ -34,15 +34,12 @@
    "vorschlag": "Die Wochenreihe laeuft nicht weiter (Ben, 22.12.2026).",
    "bestaetigt": "2026-12-22"
   },
-  "/cases/kaspa": {
-   "art": "none",
-   "vorschlag": "Keine Kaspa-Zaehlung geplant.",
-   "bestaetigt": "2026-12-22"
-  },
-  "/cases/alexandria": {
-   "art": "none",
-   "vorschlag": "Keine erneute Pruefung der Verankerung von AP-0031 geplant.",
-   "bestaetigt": "2026-12-22"
+  "/zcash-nu8": {
+   "art": "date",
+   "was": "Zcash NU8 after 30 days",
+   "datum": "2027-01-16",
+   "vorschlag": "Die 30-Tage-Zaehlung NU8 laeuft bis 16.1.2027 03:33:10 UTC, Abgabe geplant Sa 16.1.2027 (Auftrag Ben 21.12.2026).",
+   "bestaetigt": null
   }
  }
 }

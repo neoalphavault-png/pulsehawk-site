@@ -97,7 +97,7 @@ def funde_betrag(text):
 
 # mess- und report-seiten tragen methoden-ids, eine unsicherheitszeile und
 # den block "reproduce this" (Ben, 4.11.2026)
-MESS_SEITEN = ("zcash-nu7.html",)
+MESS_SEITEN = ("zcash-nu7.html", "zcash-nu8.html")
 
 
 def funde_spez(absaetze):

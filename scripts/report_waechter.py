@@ -368,9 +368,9 @@ RE_ZEILE = re.compile(r"^PulseHawk \((\d{4})\), (.+?), (?:(PH-[A-Z]{2}-\d{4}-\d{
 
 def ist_berichtsseite(datei):
     """jede seite mit eigener zaehlung, die /reports/ auflistet: reports/,
-    weekly/, cases/ und /zcash-nu7."""
+    weekly/, cases/, /zcash-nu7 und /zcash-nu8."""
     d = datei.replace("\\", "/").lstrip("/")
-    return d == "zcash-nu7.html" or (bool(re.fullmatch(r"(reports|weekly|cases)/[a-z0-9-]+\.html", d))
+    return d in ("zcash-nu7.html", "zcash-nu8.html") or (bool(re.fullmatch(r"(reports|weekly|cases)/[a-z0-9-]+\.html", d))
                                      and d != "reports/index.html")
 
 
@@ -742,11 +742,15 @@ def pruefe_berichtsseiten():
             gelistet.add(h.strip("/") + ".html")
     dateien = sorted(gelistet | {os.path.relpath(p_, REPO) for p_ in
                                  glob.glob(os.path.join(REPO, "reports", "*.html")) + glob.glob(os.path.join(REPO, "weekly", "*.html"))
-                                 + glob.glob(os.path.join(REPO, "cases", "*.html")) + [os.path.join(REPO, "zcash-nu7.html")]})
+                                 + glob.glob(os.path.join(REPO, "cases", "*.html"))
+                                 + [os.path.join(REPO, "zcash-nu7.html"), os.path.join(REPO, "zcash-nu8.html")]})
     aus = []
     for d in dateien:
         if d == "reports/index.html":
             continue
+        with open(os.path.join(REPO, d), encoding="utf-8") as fh:
+            if 'http-equiv="refresh"' in fh.read(2000):
+                continue   # weiterleitungsseite, etwa /cases/kaspa auf /reports/ (Ben, 21.12.2026)
         if not ist_berichtsseite(d):
             aus.append((d, ["auf /reports/ gelistet, aber keine berichtsseite fuer die vier felder"]))
             continue
@@ -954,7 +958,7 @@ def selbsttest():
         ok("eintrag ohne datum faellt auf", pruefe_naechste_eintrag("/x", {"art": "date", "was": "W"}) != [])
         ok("unbekannte art faellt auf", pruefe_naechste_eintrag("/x", {"art": "soon"}) != [])
         ok("berichtsseiten erkannt", all(ist_berichtsseite(d) for d in ("reports/zcash-nu7.html", "weekly/2026-12-06.html",
-                                                                        "cases/kaspa.html", "zcash-nu7.html"))
+                                                                        "cases/bitcoin-cash.html", "zcash-nu7.html"))
            and not any(ist_berichtsseite(d) for d in ("reports/index.html", "method.html", "standard/index.html")))
         alt_env = os.environ.pop("PH_VORSCHLAG", None)
         import report_waechter as rw_   # das modul, das b2b_pages benutzt, auch wenn dies __main__ ist
