@@ -1,31 +1,6 @@
 {
- "date": "2026-12-21",
- "pick": {
-  "ticker": "MRNA",
-  "name": "Moderna",
-  "sector": "Health Care",
-  "industry": "Biotechnology",
-  "indices": [
-   "sp500"
-  ],
-  "mult": 7.779,
-  "pct": 677.9,
-  "from_1000": 7779,
-  "d": "2026-12-18",
-  "close": 240.76,
-  "d_1y": "2025-12-18",
-  "close_1y": 30.95,
-  "low": 29.49,
-  "high": 269.0,
-  "drawdown_pct": -4.7,
-  "verified": {
-   "source": "tiingo",
-   "mult": 7.779,
-   "diff_pct": 0
-  },
-  "company_sentence": null,
-  "wiki": null
- },
+ "date": "2026-12-22",
+ "pick": null,
  "base_rate": {
   "sp500_scanned": 498,
   "sp500_doubled": 18,
@@ -33,14 +8,14 @@
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 7.5,
-   "d": "2026-12-18",
-   "d_1y": "2025-12-18"
+   "pct": 6.8,
+   "d": "2026-12-21",
+   "d_1y": "2025-12-22"
   },
   "gold": {
-   "pct": -16.2,
-   "d": "2026-12-18",
-   "d_1y": "2025-12-18"
+   "pct": -18.9,
+   "d": "2026-12-21",
+   "d_1y": "2025-12-22"
   }
  },
  "candidates_total": 41,
@@ -74,18 +49,39 @@
    "mult": 2.5507
   },
   {
+   "ticker": "ATEN",
+   "mult": 2.5201
+  },
+  {
+   "ticker": "ACHC",
+   "mult": 2.5118
+  },
+  {
    "ticker": "LSCC",
-   "mult": 2.5344
-  },
-  {
-   "ticker": "ALKS",
-   "mult": 2.502
-  },
-  {
-   "ticker": "OKTA",
-   "mult": 2.4812
+   "mult": 2.4844
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "ticker": "MRNA",
+   "reason": "quellen weichen ab (9.51%)"
+  },
+  {
+   "ticker": "MXL",
+   "reason": "quellen weichen ab (4.95%)"
+  },
+  {
+   "ticker": "IRDM",
+   "reason": "quellen weichen ab (8.29%)"
+  },
+  {
+   "ticker": "DELL",
+   "reason": "quellen weichen ab (2.51%)"
+  },
+  {
+   "ticker": "BE",
+   "reason": "quellen weichen ab (13.94%)"
+  }
+ ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
