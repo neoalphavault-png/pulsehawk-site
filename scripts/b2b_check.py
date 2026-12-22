@@ -17,7 +17,8 @@ auf jeder Seite. Und nie eine IP-Adresse im Quelltext.
 Dazu ab 4.11.2026 (Ben): ein Absatz, der ein Upgrade, eine Aktivierung oder
 eine Konsensregel einer Kette nennt, traegt die Spezifikationsnummer (ZIP,
 CHIP, KIP, BIP, EIP, SIMD, BEP); eine vorhergesagte Upgrade-Zeit steht nur als
-Blockhoehe plus "forecast" (bis 8.11. "estimate"); Mess- und Report-Seiten tragen Methoden-IDs, eine
+Blockhoehe plus "forecast" oder "estimate" (seit 21.12.2026: "forecast" nur fuer
+Prognosen im Track Record, sonst "estimate"; auf /track-record ist "estimate" rot); Mess- und Report-Seiten tragen Methoden-IDs, eine
 Zeile "Measurement uncertainty" und den Block "reproduce this".
 Ab 5.11.2026 (Ben): "now" und "live" als ganzes Wort sind rot; ein Betrag mit
 €, EUR, $ oder USD im sichtbaren Text, in Title, Description oder Schema ist
@@ -107,9 +108,9 @@ def funde_spez(absaetze):
             f.append("upgrade ohne spezifikationsnummer (ZIP, CHIP, KIP, BIP) im absatz '%s'" % text[:90])
         # eine vorhergesagte zeit fuer ein upgrade oder eine blockhoehe
         if PROGNOSE.search(text) and ZEITANGABE.search(text) and (upgrade or re.search(r"\bblock [\d,]{4,}", text)):
-            # seit 9.11.2026 heisst es "forecast" statt "estimate" (Ben)
-            if not re.search(r"\bblock [\d,]{4,}", text) or not re.search(r"forecast", text, re.I):
-                f.append("upgrade-zeit ohne blockhoehe und 'forecast' im absatz '%s'" % text[:90])
+            # forecast fuer prognosen im track record, sonst estimate (Ben, 21.12.2026)
+            if not re.search(r"\bblock [\d,]{4,}", text) or not re.search(r"forecast|estimate", text, re.I):
+                f.append("upgrade-zeit ohne blockhoehe und 'forecast' oder 'estimate' im absatz '%s'" % text[:90])
     return f
 
 
@@ -327,10 +328,12 @@ def funde_text(text, datei):
     # ein verdoppeltes %% ist ein formatierungsfehler im generator (9.11.2026)
     if "%%" in t:
         f.append("'%%' im text, formatierungsfehler")
-    # "forecast" statt "estimate" im sichtbaren text (Ben, 9.11.2026)
+    # "forecast" gibt es nur fuer prognosen im track record, sonst "estimate"
+    # (Ben, 21.12.2026; vom 9.11. bis 20.12. galt "forecast" ueberall). Auf
+    # /track-record stehen nur prognosen, dort ist "estimate" rot.
     m = re.search(r"(?<![a-z])estimat", low)
-    if m:
-        f.append("'estimate' statt 'forecast' in '%s'" % t[max(0, m.start() - 30):m.end() + 25].strip())
+    if m and os.path.basename(datei) == "track-record.html":
+        f.append("'estimate' auf track-record, dort 'forecast' in '%s'" % t[max(0, m.start() - 30):m.end() + 25].strip())
     for w in ECHTZEIT:
         if re.search(r"(?<![a-z])%s(?![a-z])" % re.escape(w), low):
             f.append("echtzeit-wort '%s'" % w)
@@ -472,7 +475,8 @@ SPEZ_FAELLE = [
     ("Kaspa runs at 10 blocks per second since the Crescendo hardfork, KIP-14.", 0),
     ("Our forecast puts the Zcash NU7 activation (ZIP 259) at 6 November 2026, 02:39 UTC.", 1),
     ("Our forecast puts block 3,543,405, the Zcash NU7 activation (ZIP 259), at 6 November 2026, 02:39 UTC.", 0),
-    ("Our estimate puts block 3,543,405, the Zcash NU7 activation (ZIP 259), at 6 November 2026, 02:39 UTC.", 1),
+    ("Our estimate puts block 3,543,405, the Zcash NU7 activation (ZIP 259), at 6 November 2026, 02:39 UTC.", 0),
+    ("Our estimate puts the Zcash NU7 activation (ZIP 259) at 6 November 2026, 02:39 UTC.", 1),
     ("The median of 20,000 draws puts block 3,543,405 at 6 November 2026.", 1),
     ("Read the Zcash NU7 case", 0),
 ]
@@ -526,9 +530,12 @@ def selbsttest():
     falsch += not ok
     print("  %s  betrag, andere seite %d, contact mit betrag %d, contact nur budget %d, erwartet 1, 1, 1"
           % ("ok  " if ok else "FEHL", len(k_andere), len(k_contact), len(k_nur_budget)))
-    k = [x for x in funde_text("Our estimate was early. Our forecast was late.", "x.html") if "forecast" in x]
-    falsch += len(k) != 1
-    print("  %s  estimate statt forecast, %d funde, erwartet 1" % ("ok  " if len(k) == 1 else "FEHL", len(k)))
+    k = [x for x in funde_text("Our estimate was early. Our forecast was late.", "track-record.html") if "estimat" in x]
+    k2 = [x for x in funde_text("Next count at block 3,700,000, an estimate for 16 January 2027.", "reports/x.html")
+          if "estimat" in x]
+    falsch += len(k) != 1 or len(k2) != 0
+    print("  %s  estimate auf track-record %d, auf anderer seite %d, erwartet 1, 0"
+          % ("ok  " if len(k) == 1 and not k2 else "FEHL", len(k), len(k2)))
     # bandangaben, versprechen gegen beleg (Ben, 9.11.2026)
     band_faelle = [
         ("A forecast with an 80% and a 95% band. Four of four forecasts landed inside their 90% band.", 1),

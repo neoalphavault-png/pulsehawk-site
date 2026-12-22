@@ -419,8 +419,9 @@ def naechste_html(e, aufloesen):
     if art == "date":
         return "%s, planned for %s." % (E(e["was"]), datum_lang(e["datum"]))
     if art == "height":
-        # an einer blockhoehe steht das datum nur als forecast (textregel)
-        return "%s at block %s, forecast for %s." % (E(e["was"]), betrag(e["hoehe"]), datum_lang(e["datum"]))
+        # an einer blockhoehe steht das datum als estimate; forecast gibt es nur
+        # fuer prognosen im track record (Ben, 21.12.2026)
+        return "%s at block %s, an estimate for %s." % (E(e["was"]), betrag(e["hoehe"]), datum_lang(e["datum"]))
     titel, datum = aufloesen(e["ziel"])
     return '<a href="%s">%s</a>, published %s.' % (E(e["ziel"], quote=True), E(titel), datum_lang(datum))
 
@@ -534,8 +535,8 @@ def funde_vier_felder(roh):
             f.append("next count leer")
         elif t != KEIN_TERMIN and not RE_DATUM.search(t):
             f.append("next count ohne datum und nicht '%s'" % KEIN_TERMIN)
-        elif re.search(r"\bblock\b", t) and "forecast" not in t:
-            f.append("next count an einer blockhoehe ohne 'forecast'")
+        elif re.search(r"\bblock\b", t) and ("estimate" not in t or "forecast" in t):
+            f.append("next count an einer blockhoehe ohne 'estimate' oder mit 'forecast'")
     return f
 
 
@@ -914,7 +915,8 @@ def selbsttest():
         ok("cite as mit jahr, titel, kennung, stichtag und adresse",
            "PulseHawk (2026), Testchain UP1 upgrade report, PH-UR-2026-999, cut-off " in roh
            and ", pulsehawk.io/reports/test-chain-up1</code>" in roh)
-        ok("next count an einer blockhoehe als forecast", "Follow-up report at block 200,000, forecast for 15 January 2027." in roh)
+        ok("next count an einer blockhoehe als estimate",
+           "Follow-up report at block 200,000, an estimate for 15 January 2027." in roh)
         ok("lizenz im json-ld von artikel und dataset", roh.count('"license": "%s"' % LIZENZ_URL) == 2)
         s_upd, _ = lauf(dict(gut, geaendert="2026-11-05"), text)
         roh_upd = b2b_pages.render(s_upd)
@@ -939,8 +941,10 @@ def selbsttest():
         rot("licence fehlt im json-ld", "h", gut, text,
             roh_mit(lambda r_: r_.replace('"license": "%s"' % LIZENZ_URL, '"license": ""', 1)))
         rot("next count leer", "h", gut, text, roh_mit(lambda r_: re.sub(r"(<dt>Next count</dt><dd>).*?(</dd>)", r"\1\2", r_)))
-        rot("next count an einer blockhoehe ohne forecast", "h", gut, text,
-            roh_mit(lambda r_: r_.replace("forecast for 15 January", "around 15 January")))
+        rot("next count an einer blockhoehe mit around", "h", gut, text,
+            roh_mit(lambda r_: r_.replace("an estimate for 15 January", "around 15 January")))
+        rot("next count an einer blockhoehe mit forecast", "h", gut, text,
+            roh_mit(lambda r_: r_.replace("an estimate for 15 January", "forecast for 15 January")))
         ok("kein termin heisst no further count scheduled", naechste_html({"art": "none"}, None) == KEIN_TERMIN)
         ok("geplanter termin mit datum", naechste_html({"art": "date", "was": "Weekly report 9", "datum": "2027-01-03"}, None)
            == "Weekly report 9, planned for 3 January 2027.")
