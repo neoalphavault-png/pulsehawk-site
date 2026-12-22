@@ -5,46 +5,44 @@
    "art": "published",
    "ziel": "/reports/zcash-nu7-30-days",
    "vorschlag": "Die naechste Zaehlung dieser Reihe war der Follow-up nach 30 Tagen, PH-UR-2026-002, veroeffentlicht am 7.12.2026.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   },
   "/reports/zcash-nu7-30-days": {
    "art": "none",
    "vorschlag": "Kein weiterer Follow-up zu NU7 bekannt.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   },
   "/zcash-nu7": {
    "art": "none",
    "vorschlag": "Die Seite wird seit dem Mainnet-Stand vom 7.11.2026 nicht mehr nachgezogen. Zcash Mainnet zaehlen die Wochenberichte weiter.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   },
   "/weekly/2026-11-22": {
    "art": "published",
    "ziel": "/weekly/2026-11-29",
    "vorschlag": "Wochenbericht 2 ist erschienen.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   },
   "/weekly/2026-11-29": {
    "art": "published",
    "ziel": "/weekly/2026-12-06",
    "vorschlag": "Wochenbericht 3 ist erschienen.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   },
   "/weekly/2026-12-06": {
-   "art": "date",
-   "was": "Weekly report 4",
-   "datum": "2026-12-13",
-   "vorschlag": "Die Wochenberichte erschienen am 22.11., 29.11. und 6.12.2026, jeweils sonntags. Der naechste waere Sonntag, 13.12.2026.",
-   "bestaetigt": null
+   "art": "none",
+   "vorschlag": "Die Wochenreihe laeuft nicht weiter (Ben, 22.12.2026).",
+   "bestaetigt": "2026-12-22"
   },
   "/cases/kaspa": {
    "art": "none",
    "vorschlag": "Keine Kaspa-Zaehlung geplant.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   },
   "/cases/alexandria": {
    "art": "none",
    "vorschlag": "Keine erneute Pruefung der Verankerung von AP-0031 geplant.",
-   "bestaetigt": null
+   "bestaetigt": "2026-12-22"
   }
  }
 }

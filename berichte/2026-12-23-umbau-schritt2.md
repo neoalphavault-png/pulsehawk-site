@@ -8,7 +8,8 @@ FÜR DAS FENSTER
 - **Wichtig, schon live:** #110 ist mit `bestaetigt: null` gemergt worden.
   - Auf pulsehawk.io stehen also meine unbestätigten Next-count-Vorschläge.
   - /weekly/2026-12-06 sagt „Weekly report 4, planned for 13 December 2026.“ Das Datum ist vorbei, und einen Bericht 4 gibt es nicht.
-  - Auf main bricht `b2b_pages.py` ohne `PH_VORSCHLAG=1` ab. Die acht Werte stehen unten als Tabelle zur Bestätigung.
+  - Auf main bricht `b2b_pages.py` ohne `PH_VORSCHLAG=1` ab.
+- **Bestätigt (Ben, 22.12.2026):** Alle acht Werte sind bestätigt, /weekly/2026-12-06 steht auf „none“. Mit dem Merge von #113 zeigt /weekly/2026-12-06 „No further count scheduled.“, und main baut wieder ohne `PH_VORSCHLAG`.
 - **Kopf:** Branch `site/folge-110-112`, letzter Commit.
 
 # Umbau Schritt 2, Bitcoin Cash und Zcash (Auftrag 21.12.2026)
@@ -32,7 +33,7 @@ Neue Regel (Ben, 21.12.2026): „forecast“ gibt es nur für Prognosen im Track
 
 **Was die Prüfung nicht leisten kann:** Ob ein „forecast“ außerhalb von /track-record wirklich eine Track-Record-Prognose ist, kann sie nicht erkennen. Auf /zcash-nu7 und den NU7-Berichten bleibt „forecast“ für M7 stehen.
 
-## PR 1, Teil A5: die acht Next-count-Werte zur Bestätigung
+## PR 1, Teil A5: die acht Next-count-Werte, bestätigt am 22.12.2026
 
 Stand main 65892f6. So stehen sie seit dem Merge von #110 auch auf pulsehawk.io.
 
@@ -47,7 +48,10 @@ Stand main 65892f6. So stehen sie seit dem Merge von #110 auch auf pulsehawk.io.
 | /cases/kaspa | none | No further count scheduled. | keine Kaspa-Zählung geplant | entfällt mit PR 2, die Seite wird umgeleitet |
 | /cases/alexandria | none | No further count scheduled. | keine erneute Prüfung geplant | entfällt mit PR 2, die Seite wird umgeleitet |
 
-Sobald du bestätigst, setze ich `bestaetigt` auf das Datum deiner Bestätigung. Danach baut main wieder ohne `PH_VORSCHLAG`.
+**Deine Antwort vom 22.12.2026:** bestätigt wie in der Tabelle, mit einer Änderung. /weekly/2026-12-06 steht jetzt auf „none“ („No further count scheduled.“), die Wochenreihe läuft nicht weiter.
+- In `data/next-count.json` steht bei allen acht Einträgen `"bestaetigt": "2026-12-22"`.
+- /cases/kaspa und /cases/alexandria sind mitbestätigt und entfallen mit PR 2.
+- Der Neubau ändert nur /weekly/2026-12-06 (Next count) und die Zeile „pages built“ auf der Startseite.
 
 ## PR 1, Teil B: Antworten zu #112
 
@@ -69,11 +73,17 @@ Sobald du bestätigst, setze ich `bestaetigt` auf das Datum deiner Bestätigung.
 - /upgrades, /zcash-nu7 und /standard/upgrade-report bei 390 und 1440 px: keine waagrechte Scrollbreite, keine JS-Fehler.
 - Keine Workflow-Datei geändert, Secret-Scan vor dem Push sauber.
 
+## Prüfungen nach der Bestätigung (22.12.2026)
+
+- `python3 scripts/b2b_pages.py` ohne `PH_VORSCHLAG`: 0 von 29 Seiten mit Funden.
+- `python3 scripts/report_waechter.py --pruefen` ohne `PH_VORSCHLAG`: alle Berichtsseiten ok.
+- Selbsttests: `report_waechter` 0 von 88 falsch, `b2b_check` 0 von 33 falsch, `datiert` 0 von 18 falsch, `te_sync` 6 von 6 richtig.
+- Keine Workflow-Datei geändert, Secret-Scan vor dem Push sauber.
+
 ## Offene Fragen an Ben
 
-1. **Next count:** Bitte die Tabelle oben bestätigen. Vor allem: /weekly/2026-12-06 auf „none“, oder läuft die Wochenreihe weiter?
+Keine zu PR 1.
 
 ## Was Ben tun muss
 
 - PR #113 prüfen und mergen, Wunsch bis Di 22.12., 16:00.
-- Die acht Next-count-Werte bestätigen oder korrigieren.
