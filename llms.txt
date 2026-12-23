@@ -1,6 +1,6 @@
 # PulseHawk
 
-> Independent blockchain measurement under load, across all chains. PulseHawk does its own measurement with its own nodes or header clients, publishes an open method, dates every number and releases the raw data. A brand of Vizora Digital UG (haftungsbeschränkt), Düsseldorf, Germany.
+> Independent blockchain measurement under load, on Bitcoin Cash and Zcash. PulseHawk does its own measurement with its own nodes or header clients, publishes an open method, dates every number and releases the raw data. A brand of Vizora Digital UG (haftungsbeschränkt), Düsseldorf, Germany.
 
 Services, each scoped per network and window. Ask for a quote at https://pulsehawk.io/contact
 - TPS verification

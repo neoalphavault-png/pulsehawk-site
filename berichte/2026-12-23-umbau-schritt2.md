@@ -7,9 +7,11 @@ FÜR DAS FENSTER
     - Neue Seiten: /zcash-nu8 und /bitcoin-cash-2027. /zcash-nu7 hat dieselben fünf Stufen bekommen.
     - Kaspa ist von der Seite. /cases/kaspa und /cases/alexandria leiten auf /reports/ um.
     - TE-001 ist durch die eine Zeile ersetzt. Der Kalender zeigt nur noch Bitcoin Cash und Zcash.
-- **Vor dem Merge, bitte:** Der Next count von /zcash-nu8 ist neu mit PR 2 und noch nicht bestätigt. Ohne Bestätigung bricht der Bau auf main ab, wie nach #110.
-  - Der Wert lautet „Zcash NU8 after 30 days, planned for 16 January 2027.“
-  - Bestätigst du ihn im PR oder im Chat, setze ich `bestaetigt` und pushe. Siehe Frage 6.
+- **Deine Antworten vom 23.12.2026 sind eingebaut** (dritter Commit):
+  - Next count von /zcash-nu8 bestätigt, `bestaetigt` steht auf 2026-12-23. Der Bau läuft jetzt ohne `PH_VORSCHLAG`.
+  - „across all chains“ heißt jetzt „Bitcoin Cash and Zcash“, in der Organisationsbeschreibung (Schema, auf jeder Seite, auch auf den Leistungsseiten) und im Kopf von llms.txt.
+  - Die übrigen Antworten ändern nichts am Code, siehe „Offene Fragen an Ben“.
+- **Merge:** nach deiner Prüfung am Do 24.12.2026. Die Daten auf den Seiten stehen auf dem 24.12.
 - **PR 1 (#113)** hast du am 22.12.2026 um 08:18 UTC gemergt (Merge-Commit e553c49), vor meinem Bestätigungs-Commit.
   - Deshalb zeigt pulsehawk.io auf /weekly/2026-12-06 weiter „Weekly report 4, planned for 13 December 2026.“
   - Mit dem Merge von PR 2 ist das behoben.
@@ -122,7 +124,7 @@ Jede Upgrade-Seite zeigt dieselben fünf Stufen: Forecast, Activation, 24 hours,
   - die Methoden-ID PH-M-001;
   - ein Abschnitt „How can you check these numbers?“ ohne Link. Die Datendatei in pulsehawk/methods wird verlinkt, sobald sie dort liegt, in `NU8_METHODS_CSV` in `b2b_pages.py`.
 - **Prüfung:** /zcash-nu8 zählt jetzt als Messseite (`b2b_check`) und als Berichtsseite mit den vier Feldern (Wächter).
-  - Next count lautet „Zcash NU8 after 30 days, planned for 16 January 2027.“, als Vorschlag mit `bestaetigt: null`.
+  - Next count lautet „Zcash NU8 after 30 days, planned for 16 January 2027.“, von dir bestätigt am 23.12.2026.
 
 ### 3. Kalender
 
@@ -192,10 +194,10 @@ Nichts zu ändern. bitcoin-halving-to-top, bitcoin-top-to-bottom, bitcoin-drawdo
 
 Neu: /zcash-nu8 und /bitcoin-cash-2027.
 
-### Prüfungen PR 2 (21.12.2026, wiederholt am 23.12.2026 auf main 1690d6e)
+### Prüfungen PR 2 (21.12.2026, wiederholt am 23.12.2026 auf main 1690d6e, Bau jetzt ohne PH_VORSCHLAG)
 
-- `PH_VORSCHLAG=1 python3 scripts/b2b_pages.py`: 0 von 29 Seiten mit Funden.
-- `PH_VORSCHLAG=1 python3 scripts/report_waechter.py --pruefen`: PH-UR-2026-001 und sieben Berichtsseiten ok, darunter /zcash-nu8.
+- `python3 scripts/b2b_pages.py` ohne `PH_VORSCHLAG`: 0 von 29 Seiten mit Funden.
+- `python3 scripts/report_waechter.py --pruefen` ohne `PH_VORSCHLAG`: PH-UR-2026-001 und sieben Berichtsseiten ok, darunter /zcash-nu8.
 - Selbsttests: `report_waechter` 0 von 88 falsch, `b2b_check` 0 von 33 falsch, `datiert` 0 von 18 falsch, `te_sync` 6 von 6 richtig. pyflakes ohne Befund.
 - **Im Browser bei 390 und 1440 px:** Start, /zcash-nu7, /zcash-nu8, /bitcoin-cash-2027, /upgrades, /track-record, /corrections, /reports/ und /contact. Keine waagrechte Scrollbreite, keine JS-Fehler.
   - /cases/kaspa und /cases/alexandria landen auf /reports/.
@@ -207,23 +209,24 @@ Neu: /zcash-nu8 und /bitcoin-cash-2027.
 
 - **Frist der Startseite:** Der neueste Report ist vom 7.12. Nach `FRISCH_TAGE = 21` baut die Startseite ab dem 28.12. die zeitlose Fassung, und `datiert --pruefen` meldet rot.
   - /zcash-nu8 ist kein Eintrag in `data/reports.json` und zählt dafür nicht.
-- **Eigene Beschreibung:** „across all chains“ steht weiter in der Organisationsbeschreibung (Schema), im Kopf von llms.txt und auf den Leistungsseiten. Das passt nicht mehr zu „nur Bitcoin Cash und Zcash“. Nicht geändert, weil es nicht im Auftrag stand.
+- **Eigene Beschreibung:** „across all chains“ stand in der Organisationsbeschreibung (Schema) und im Kopf von llms.txt. Auf den Leistungsseiten kam es nur über dieses Schema vor, im sichtbaren Text dort nicht. Geändert am 23.12.2026, auf deinen Wunsch:
+  - Schema (`ORG` in `b2b_pages.py`, steht auf jeder Seite): „It measures how Bitcoin Cash and Zcash behave under load, with its own nodes or header clients, an open method, dated numbers and raw data.“
+  - llms.txt: „Independent blockchain measurement under load, on Bitcoin Cash and Zcash.“
+  - Danach kein Treffer für „all chains“ in gebauten Seiten, llms.txt und sitemap.xml.
 - **NU8 im Kalender:** „proposed“ ohne Höhe, auf /zcash-nu8 dagegen „activated at block 3,685,000“. Das ist so gewollt, bis die 30-Tage-Datei liegt.
 
 ## Offene Fragen an Ben
 
-1. **Next count:** erledigt, bestätigt am 22.12.2026.
-2. **/corrections C-002 und C-003** nennen „/cases/kaspa“, als Text ohne Link. Stehen lassen, weil Einträge nie entfernt werden? Oder die Seite neutral als „a removed case page“ nennen?
-3. **Bitcoin Cash 2027 ohne CHIP:** Die Textregel verlangt bei jedem Absatz über ein Upgrade einer Kette eine Spezifikationsnummer. Welche CHIPs im Mai 2027 aktivieren, habe ich nicht belegt gefunden. BCHN v29.2.0 nennt nur den Termin.
-   - Deshalb spricht die Seite von „the next consensus change“ und nennt keinen CHIP.
-   - Nennst du mir die CHIPs mit Quelle, ergänze ich sie.
-4. **NU7 24 Stunden und 7 Tage:** Dafür gibt es keine eigene Datei. Die Seite sagt „No separate count for this stage.“ Passt das, oder sollen die beiden Stufen „open“ bleiben?
-5. **NU8 24 Stunden und 7 Tage:** Eine Zählung dafür ist nicht geplant, nur die 30 Tage. Die Seite zeigt sie nach deiner Regel als offen mit geplantem Datum, die 24 Stunden mit „not counted yet“. Soll ich sie aus den Köpfen nachzählen?
-6. **Next count von /zcash-nu8:** „Zcash NU8 after 30 days, planned for 16 January 2027.“ bestätigen. Der Eintrag ist neu mit PR 2 und war nicht unter den acht Werten. Bis zu deiner Bestätigung bricht der Bau von PR 2 ohne `PH_VORSCHLAG` ab, und PR 2 darf nicht gemergt werden.
+Keine. Deine Antworten vom 23.12.2026:
+1. **Next count der acht Werte:** bestätigt am 22.12.2026, erster Commit dieses PR.
+2. **/corrections C-002 und C-003:** bleiben, wie sie sind, mit „/cases/kaspa“ als Text ohne Link. Einträge werden nie entfernt oder umbenannt.
+3. **Bitcoin Cash 2027:** bleibt vorerst bei „the next consensus change“ ohne CHIP. Du trägst die CHIPs mit Quelle nach, sobald die Liste belegt ist.
+4. **NU7 24 Stunden und 7 Tage:** „No separate count for this stage.“ bleibt.
+5. **NU8 24 Stunden und 7 Tage:** keine Nachzählung aus den Köpfen. Die Stufen bleiben offen, Zählungen kommen nur aus der Mess-Sitzung.
+6. **Next count von /zcash-nu8:** bestätigt am 23.12.2026.
 
 ## Was Ben tun muss
 
-- Den Next count von /zcash-nu8 bestätigen. Danach setze ich `bestaetigt` und baue PR 2 ohne `PH_VORSCHLAG`.
-- PR #114 prüfen und mergen, nach der Bestätigung von /zcash-nu8. Die Daten stehen auf dem 24.12.2026.
+- PR #114 prüfen und mergen, am Do 24.12.2026. Mergst du an einem anderen Tag, sag es mir vorher, dann ändere ich die Daten (`TE_UMZUG`, `NU8_STUFEN_STAND`, `BCH27_STAND`).
 - Den Branch `site/folge-110-112` auf GitHub löschen.
 - Die Repo-Variable `TE_QUELLE` löschen, wenn du magst. Nötig ist es nicht.

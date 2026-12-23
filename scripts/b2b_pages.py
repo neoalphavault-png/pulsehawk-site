@@ -124,7 +124,7 @@ ORG = {
     "logo": SITE + "/hawk.png",
     "email": KONTAKT_MAIL,
     "description": ("PulseHawk is an independent measurement brand. It measures "
-                    "how blockchains behave under load, across all chains, with its own nodes "
+                    "how Bitcoin Cash and Zcash behave under load, with its own nodes "
                     "or header clients, an open method, dated numbers and raw data."),
     "parentOrganization": {
         "@type": "Organization",
@@ -3131,7 +3131,7 @@ Sitemap: https://pulsehawk.io/sitemap.xml
 
 def llms(S):
     teile = ["# PulseHawk", "",
-             "> Independent blockchain measurement under load, across all chains. "
+             "> Independent blockchain measurement under load, on Bitcoin Cash and Zcash. "
              "PulseHawk does its own measurement with its own nodes or header clients, publishes an open method, dates every number "
              "and releases the raw data. A brand of Vizora Digital UG (haftungsbeschränkt), "
              "Düsseldorf, Germany.", "",
