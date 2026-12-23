@@ -7,7 +7,7 @@ FÜR DAS FENSTER
     - Neue Seiten: /zcash-nu8 und /bitcoin-cash-2027. /zcash-nu7 hat dieselben fünf Stufen bekommen.
     - Kaspa ist von der Seite. /cases/kaspa und /cases/alexandria leiten auf /reports/ um.
     - TE-001 ist durch die eine Zeile ersetzt. Der Kalender zeigt nur noch Bitcoin Cash und Zcash.
-- **Deine Antworten vom 23.12.2026 sind eingebaut** (dritter Commit):
+- **Deine Antworten vom 23.12.2026 sind eingebaut** (vierter Commit):
   - Next count von /zcash-nu8 bestätigt, `bestaetigt` steht auf 2026-12-23. Der Bau läuft jetzt ohne `PH_VORSCHLAG`.
   - „across all chains“ heißt jetzt „Bitcoin Cash and Zcash“, in der Organisationsbeschreibung (Schema, auf jeder Seite, auch auf den Leistungsseiten) und im Kopf von llms.txt.
   - Die übrigen Antworten ändern nichts am Code, siehe „Offene Fragen an Ben“.
