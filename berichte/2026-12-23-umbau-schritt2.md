@@ -1,6 +1,6 @@
 FÜR DAS FENSTER
 
-- **PR 2 (Umbau Schritt 2):** PR #PR_NR, Branch `site/umbau-schritt2`, auf main 1690d6e. Du mergst.
+- **PR 2 (Umbau Schritt 2):** PR #114, Branch `site/umbau-schritt2`, auf main 1690d6e. Du mergst.
   - **Erster Commit:** Next count bestätigt, wie in deiner Antwort zu #113. Bei allen Einträgen steht `bestaetigt` auf 2026-12-22, /weekly/2026-12-06 steht auf „none“ („No further count scheduled.“).
   - **Zweiter Commit:** der Umbau.
     - Die Startseite führt mit „Upgrades on Bitcoin Cash and Zcash, measured independently“ und zeigt drei Karten.
@@ -21,7 +21,7 @@ FÜR DAS FENSTER
 
 # Umbau Schritt 2, Bitcoin Cash und Zcash (Auftrag 21.12.2026)
 
-PR 1 ist #113 (gemergt), PR 2 ist #PR_NR. Beide gehen an Ben. Keiner fällt unter den Selbst-Merge, du hast „zwei PRs an Ben“ geschrieben.
+PR 1 ist #113 (gemergt), PR 2 ist #114. Beide gehen an Ben. Keiner fällt unter den Selbst-Merge, du hast „zwei PRs an Ben“ geschrieben.
 
 ## PR 1, Teil A, Fix zu #110: „estimate“ an einer Blockhöhe
 
@@ -87,7 +87,7 @@ Stand main 65892f6. So stehen sie seit dem Merge von #110 auch auf pulsehawk.io.
 - /upgrades, /zcash-nu7 und /standard/upgrade-report bei 390 und 1440 px: keine waagrechte Scrollbreite, keine JS-Fehler.
 - Keine Workflow-Datei geändert, Secret-Scan vor dem Push sauber.
 
-## PR 2, Umbau Schritt 2 (#PR_NR)
+## PR 2, Umbau Schritt 2 (#114)
 
 Der Branch `site/umbau-schritt2` liegt auf main 1690d6e, also nach dem Merge von #113.
 
@@ -224,6 +224,6 @@ Neu: /zcash-nu8 und /bitcoin-cash-2027.
 ## Was Ben tun muss
 
 - Den Next count von /zcash-nu8 bestätigen. Danach setze ich `bestaetigt` und baue PR 2 ohne `PH_VORSCHLAG`.
-- PR #PR_NR prüfen und mergen, nach der Bestätigung von /zcash-nu8. Die Daten stehen auf dem 24.12.2026.
+- PR #114 prüfen und mergen, nach der Bestätigung von /zcash-nu8. Die Daten stehen auf dem 24.12.2026.
 - Den Branch `site/folge-110-112` auf GitHub löschen.
 - Die Repo-Variable `TE_QUELLE` löschen, wenn du magst. Nötig ist es nicht.
