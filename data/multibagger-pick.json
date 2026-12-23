@@ -1,32 +1,53 @@
 {
- "date": "2026-12-22",
- "pick": null,
+ "date": "2026-12-23",
+ "pick": {
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
+  "indices": [
+   "sp500"
+  ],
+  "mult": 7.1436,
+  "pct": 614.4,
+  "from_1000": 7144,
+  "d": "2026-12-22",
+  "close": 249.31,
+  "d_1y": "2025-12-22",
+  "close_1y": 34.9,
+  "low": 29.49,
+  "high": 269.0,
+  "drawdown_pct": -15.5,
+  "verified": {
+   "source": "tiingo",
+   "mult": 7.1436,
+   "diff_pct": 0
+  },
+  "company_sentence": null,
+  "wiki": null
+ },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 18,
-  "sp500_tripled": 3
+  "sp500_doubled": 16,
+  "sp500_tripled": 2
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 6.8,
-   "d": "2026-12-21",
+   "pct": 6.4,
+   "d": "2026-12-22",
    "d_1y": "2025-12-22"
   },
   "gold": {
-   "pct": -18.9,
-   "d": "2026-12-21",
+   "pct": -19.2,
+   "d": "2026-12-22",
    "d_1y": "2025-12-22"
   }
  },
- "candidates_total": 41,
+ "candidates_total": 38,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 7.779
-  },
-  {
-   "ticker": "MXL",
-   "mult": 3.0797
+   "mult": 7.1436
   },
   {
    "ticker": "IRDM",
@@ -34,19 +55,15 @@
   },
   {
    "ticker": "DELL",
-   "mult": 2.8815
+   "mult": 2.7543
   },
   {
-   "ticker": "BE",
-   "mult": 2.6539
+   "ticker": "MXL",
+   "mult": 2.6853
   },
   {
    "ticker": "PANW",
-   "mult": 2.6224
-  },
-  {
-   "ticker": "AMD",
-   "mult": 2.5507
+   "mult": 2.6011
   },
   {
    "ticker": "ATEN",
@@ -57,31 +74,18 @@
    "mult": 2.5118
   },
   {
+   "ticker": "OKTA",
+   "mult": 2.4846
+  },
+  {
    "ticker": "LSCC",
    "mult": 2.4844
+  },
+  {
+   "ticker": "CBRL",
+   "mult": 2.4651
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (9.51%)"
-  },
-  {
-   "ticker": "MXL",
-   "reason": "quellen weichen ab (4.95%)"
-  },
-  {
-   "ticker": "IRDM",
-   "reason": "quellen weichen ab (8.29%)"
-  },
-  {
-   "ticker": "DELL",
-   "reason": "quellen weichen ab (2.51%)"
-  },
-  {
-   "ticker": "BE",
-   "reason": "quellen weichen ab (13.94%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
