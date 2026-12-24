@@ -1,6 +1,6 @@
 FÜR DAS FENSTER
 
-- **PR:** #PR_NR, Branch `site/frische-stufen`, auf main 67a957c.
+- **PR:** #118, Branch `site/frische-stufen`, auf main 67a957c.
 - **Ergebnis:** Gezählte Stufen der Upgrade-Seiten zählen jetzt für die Frische der Startseite. Als Datum gilt das Ende des Fensters. Mit „7 days“ von /zcash-nu8 (Fensterende 24.12.2026) sieht das so aus:
   - Mo 28.12.: `datiert --pruefen` grün (4 Tage), die Startseite bleibt datiert.
   - Ab Do 7.1.2027 gelb.
