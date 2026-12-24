@@ -230,3 +230,19 @@ Keine. Deine Antworten vom 23.12.2026:
 - PR #114 prüfen und mergen, am Do 24.12.2026. Mergst du an einem anderen Tag, sag es mir vorher, dann ändere ich die Daten (`TE_UMZUG`, `NU8_STUFEN_STAND`, `BCH27_STAND`).
 - Den Branch `site/folge-110-112` auf GitHub löschen.
 - Die Repo-Variable `TE_QUELLE` löschen, wenn du magst. Nötig ist es nicht.
+
+## Merge und Abnahme (Do 24.12.2026)
+
+- **Merge:** PR #114 hat Ben am 24.12.2026 um 08:13 UTC gemergt, Merge-Commit e00b4de. Die Seiten sind ausgeliefert, „pages build and deployment“ und der Secret-Scan liefen grün.
+- **Abnahme auf pulsehawk.io:** Ich habe jede Seite abgerufen und die geänderten Stellen geprüft.
+  - Startseite: Die h1 lautet „Upgrades on Bitcoin Cash and Zcash, measured independently“. Die Karten verlinken /zcash-nu8 und /bitcoin-cash-2027, kein „Kaspa“ im Text.
+  - /zcash-nu8: Published 24 December 2026, Median 19.0 s und 17.0 s. Next count „Zcash NU8 after 30 days, planned for 16 January 2027.“
+  - /bitcoin-cash-2027: alle fünf Stufen offen mit geplantem Datum als estimate.
+  - /weekly/2026-12-06: Next count „No further count scheduled.“
+  - /track-record und /corrections: die TE-001-Zeile mit dem 24. Dezember 2026.
+  - /cases/kaspa und /cases/alexandria: Umleitung auf /reports/, Titel „PulseHawk reports“.
+  - llms.txt beginnt mit „Independent blockchain measurement under load, on Bitcoin Cash and Zcash.“ Kein „Kaspa“ und kein „all chains“ mehr.
+  - In der Startseite steht „all chains“ nicht mehr.
+  - sitemap.xml: /zcash-nu8 und /bitcoin-cash-2027 sind drin, die Fallseiten nicht.
+- **Noch offen für Ben:** Der Branch `site/folge-110-112` liegt weiter auf GitHub und lässt sich von hier nicht löschen.
+- **Dieser Nachtrag:** Weil #114 schon gemergt ist, kommt er nach CLAUDE.md in einen eigenen kleinen Branch mit PR. Ich merge ihn selbst, es ändert sich nur diese Berichtsdatei.
