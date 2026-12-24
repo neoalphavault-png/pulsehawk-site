@@ -43,40 +43,6 @@
    "how": "our own header client, 500 hashes compared with two Zebra peers",
    "source_file": "data/zcash-nu7/zcash-nu7-testnet-intervals-2026-10-18.csv",
    "link_text": "Read the Zcash NU7 testnet case"
-  },
-  {
-   "id": "alexandria",
-   "network": "Kaspa Testnet 10 (TN10)",
-   "subject": "The Alexandria Protocol, technical and usability review",
-   "value": null,
-   "label": "reviewed",
-   "n": null,
-   "compare": null,
-   "window": {
-    "from_date": "2026-10-07",
-    "to_date": "2026-10-16"
-   },
-   "published": "2026-11-04",
-   "path": "/cases/alexandria",
-   "how": "findings as of 12 October 2026, anchoring transaction checked on 2 November 2026",
-   "source_file": "cases/alexandria.html",
-   "link_text": "Read the Alexandria case"
-  },
-  {
-   "id": "kaspa",
-   "network": "Kaspa mainnet",
-   "subject": "Case page, block rate and fees against new issuance",
-   "value": null,
-   "label": "source",
-   "n": null,
-   "compare": null,
-   "window": null,
-   "checked": "2026-11-03",
-   "published": "2026-11-04",
-   "path": "/cases/kaspa",
-   "how": "every number on the case page is marked measured or source and dated",
-   "source_file": "cases/kaspa.html",
-   "link_text": "Read the Kaspa case"
   }
  ]
 }

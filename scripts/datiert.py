@@ -448,6 +448,8 @@ def abgelaufene_termine(tag=None, repo=REPO):
     for e in lade(UPGRADES, repo)["entries"]:
         if e.get("status") == "scheduled" and e.get("date") and e["date"] < tag:
             m = re.search(r'<tr id="%s">(.*?)</tr>' % re.escape(e["id"]), seite, flags=re.S)
+            if seite and not m:
+                continue   # nicht im kalender, der zeigt nur Bitcoin Cash und Zcash (Ben, 21.12.2026)
             zellen = re.findall(r"<td[^>]*>(.*?)</td>", m.group(1), flags=re.S) if m else []
             aus.append((e, len(zellen) > 4 and zellen[4].strip() == "scheduled"))
     return aus

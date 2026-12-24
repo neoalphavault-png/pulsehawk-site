@@ -40,6 +40,7 @@ import datetime
 import html
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -123,7 +124,7 @@ ORG = {
     "logo": SITE + "/hawk.png",
     "email": KONTAKT_MAIL,
     "description": ("PulseHawk is an independent measurement brand. It measures "
-                    "how blockchains behave under load, across all chains, with its own nodes "
+                    "how Bitcoin Cash and Zcash behave under load, with its own nodes "
                     "or header clients, an open method, dated numbers and raw data."),
     "parentOrganization": {
         "@type": "Organization",
@@ -396,6 +397,9 @@ def lies_upgrades():
 # ist ein Upgrade erst, wenn data/upgrades.json es mit Quelle auf activated
 # setzt. Bis dahin bleibt das Datum stehen, der Status zeigt das Warten.
 WARTET = "awaiting confirmation"
+
+
+KALENDER_KETTEN = ("Bitcoin Cash", "Zcash")   # Ben, 20.12.2026: PulseHawk misst nur diese beiden
 
 
 def upgrade_stand(e, heute=None):
@@ -780,6 +784,77 @@ TR_CSS = """
 """
 
 
+# --- upgrade-seiten mit festen stufen (Ben, 21.12.2026) ---------------------
+# PulseHawk misst nur noch Bitcoin Cash und Zcash, die upgrade-seiten sind das
+# herzstueck. Jede seite zeigt dieselben fuenf stufen. Eine stufe zeigt nur, was
+# als datei im repo liegt; sonst steht sie offen, mit dem geplanten datum als
+# estimate. Liegt das geplante datum zurueck und gibt es keine datei, steht da
+# ausdruecklich "not counted yet", nie ein erfundener stand.
+STUFEN = [("forecast", "Forecast"), ("activation", "Activation"), ("24h", "24 hours"),
+          ("7d", "7 days"), ("30d", "30 days")]
+STUFEN_CSS = TR_CSS + """
+.stufen dd .offen{color:var(--dim)}
+"""
+# NU8: zaehlung der aktivierung, kopie der csv aus unserem zaehl-repo
+# (ablage/2026-12-17-nu8-aktivierung, sha256 dort genannt). Verlinkt wird nur die
+# datendatei in pulsehawk/methods, sobald sie dort liegt (Ben, 21.12.2026).
+NU8_CSV = "data/zcash-nu8/nu8-activation-intervals-2026-12-17.csv"
+NU8_CSV_SHA256 = "97420e69b69c01027670f63004b634a7a7c35d09e0584f8880987d129672eba4"
+NU8_HOEHE = 3685000
+NU8_ZIP = "https://github.com/zcash/zips/blob/main/zips/zip-0280.md"
+NU8_METHODS_CSV = None   # adresse der datendatei in pulsehawk/methods, sobald sie dort liegt
+NU8_STUFEN_STAND = "2026-12-24"   # tag des merges von PR 2, wie TE_UMZUG
+BCH27_QUELLE = "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node/-/blob/v29.2.0/src/chainparams.cpp"
+BCH27_STAND = "2026-12-24"
+
+
+def stufe_offen(geplant, heute, art="around"):
+    """offene stufe mit geplantem datum als estimate."""
+    if geplant < heute:
+        return '<span class="offen">Open, planned %s %s as an estimate, not counted yet.</span>' % (art, lang(geplant))
+    return '<span class="offen">Open, planned %s %s, an estimate.</span>' % (art, lang(geplant))
+
+
+def stufen_html(stufen, sid="stages", frage="Which stages have we counted?"):
+    """stufen ist ein dict schluessel -> html. Fehlt eine stufe, bricht der bau ab."""
+    fehlt = [k for k, _ in STUFEN if k not in stufen]
+    if fehlt:
+        raise SystemExit("upgrade-seite ohne stufe %s" % ", ".join(fehlt))
+    return ('<section id="%s"><h2>%s</h2>\n<div class="tre stufen"><dl>%s</dl></div>\n'
+            '<p class="small">Each stage shows only what is in a published file. A stage without a file is open, '
+            'with its planned date as an estimate.</p>\n</section>\n'
+            % (sid, frage, "".join("<dt>%s</dt><dd>%s</dd>" % (name, stufen[k]) for k, name in STUFEN)))
+
+
+def nu8_zaehlung():
+    """die zaehlung um die NU8-aktivierung aus der csv im repo."""
+    import csv as csv_
+    import hashlib as hl
+    import statistics
+    sys.path.insert(0, HERE)
+    import unsicherheit
+    pfad = os.path.join(REPO, NU8_CSV)
+    with open(pfad, "rb") as fh:
+        if hl.sha256(fh.read()).hexdigest() != NU8_CSV_SHA256:
+            raise SystemExit("%s passt nicht zur sha256 der zaehlung" % NU8_CSV)
+    with open(pfad, newline="") as fh:
+        z = list(csv_.DictReader(fh))
+    akt = next(r for r in z if int(r["height"]) == NU8_HOEHE)
+    aus = {"zeit": datetime.datetime.fromtimestamp(int(akt["timestamp"]), datetime.timezone.utc)}
+    for seite in ("davor", "danach"):
+        w = [int(r["interval_s"]) for r in z if r["seite"] == seite]
+        aus[seite] = {"n": len(w), "median": statistics.median(w), "ki": unsicherheit.perzentil_intervall(w, 0.5),
+                      "max": max(w)}
+    if aus["davor"]["n"] != 100 or aus["danach"]["n"] != 100:
+        raise SystemExit("%s hat nicht je 100 abstaende vor und nach der aktivierung" % NU8_CSV)
+    aus["ideal"] = 25 * math.log(2)
+    return aus
+
+
+def utc_zeit(dt):
+    return "%s, %s UTC" % (lang(dt.date().isoformat()), dt.strftime("%H:%M:%S"))
+
+
 def _rot(datei, fehler):
     raise SystemExit("%s\n  %s" % (datei, "\n  ".join(fehler)))
 
@@ -889,7 +964,14 @@ def tr_eintrag(e):
 
 
 TE_DATEI = "data/track-record-events.json"
-TE_HISTORIE = "https://github.com/neoalphavault-png/pulsehawk-site/commits/main/data/track-record-events.json"
+# TE-001 ist vom tag des merges an nicht mehr auf der seite, genau dieser satz
+# ohne link steht auf /track-record und /corrections (Ben, 21.12.2026).
+# TE_UMZUG ist der tag des merges von PR 2; merged Ben an einem anderen tag,
+# wird er vor dem merge angepasst.
+TE_UMZUG = "2026-12-24"
+TE_UMZUG_SATZ = ("TE-001 (Kaspa block reward step) was moved off this site on %s, because PulseHawk no longer "
+                 "measures Kaspa. Its forecasts and result stay public in the history of this site's repository."
+                 % lang(TE_UMZUG))
 TE_STUFEN = {"14d": "14 days", "7d": "7 days", "2d": "2 days", "24h": "24 hours"}
 TE_STATUS = ("in 80 % band", "in 95 % band", "outside")
 
@@ -922,83 +1004,8 @@ def lies_te():
     return d["entries"]
 
 
-def te_zeit(s):
-    """2026-12-05T00:20:41Z wird 5 December 2026, 00:20 UTC."""
-    return "%s, %s UTC" % (lang(s[:10]), s[11:16])
-
-
-def te_band(von, bis, bezug):
-    """ein band; liegt es ganz am tag der prognose (bezug), nur die uhrzeiten,
-    das datum steht direkt davor. Sonst mit vollem datum."""
-    if von[:10] == bis[:10] == bezug[:10]:
-        return "%s to %s UTC" % (von[11:16], bis[11:16])
-    return "%s to %s" % (te_zeit(von), te_zeit(bis))
-
-
-def te_eintrag(e):
-    wert = {w["stufe"]: w for w in (e.get("result") or {}).get("wertung") or []}
-    zeilen = [("Network", E(e["network"])),
-              ("Trigger", "DAA score %s, %s, see %s" % (betrag(e["trigger_daa"]), E(e["trigger"]),
-                                                       a(e["source"], E(e["source_title"])))),
-              ("Counted as", E(e["counted_as"][:1].upper() + e["counted_as"][1:]))]
-    # die prognosestufen stehen in einem eigenen abschnitt: mit allen vier
-    # stufen und dem ergebnis hatte ein abschnitt 318 woerter, die textregel
-    # erlaubt unter 250, und track record events blieb seit 3.12.2026 rot
-    stufen = []
-    da = {x["stufe"]: x for x in e.get("forecasts") or []}
-    for st in e["stages"]:
-        x = da.get(st)
-        name = "Forecast %s before" % TE_STUFEN[st]
-        if not x:
-            stufen.append((name, "Not published yet"))
-            continue
-        lead = int(x.get("vorlauf_s") or 0)
-        txt = ("%s, published %s with a lead of %d d %d h, 80%% band %s, 95%% band %s"
-               % (te_zeit(x["p50_utc"]), te_zeit(x["erstellt_utc"]), lead // 86400, lead % 86400 // 3600,
-                  te_band(x["band80_utc"][0], x["band80_utc"][1], x["p50_utc"]),
-                  te_band(x["band95_utc"][0], x["band95_utc"][1], x["p50_utc"])))
-        if st in wert:
-            txt += ", %s" % tr_status(wert[st]["status"])
-        stufen.append((name, txt))
-    r = e.get("result")
-    if r and r.get("zeit_utc"):
-        stufen.append(("Result", "%s by header time, counted, DAA score %s" % (te_zeit(r["zeit_utc"]), betrag(r["daa"]))))
-    elif r:
-        stufen.append(("Result", "Not counted, the trigger block fell outside the window of our node"))
-    else:
-        stufen.append(("Result", "Not counted yet"))
-    if e.get("note"):
-        # hinweis zu nachgetragenen stufen (Ben, 19.12.2026), im ersten abschnitt,
-        # der abschnitt mit den stufen hat schon 189 woerter. Die commits stehen
-        # nur als kennung ohne link, ein link auf das zaehl-repo nennt dessen
-        # namen, und den darf pulsehawk.io nicht zeigen (Ben, 3.11.2026)
-        txt = E(e["note"])
-        cs = ["commit <code>%s</code> of %s holds the %s forecast" % (E(c["sha"][:8]), te_zeit(c["utc"]), TE_STUFEN[c["stufe"]].rstrip("s"))
-              for c in e.get("note_commits") or []]
-        if cs:
-            satz = ", ".join(cs)
-            txt += " " + satz[:1].upper() + satz[1:] + "."
-        zeilen.append(("Note", txt))
-    zeilen.append(("Methods", ", ".join(a("/method#" + m.lower(), m) for m in e["methods"])))
-    dl = lambda zs: "".join("<dt>%s</dt><dd>%s</dd>" % z for z in zs)
-    return ('<div class="tre" id="%s"><h2>%s, %s</h2><dl>%s</dl></div>'
-            '<div class="tre" id="%s-forecasts"><h2>Which forecasts did we publish for %s?</h2><dl>%s</dl></div>'
-            % (e["id"].lower(), E(e["id"]), E(e["event"]), dl(zeilen),
-               e["id"].lower(), E(e["id"]), dl(stufen)))
-
-
-def te_zahl(eintraege):
-    n = {"forecasts": 0, "open": 0}
-    n.update({s: 0 for s in TE_STATUS})
-    for e in eintraege:
-        wert = {w["stufe"]: w["status"] for w in (e.get("result") or {}).get("wertung") or []}
-        for x in e.get("forecasts") or []:
-            n["forecasts"] += 1
-            if x["stufe"] in wert:
-                n[wert[x["stufe"]]] += 1
-            else:
-                n["open"] += 1
-    return n
+# te_eintrag und te_zahl (Darstellung von TE-001 mit DAA-Score und vier Stufen)
+# sind mit TE-001 entfallen (Ben, 21.12.2026); sie stehen in der Historie.
 
 
 WOCHE_DATEI = "data/weekly/2026-11-22.json"  # erster wochenbericht; alle wochen liegen in data/weekly
@@ -1301,9 +1308,16 @@ def lies_korrekturen():
     return sorted(eintraege, key=lambda e: e["date"], reverse=True)
 
 
+def umgeleitet(pfad):
+    """true, wenn pfad (/x oder /x.html) eine weiterleitungsseite ist."""
+    d = pfad.lstrip("/")
+    return d in WEITERLEITUNGEN or d + ".html" in WEITERLEITUNGEN
+
+
 def korrektur_eintrag(n, e):
-    seiten_ = ", ".join(a(s.strip(), E(s.strip())) if s.strip().startswith("/") else E(s.strip())
-                        for s in e["page"].split(","))
+    # eine umgeleitete seite steht nur als text, ohne link (WEITERLEITUNGEN)
+    seiten_ = ", ".join(a(s.strip(), E(s.strip())) if s.strip().startswith("/") and not umgeleitet(s.strip())
+                        else E(s.strip()) for s in e["page"].split(","))
     zeilen = [("Date", lang(e["date"])), ("Page", seiten_), ("What was wrong", E(e["wrong"])),
               ("Corrected to", E(e["now"])), ("Reported by", E(e["reported_by"]))]
     return ('<div class="tre" id="c-%03d"><dl>%s</dl></div>'
@@ -1584,22 +1598,20 @@ def seiten():
     ohne_zahl = datiert.zeitlos(gebaut)
     mess_start = [m for m in mess if not (ohne_zahl and m.get("value") is not None
                                           and not datiert.frisch(m["published"], gebaut))]
-    entfallen = len(mess) - len(mess_start)
+    # die messkacheln sind seit 21.12.2026 durch die drei upgrade-karten ersetzt
+    # (Ben); die kacheln stehen weiter auf /reports/
     zcash_t = next((m for m in mess_start if m["id"] == "zcash-nu7-testnet"), None)
     puls = puls_figur(zcash_t) if zcash_t else ""
-    mess_hinweis = ('<p>%s</p>' % a("/reports/", "Earlier measurements, each with its window and the date it was "
-                                                  "published, are on our reports page")) if entfallen else ""
     S.append(dict(
         datei="index.html", pfad="/", og="home",
         lastmod=max(rep_neu["published"], track["updated"], max(m["published"] for m in mess)),
-        title="Independent blockchain measurement | PulseHawk",
-        desc=("PulseHawk does its own blockchain measurement under load, with own nodes or "
-              "header clients. Dated numbers, raw data and an open method for upgrades."),
-        h1="Blockchains, measured under load",
-        lead=("Independent measurement for foundations, core teams and grant committees. "
-              "We count blocks, transactions and confirmation times ourselves, with our own nodes "
-              "or our own header clients, never from third party dashboards, and publish every "
-              "number with its date and raw data."),
+        title="Bitcoin Cash and Zcash upgrades, measured | PulseHawk",
+        desc=("PulseHawk counts block times before and after each Bitcoin Cash and Zcash network "
+              "upgrade with own header clients. Dated numbers and raw data."),
+        h1="Upgrades on Bitcoin Cash and Zcash, measured independently",
+        lead=("We follow every network change on Bitcoin Cash and Zcash through five fixed stages, from "
+              "the forecast to 30 days after. We count block times ourselves, with our own header clients, "
+              "never from third party dashboards, and publish every number with its date and raw data."),
         body="""
 <p class="acts hero-acts">%s %s</p>
 <section class="zeitlos"><div class="stmt"><h2>What does independent mean?</h2><div>
@@ -1612,10 +1624,10 @@ def seiten():
 %s
 </section>
 %s
-<section id="measurements"><h2>Which networks have we measured?</h2>
-<p class="sub">Every number carries its window and the date it was published.</p>
-<div class="dgrid">%s</div>
-%s%s
+<section id="upgrades"><h2>Which upgrades do we follow?</h2>
+<p class="sub">Each upgrade has one fixed page with five stages, and each stage shows only what is in a published file.</p>
+<div class="dgrid"><!--UPGRADE_KARTEN--></div>
+%s
 </section>
 %s
 </div>
@@ -1633,8 +1645,7 @@ def seiten():
        a("/independence", "independence"), a("mailto:" + KONTAKT_MAIL, E(KONTAKT_MAIL)),
        datiert.report_karte(rep_neu, a, ohne_zahl=ohne_zahl),
        datiert.prognose_block(track, a),
-       "".join(datiert.messung_karte(m, a) for m in mess_start),
-       mess_hinweis, puls,
+       puls,
        zitat_zeilen(lies_zitate(), hoechstens=3),
        leistungen(), "%s." % a("/contact", "Ask for a quote"),
        E(KONTAKT_MAIL), a("/contact", "Request a measurement", "btn"),
@@ -2028,8 +2039,10 @@ def seiten():
     tr_schaetz = sorted((e for e in tr if e["art"] == "estimate"), key=lambda e: e["estimate"]["as_of"])
     tr_vergl = [e for e in tr if e["art"] == "comparison"]
     tr_zahl = {st: sum(e["status"] == st for e in tr) for st in TR_STATUS}
-    te = lies_te()
-    te_n = te_zahl(te)
+    # die rubrik ist leer, seit TE-001 nicht mehr auf der seite steht; lies_te
+    # prueft die datei trotzdem, ein spaeterer eintrag faellt sonst nicht auf
+    if lies_te():
+        raise SystemExit("data/track-record-events.json hat eintraege, die seite zeigt seit 21.12.2026 nur den umzugssatz")
     S.append(dict(
         datei="track-record.html", pfad="/track-record", og="method", lastmod=TR_STAND,
         title="Track record of our forecasts | PulseHawk",
@@ -2057,17 +2070,12 @@ def seiten():
 <div class="trl">%s</div>
 </section>
 <section id="protocol-events"><h2>Scheduled protocol events</h2>
-<p>A separate test of the same forecast method on events a protocol triggers by itself, such as a block reward step. This list keeps its own count and does not change the score of the forecasts above.</p>
-<p>Our upgrade forecasts above used a 90%% band. From the next event on we publish an 80%% and a 95%% band. For each event we publish a forecast 14 days, 7 days, 2 days and 24 hours before the forecast time, each with an 80%% and a 95%% band. Each forecast is stored with its date in our public site repository before the event, see %s. After the event a forecast is scored as in the 80%% band, in the 95%% band or outside.</p>
-<p>The list has %d published forecasts, %d in the 80%% band, %d in the 95%% band only, %d outside and %d open.</p>
+<p>%s</p>
 </section>
-%s
 <p>How each number is counted is on %s, under the method IDs named in each entry.</p>
 """ % (len(tr), tr_zahl["in band"], tr_zahl["outside"], tr_zahl["open"], a("/corrections", "corrections"),
        "".join(tr_eintrag(e) for e in tr_schaetz), "".join(tr_eintrag(e) for e in tr_vergl),
-       a(TE_HISTORIE, "the history of the data file"),
-       te_n["forecasts"], te_n["in 80 % band"], te_n["in 95 % band"], te_n["outside"], te_n["open"],
-       '<div class="trl">%s</div>' % "".join(te_eintrag(e) for e in te),
+       E(TE_UMZUG_SATZ),
        a("/method#method-ids", "our method page")),
         faqs=[],
         schema=["ARTICLE:%s:%s" % (GLAUB_STAND, TR_STAND)],
@@ -2085,13 +2093,14 @@ def seiten():
         css=TR_CSS,
         body="""
 <section id="log"><h2>Which corrections have we made?</h2>
+<p id="te-001">%s</p>
 <div class="trl">%s</div>
 </section>
 <section id="report"><h2>How do I report an error?</h2>
 <p>Write to %s with the page and what you think is wrong. If we correct it, the entry names you as the reporter, with the public name you choose, or PulseHawk if you prefer.</p>
 <p>How our own forecasts turned out is on our %s.</p>
 </section>
-""" % ("".join(korrektur_eintrag(len(korr) - i, e) for i, e in enumerate(korr)),
+""" % (E(TE_UMZUG_SATZ), "".join(korrektur_eintrag(len(korr) - i, e) for i, e in enumerate(korr)),
        a("mailto:" + KONTAKT_MAIL, E(KONTAKT_MAIL)), a("/track-record", "track record")),
         faqs=[],
         schema=["ARTICLE:%s:%s" % (GLAUB_STAND, max([KORR_STAND] + [e["date"] for e in korr]))],
@@ -2163,7 +2172,10 @@ def seiten():
     ]
     # vergangene termine ohne bestaetigung stehen in einem eigenen abschnitt,
     # nicht unter "coming" (Ben, 21.12.2026)
-    up_offen = [e for e in up if e["status"] != "activated"]
+    # der kalender zeigt nur Bitcoin Cash und Zcash (Ben, 21.12.2026); die
+    # anderen eintraege bleiben in data/upgrades.json, stehen aber nicht online
+    up_kal = [e for e in up if e["chain"] in KALENDER_KETTEN]
+    up_offen = [e for e in up_kal if e["status"] != "activated"]
     up_wartend = [e for e in up_offen if upgrade_stand(e)[0] == WARTET]
     up_kommend = [e for e in up_offen if upgrade_stand(e)[0] != WARTET]
     up_wartet_html = ("""<section id="awaiting"><h2>Which upgrades await confirmation?</h2>
@@ -2174,12 +2186,12 @@ def seiten():
     S.append(dict(
         datei="upgrades.html", pfad="/upgrades", og="upgrades", lastmod=up_stand,
         title="Network upgrade calendar | PulseHawk",
-        desc=("Network upgrade calendar with upcoming hard forks across chains. Testnet and "
-              "mainnet dates, status and the official source for every single entry."),
+        desc=("Network upgrade calendar for Bitcoin Cash and Zcash. Testnet and mainnet "
+              "dates, status and the official source for every entry, checked and dated."),
         h1="Network upgrade calendar",
-        lead=("Upcoming hard forks and network upgrades across chains, each with the "
-              "official source it comes from. A date shows as not set until the project "
-              "announces one. Last updated on %s." % lang(up_stand)),
+        lead=("Every scheduled change on Bitcoin Cash and Zcash, each with the official source it "
+              "comes from. A date shows as not set until the project announces one. Last "
+              "updated on %s." % lang(up_stand)),
         body="""
 <section><h2>Which upgrades are coming?</h2>
 %s
@@ -2196,8 +2208,8 @@ def seiten():
 </section>
 %s
 <p class="cta">%s</p>
-""" % (kalender_tabelle(up_kommend), len(up), lang(up_stand), up_wartet_html,
-       kalender_tabelle([e for e in up if e["status"] == "activated"]),
+""" % (kalender_tabelle(up_kommend), len(up_kal), lang(up_stand), up_wartet_html,
+       kalender_tabelle([e for e in up_kal if e["status"] == "activated"]),
        a("/upgrade-monitoring", "upgrade readiness"), faq_html(u_faq), contact_button()),
         faqs=u_faq,
         schema=["ARTICLE:2026-10-16:%s" % up_stand],
@@ -2382,160 +2394,148 @@ def seiten():
                   stichtag=stichtag("2026-10-18", z_stand and z_stand["bereich"]["bis_utc"])),
     ))
 
-    # 9 kaspa. Kaspa Pulse wird auf pulsehawk.io nicht genannt, die Marken sind
-    # getrennt (Ben, 3.11.2026). Platz fuer den Testnet-Sturm vom 11.10.2026 nur
-    # mit Quelle, dem eigenen Zaehlbericht vom 11.10., 07:30 bis 12:29 UTC
-    # (Ben, 16.10.2026); dann als Abschnitt "What happened on the Kaspa testnet
-    # on 11 October 2026?", jede Zahl mit "measured" und dem Bericht als Quelle.
-    k_faq = [
-        ("Can we book a Kaspa measurement?",
-         "Yes, under the same rules as any other network."),
-    ]
-    S.append(dict(
-        datei="cases/kaspa.html", pfad="/cases/kaspa", og="kaspa", lastmod="2026-11-04",
-        title="Kaspa network measurements | PulseHawk",
-        desc=("Kaspa block rate and fees against new issuance. Every number is dated and "
-              "marked as our own measurement or as a series we take over and name."),
-        h1="Kaspa network measurements",
-        lead=("Kaspa block rate and fees against new issuance. Every number on this page "
-              "carries its date and is marked either measured, by us, or source, "
-              "a series we take over and name."),
-        body="""
-<section><h2>How fast does Kaspa produce blocks?</h2>
-<p>Kaspa runs at 10 blocks per second since the Crescendo hardfork, KIP-14. At that rate a block time distribution is counted in tenths of a second, and the longest gap matters more than the median.</p>
-<p class="src">Source %s, protocol block rate, checked 3 November 2026.</p>
-</section>
-<section><h2>How do fees compare with new issuance?</h2>
-<p>In the 30 days from 12 September to 11 October 2026, Kaspalytics counted 68,493 KAS in transaction fees. In the same 30 days the emission schedule created 55,848,455 new KAS, about 815 times the fees.</p>
-<p class="src">Source Kaspalytics for the fees, taken over on 12 October 2026. New coins from the emission schedule, arithmetic, not a count.</p>
-</section>
-<section><h2>Under which rules do we measure Kaspa?</h2>
-<p>PulseHawk measures Kaspa under the same %s as every other network.</p>
-</section>
-%s
-<p class="cta">%s %s</p>
-""" % (a("https://github.com/kaspanet/kips/blob/master/kip-0014.md", "KIP-14, The Crescendo Hardfork"),
-       a("/independence", "rules"),
-       faq_html(k_faq), sample_button(), contact_button()),
-        faqs=k_faq,
-        schema=["ARTICLE:2026-10-16:2026-11-04"],
-        crumbs=[("Kaspa", "/cases/kaspa")],
-        # stichtag ist das ende des 30-tage-fensters der gebuehren
-        vier=dict(titel="Kaspa network measurements", stichtag="2026-10-11"),
-    ))
+    # 8b feste stufen je upgrade (Ben, 21.12.2026): /zcash-nu7 bekommt den
+    # abschnitt oben, /zcash-nu8 und /bitcoin-cash-2027 sind neu.
+    heute_iso = datiert.heute().isoformat()
+    tag = datetime.timedelta(days=1)
+    reps = {r["id"]: r for r in datiert.lade(datiert.REPORTS)["reports"]}
+    up_id = {e["id"]: e for e in up}
+    tr_alle = lies_track_record()
+    nu7_prog = sorted((x for x in tr_alle if x["art"] == "estimate" and "3,543,405" in x["subject"]),
+                      key=lambda x: x["published"])
+    u7 = up_id["zcash-nu7-mainnet"]
+    r1, r2 = reps["PH-UR-2026-001"], reps["PH-UR-2026-002"]
+    nu7_stufen = {
+        "forecast": "%d forecasts for block 3,543,405, published %s to %s, %d of them in band, see %s." % (
+            len(nu7_prog), lang(nu7_prog[0]["published"]), lang(nu7_prog[-1]["published"]),
+            sum(x["status"] == "in band" for x in nu7_prog), a("/track-record#estimates", "our track record")),
+        "activation": "%s, %s, see %s." % (lang(u7["date"]), E(u7["time_note"]), a(r1["path"], E(r1["id"]))),
+        "24h": "No separate count for this stage. %s counts the blocks up to %s." % (
+            a(r1["path"], E(r1["id"])), utc_lang(r1["window"]["to_utc"].replace("T", " ").rstrip("Z"))),
+        "7d": "No separate count for this stage.",
+        "30d": "%s, %s, published %s." % (a(r2["path"], E(r2["id"])), E(r2["title"]), lang(r2["published"])),
+    }
+    z_seite = next(x for x in S if x["datei"] == "zcash-nu7.html")
+    z_seite["body"] = "\n" + stufen_html(nu7_stufen) + z_seite["body"]
+    z_seite["css"] = z_seite.get("css", "") + STUFEN_CSS
 
-    # 9b alexandria, fallseite (Ben, 1.11.2026). Freigabe des Kunden per X-DM am
-    # 1.11.2026: Befunde vom 12.10.2026 als unabhaengig beobachtet, jeder Befund
-    # datiert, Entwicklungsstand des Teams getrennt von unseren Pruefungen, Hinweis
-    # dass AP-0031 noch nicht verankert ist. Keine Preise, keine Rechnungs- oder
-    # Firmendaten, keine Adressen, keine internen IDs ausser den AP-Nummern.
-    # Antworten von Ben vom 4.11.2026: Name Kas Knight ok, Link nur auf die
-    # oeffentliche Projektseite, Netz "Kaspa Testnet 10 (TN10)", Datum der Seite
-    # ist das Datum des Merges (ALEX_DATUM, beim Merge pruefen). Abschnitt 5
-    # mit der Pruefung der Anker-Tx zu study 52 vom 2.11.2026, nur counted;
-    # Quelle kaspa-pulse berichte/2026-11-03-alexandria-anker.md. Tx-ID und
-    # Blockhash duerfen stehen, Adressen nie.
-    ALEX_DATUM = "2026-11-04"
-    ALEX_PROJEKT = "https://the-alexandria-protocol.replit.app/"
-    ALEX_TX = "3db50bc618db869ebfdda76381d7d5beb491f61a97426faadd02d831dfd70269"
-    ALEX_BLOCK = "9afd242166b4ddc2b900b30c6d6016014414c2dd199d7856804213bf0618a7d5"
-
-    def befunde(xs):
-        return '<ul class="list">%s</ul>' % "".join("<li><b>%s</b> %s</li>" % x for x in xs)
-    alx_fakten = "".join(
-        '<div><dt>%s</dt><dd class="fv">%s</dd><dd class="fq">%s</dd></div>' % z for z in (
-            ("Reviewed", "7 to 16 October 2026", "technical and usability review"),
-            ("Findings as of", "12 October 2026", "each finding below carries this date"),
-            ("Published", "with the client's consent", "consent given on 1 November 2026"),
-            ("Anchoring of AP-0031", "not anchored", "as of %s, see the last section" % lang(ALEX_DATUM)),
-        ))
+    # /zcash-nu8, erster fall des musters. Zahlen aus der csv im repo.
+    n8 = nu8_zaehlung()
+    n8_tag = n8["zeit"].date()
+    n8_prog = [x for x in tr_alle if "3,685,000" in x["subject"]]
+    v, nach = n8["davor"], n8["danach"]
+    n8_akt = ("Block 3,685,000 on %s by header time, counted. Median of the 100 intervals before %.1f s and "
+              "after %.1f s, counted, against %.1f s computed for an ideal 25 s chain."
+              % (utc_zeit(n8["zeit"]), v["median"], nach["median"], n8["ideal"]))
+    nu8_stufen = {
+        "forecast": ("%d forecasts, see %s." % (len(n8_prog), a("/track-record", "our track record"))) if n8_prog
+        else "No forecast published for this upgrade.",
+        "activation": n8_akt,
+        "24h": stufe_offen((n8_tag + tag).isoformat(), heute_iso),
+        "7d": stufe_offen((n8_tag + 7 * tag).isoformat(), heute_iso),
+        "30d": stufe_offen((n8_tag + 30 * tag).isoformat(), heute_iso),
+    }
+    n8_csv = (" The data file with all 201 block times is %s." % a(NU8_METHODS_CSV, "in our methods repository")
+              if NU8_METHODS_CSV else
+              " The data file with all 201 block times follows in our public methods repository and will be linked here.")
     S.append(dict(
-        datei="cases/alexandria.html", pfad="/cases/alexandria", og="alexandria", lastmod=ALEX_DATUM,
-        css=ZCASH_FACTS_CSS + ".hex code{word-break:break-all;overflow-wrap:anywhere}",
-        title="The Alexandria Protocol, independent review | PulseHawk",
-        desc=("Independent technical and usability review of the Alexandria Protocol, "
-              "7 to 16 October 2026. Every finding is dated and kept apart from team reports."),
-        h1="The Alexandria Protocol, independent technical and usability review",
-        lead=("We reviewed the Alexandria Protocol from 7 to 16 October 2026. The findings "
-              "below are as of 12 October 2026, observed independently by PulseHawk and "
-              "published with the client's consent. What we checked ourselves stays apart "
-              "from what the team reports about its progress since."),
+        datei="zcash-nu8.html", pfad="/zcash-nu8", og="zcash-nu8", lastmod=NU8_STUFEN_STAND,
+        title="Zcash NU8 block times at activation, counted | PulseHawk",
+        desc=("Zcash NU8 activated at block 3,685,000 on 17 December 2026. Block times before and "
+              "after, counted from our own headers, and the stages still to come."),
+        h1="Zcash NU8, measured independently",
+        lead=("Zcash NU8 activated at block 3,685,000, per ZIP 280, with a header time of %s, counted from our "
+              "own block headers. This page follows the upgrade through five fixed stages, and each stage shows "
+              "only what is in a published file." % utc_zeit(n8["zeit"])),
+        css=STUFEN_CSS + REPRO_CSS,
         body="""
-<section id="in-short" class="facts"><h2>The review in short</h2><dl>%s</dl></section>
-<section id="scope"><h2>What did we review?</h2>
-<p>We worked from four sources.</p>
-<ul class="list">
-<li>The reviewer brief from the Alexandria team, with the hashes it names for AP-0030 and AP-0031.</li>
-<li>The two records AP-0030 and AP-0031.</li>
-<li>The public walkthrough video of 10 October 2026.</li>
-<li>The public app, which we used on 12 October 2026.</li>
-</ul>
-<p>The project page of the Alexandria Protocol is %s.</p>
-</section>
-<section id="confirmed"><h2>What did we confirm on 12 October 2026?</h2>
 %s
-<p class="src">Checked by PulseHawk on 12 October 2026, in the public app and with the files we downloaded that day.</p>
+<section id="activation"><h2>How did block times change at activation?</h2>
+<p>Over the %d intervals up to block 3,685,000 the median was %.1f s, counted. Over the %d intervals after it the median was %.1f s, counted. An ideal chain at the 25 s target spacing of ZIP 218 has a median of %.1f s, computed. The longest interval after activation was %d s, counted.</p>
+<p class="unc">Measurement uncertainty. The 95%% range of the median is %d to %d s before and %d to %d s after, from rank statistics. The two ranges overlap, so 100 intervals on each side do not show a change. Header times are whole seconds set by the miners.</p>
+<p class="meth">Methods used %s.</p>
 </section>
-<section id="open"><h2>What was still open on 12 October 2026?</h2>
-%s
-<p class="src">Observed by PulseHawk on 12 October 2026. Points the team may have changed since are not checked again on this page.</p>
+<section id="reproduce"><h2>How can you check these numbers?</h2>
+<p>Every number here comes from the header times of blocks 3,684,900 to 3,685,100, which any Zcash node returns by height. Our header client fetched them over the peer network and checked the chaining, the proof of work against the target and the Zebra checkpoints.%s</p>
 </section>
-<section id="team-update"><h2>How far has the project come, according to the team?</h2>
-<p>On 1 November 2026 Kas Knight told us, for the Alexandria team, that a first anchoring path on Kaspa Testnet 10 (TN10) had been tested. Since 1 November 2026, 21:24 UTC, an anchoring transaction for study 52 is on TN10.</p>
-<p class="src">Statement of the Alexandria team, 1 November 2026. The anchoring transaction is checked below.</p>
+<section><h2>Which source sets the activation height?</h2>
+<p>%s sets block 3,685,000 as the NU8 activation height on mainnet. The 30 day stage compares 30 days after activation with the 30 days before, like our %s.</p>
 </section>
-<section id="anchor-check" class="hex"><h2>What did we check on the anchoring transaction?</h2>
-<p>Checked by PulseHawk on 2 November 2026, on two public TN10 nodes, read only. Every value in this list is counted.</p>
-<ul class="list">
-<li><b>Transaction accepted.</b> Transaction <code>%s</code> is on TN10 and accepted in block <code>%s</code>, on both nodes.</li>
-<li><b>Block time.</b> The accepting block has the time 1 November 2026, 21:24:24 UTC.</li>
-<li><b>Payload.</b> The payload matches the expected text byte for byte, 85 bytes.</li>
-</ul>
-<p>Still open on 2 November 2026.</p>
-<ul class="list">
-<li><b>Input and fee.</b> The input, and with it the fee, could not be read, because the transaction before it is older than what both nodes keep.</li>
-<li><b>Commitment.</b> The commitment in the payload cannot be computed again without a published ALX-KASPA-1 specification.</li>
-</ul>
-<p class="src">Counted by PulseHawk on 2 November 2026. No addresses are shown on this page.</p>
-</section>
-<section id="anchoring"><h2>Is AP-0031 anchored?</h2>
-<p>No. As of %s, the date of this page, AP-0031 is not anchored. The transaction checked above anchors study 52. Until a record is anchored, trust in it rests with the operator.</p>
-</section>
-<p>%s.</p>
-<p class="cta">%s</p>
-""" % (alx_fakten, a(ALEX_PROJEKT, "the-alexandria-protocol.replit.app"),
-       befunde([
-           ("Downloads match the brief.",
-            "AP-0030 and AP-0031, downloaded on 12 October 2026, matched the hashes in the reviewer brief byte for byte."),
-           ("Hashing stays on the device.",
-            "The app hashes a file locally in the browser, and the file does not leave the device. Checked 12 October 2026."),
-           ("New versions are clean.",
-            "A new version creates v2 cleanly, and v1 stays unchanged. Checked 12 October 2026."),
-           ("No fork at the same place.",
-            "A second version at the same place is blocked, so a record does not fork. Checked 12 October 2026."),
-       ]),
-       befunde([
-           ("Same file, new title.",
-            "The same file with a different title was accepted as a new original entry, without a warning. Observed 12 October 2026."),
-           ("The operator is the trust anchor.",
-            "Until a record is anchored, trust rests with the operator of the service. Observed 12 October 2026."),
-           ("ALX-KASPA-1 is not specified in public.",
-            "There was no published specification and no test vector for ALX-KASPA-1. Observed 12 October 2026."),
-           ("Anchoring for entries of others.",
-            "The app offered to anchor entries that other people had created. Observed 12 October 2026."),
-           ("Archive standards and a second store.",
-            "The archive standards followed and a second storage location were not named. Observed 12 October 2026."),
-       ]),
-       ALEX_TX, ALEX_BLOCK, lang(ALEX_DATUM),
-       a("/independence", "How we keep reviews independent"),
-       contact_button("Request a review")),
+""" % (stufen_html(nu8_stufen), v["n"], v["median"], nach["n"], nach["median"], n8["ideal"], nach["max"],
+       v["ki"][0], v["ki"][1], nach["ki"][0], nach["ki"][1], a("/method#ph-m-001", "PH-M-001"), n8_csv,
+       a(NU8_ZIP, "ZIP 280, Deployment of the NU8 Network Upgrade"),
+       a(r2["path"], "follow-up report for NU7")),
         faqs=[],
-        schema=["ARTICLE:%s:%s" % (ALEX_DATUM, ALEX_DATUM)],
-        crumbs=[("Alexandria", "/cases/alexandria")],
-        # stichtag ist der stand der verankerung von AP-0031
-        vier=dict(titel="The Alexandria Protocol, independent technical and usability review",
-                  stichtag=ALEX_DATUM),
+        schema=["ARTICLE:%s:%s" % (NU8_STUFEN_STAND, NU8_STUFEN_STAND)],
+        crumbs=[("Zcash NU8", "/zcash-nu8")],
+        vier=dict(titel="Zcash NU8 block times at activation, counted", stichtag="2026-12-17"),
     ))
+
+    # /bitcoin-cash-2027. Termin aus data/upgrades.json, aktivierung ueber die
+    # median time past; alles weitere offen, mit geplantem datum als estimate.
+    b27 = up_id["bch-2027-mainnet"]
+    b27_tag = datetime.date.fromisoformat(b27["date"])
+    bch_stufen = {
+        "forecast": stufe_offen("2027-02-14", heute_iso, art="by").replace("Open, planned by", "Open, forecast band planned by"),
+        "activation": ('<span class="offen">Open, expected around %s, an estimate. The first block whose median time '
+                       'past reaches %s, %s starts the new rules, per %s.</span>'
+                       % (lang(b27["date"]), lang(b27["date"]), E(b27["time_note"].split(" by ")[0]),
+                          a(b27["source"], E(b27["source_title"])))),
+        "24h": stufe_offen((b27_tag + tag).isoformat(), heute_iso),
+        "7d": stufe_offen((b27_tag + 7 * tag).isoformat(), heute_iso),
+        "30d": stufe_offen((b27_tag + 30 * tag).isoformat(), heute_iso),
+    }
+    S.append(dict(
+        datei="bitcoin-cash-2027.html", pfad="/bitcoin-cash-2027", og="bitcoin-cash-2027", lastmod=BCH27_STAND,
+        title="Bitcoin Cash 2027, block times counted | PulseHawk",
+        desc=("Bitcoin Cash in May 2027, followed through five fixed stages from forecast to 30 days. "
+              "Each stage shows only what is in a published file, the rest is open."),
+        h1="Bitcoin Cash 2027, measured independently",
+        lead=("Bitcoin Cash Node v29.2.0 sets the next consensus change of Bitcoin Cash for the first block whose "
+              "median time past reaches %s, 12:00 UTC. This page follows it through five fixed stages, and each "
+              "stage shows only what is in a published file." % lang(b27["date"])),
+        css=STUFEN_CSS,
+        body="""
+%s
+<section><h2>Why does the date depend on median time past?</h2>
+<p>Bitcoin Cash starts new rules by the median header time of the last 11 blocks, not by a block height. The exact block is known only when that median reaches the time set in the node software. Until then every date on this page is an estimate.</p>
+</section>
+<section><h2>Want this counted for you?</h2>
+<p>We count block times before and after a change, with our own header client, and publish every number with its date. See %s.</p>
+</section>
+<p class="cta">%s</p>
+""" % (stufen_html(bch_stufen), a("/upgrade-monitoring", "upgrade readiness"), contact_button()),
+        faqs=[],
+        schema=["ARTICLE:%s:%s" % (BCH27_STAND, BCH27_STAND)],
+        crumbs=[("Bitcoin Cash 2027", "/bitcoin-cash-2027")],
+    ))
+
+    # karten der startseite, nur Zcash NU7, Zcash NU8 und Bitcoin Cash 2027
+    # (Ben, 21.12.2026). Die saetze kommen aus denselben daten wie die stufen.
+    def u_karte(kid, titel, pfad, saetze):
+        return ('<div class="dkarte dz" id="%s"><h3>%s</h3>%s<p>%s</p></div>'
+                % (kid, a(pfad, E(titel)), "".join("<p>%s</p>" % x for x in saetze),
+                   a(pfad, "Open the page with all five stages")))
+    u_karten = "".join([
+        u_karte("u-zcash-nu7", "Zcash NU7", "/zcash-nu7", [
+            "Activated at block 3,543,405 on %s, per ZIP 259, counted." % lang(u7["date"]),
+            "The 30 day report %s was published on %s." % (E(r2["id"]), lang(r2["published"]))]),
+        u_karte("u-zcash-nu8", "Zcash NU8", "/zcash-nu8", [
+            "Activated at block 3,685,000 on %s, per ZIP 280, counted." % lang(n8_tag.isoformat()),
+            "The 30 day count is open, planned around %s, an estimate." % lang((n8_tag + 30 * tag).isoformat())]),
+        u_karte("u-bitcoin-cash-2027", "Bitcoin Cash 2027", "/bitcoin-cash-2027", [
+            "Bitcoin Cash Node v29.2.0 sets the next consensus change for the first block whose median time "
+            "past reaches %s, 12:00 UTC." % lang(b27["date"]),
+            "All five stages are open, the forecast band is planned by %s, an estimate." % lang("2027-02-14")]),
+    ])
+    start = next(x for x in S if x["datei"] == "index.html")
+    if start["body"].count("<!--UPGRADE_KARTEN-->") != 1:
+        raise SystemExit("startseite ohne platz fuer die upgrade-karten")
+    start["body"] = start["body"].replace("<!--UPGRADE_KARTEN-->", u_karten)
+
+    # 9 die fallseiten zu Kaspa und Alexandria sind entfernt: PulseHawk misst
+    # nur noch Bitcoin Cash und Zcash (Ben, 20.12.2026). /cases/kaspa und
+    # /cases/alexandria leiten auf /reports/ (WEITERLEITUNGEN).
 
     # 10 contact
     c_faq = [
@@ -2572,7 +2572,7 @@ def seiten():
 <section><h2>What should we measure?</h2>
 %s
 <label for="f-network">Network</label>
-<input id="f-network" name="NETWORK" type="text" maxlength="200" required autocomplete="off" placeholder="Zcash testnet, Kaspa mainnet">
+<input id="f-network" name="NETWORK" type="text" maxlength="200" required autocomplete="off" placeholder="Zcash testnet, Bitcoin Cash mainnet">
 <label for="f-scope">What to measure</label>
 <textarea id="f-scope" name="SCOPE" rows="4" maxlength="200" required placeholder="A TPS claim, a launch week, an upcoming hard fork"></textarea>
 <label for="f-when">When</label>
@@ -3059,12 +3059,21 @@ WEITERLEITUNGEN = {d: "/method" for d in (
     "bitcoin-drawdown.html", "bitcoin-bull-run-length.html",
     "gold-in-bitcoin-bear-markets.html", "bitcoin-dominance.html",
     "markets.html", "what-if.html", "archive.html")}
+# die fallseiten zu Kaspa und Alexandria leiten auf /reports/, ohne hinweis
+# auf eine andere marke (Ben, 21.12.2026)
+WEITERLEITUNGEN.update({d: "/reports/" for d in ("cases/kaspa.html", "cases/alexandria.html")})
+WEITERLEITUNG_TITEL = {"/method": "PulseHawk, how we measure", "/reports/": "PulseHawk reports"}
+WEITERLEITUNG_GRUND = {
+    "/method": "Die Seite stammt aus der frueheren DAY-Serie und leitet seit\n  dem 27.10.2026 auf /method weiter (Ben).",
+    "/reports/": "Die Seite ist seit dem Umbau auf Bitcoin Cash und Zcash entfernt\n  und leitet auf /reports/ weiter (Ben, 21.12.2026).",
+}
 
 
 def weiterleitung_html(ziel):
     """wie die kurzlinks in kaspa-pulse: meta refresh 0, canonical, noindex,
     ohne javascript, ein link fuer alle, die keine weiterleitung folgen."""
     url = SITE + ziel
+    titel = WEITERLEITUNG_TITEL[ziel]
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3072,16 +3081,15 @@ def weiterleitung_html(ziel):
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=%(z)s">
 <link rel="canonical" href="%(u)s">
-<title>PulseHawk, how we measure</title>
+<title>%(t)s</title>
 <!--
   Weiterleitung, gebaut von scripts/b2b_pages.py (WEITERLEITUNGEN). Nicht von
-  Hand aendern. Die Seite stammt aus der frueheren DAY-Serie und leitet seit
-  dem 27.10.2026 auf %(z)s weiter (Ben). Nicht in der sitemap.xml.
+  Hand aendern. %(g)s Nicht in der sitemap.xml.
 -->
 </head>
-<body><a href="%(z)s">PulseHawk, how we measure</a></body>
+<body><a href="%(z)s">%(t)s</a></body>
 </html>
-""" % {"z": ziel, "u": url}
+""" % {"z": ziel, "u": url, "t": titel, "g": WEITERLEITUNG_GRUND[ziel]}
 
 
 def indexiert(s):
@@ -3123,7 +3131,7 @@ Sitemap: https://pulsehawk.io/sitemap.xml
 
 def llms(S):
     teile = ["# PulseHawk", "",
-             "> Independent blockchain measurement under load, across all chains. "
+             "> Independent blockchain measurement under load, on Bitcoin Cash and Zcash. "
              "PulseHawk does its own measurement with its own nodes or header clients, publishes an open method, dates every number "
              "and releases the raw data. A brand of Vizora Digital UG (haftungsbeschränkt), "
              "Düsseldorf, Germany.", "",

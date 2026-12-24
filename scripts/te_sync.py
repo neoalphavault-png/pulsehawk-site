@@ -104,7 +104,12 @@ def main():
         return 0
     with open(DATEI, encoding="utf-8") as f:
         d = json.load(f)
-    i = next(k for k, x in enumerate(d["entries"]) if x["id"] == a.eintrag)
+    i = next((k for k, x in enumerate(d["entries"]) if x["id"] == a.eintrag), None)
+    if i is None:
+        # TE-001 ist seit dem umbau auf Bitcoin Cash und Zcash nicht mehr auf
+        # der seite (Ben, 21.12.2026); der stuendliche lauf bleibt dann gruen
+        print("eintrag %s nicht in der datei, nichts zu tun" % a.eintrag)
+        return 0
     d["entries"][i], neu = uebernehmen(d["entries"][i], zustand)
     if not neu:
         print("nichts neu")

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Independent blockchain measurement | PulseHawk</title>
-<meta name="description" content="PulseHawk does its own blockchain measurement under load, with own nodes or header clients. Dated numbers, raw data and an open method for upgrades.">
+<title>Bitcoin Cash and Zcash upgrades, measured | PulseHawk</title>
+<meta name="description" content="PulseHawk counts block times before and after each Bitcoin Cash and Zcash network upgrade with own header clients. Dated numbers and raw data.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://pulsehawk.io/">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#080B0F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PulseHawk">
-<meta property="og:title" content="Blockchains, measured under load">
-<meta property="og:description" content="PulseHawk does its own blockchain measurement under load, with own nodes or header clients. Dated numbers, raw data and an open method for upgrades.">
+<meta property="og:title" content="Upgrades on Bitcoin Cash and Zcash, measured independently">
+<meta property="og:description" content="PulseHawk counts block times before and after each Bitcoin Cash and Zcash network upgrade with own header clients. Dated numbers and raw data.">
 <meta property="og:url" content="https://pulsehawk.io/">
 <meta property="og:image" content="https://pulsehawk.io/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
    "url": "https://pulsehawk.io/",
    "logo": "https://pulsehawk.io/hawk.png",
    "email": "hello@pulsehawk.io",
-   "description": "PulseHawk is an independent measurement brand. It measures how blockchains behave under load, across all chains, with its own nodes or header clients, an open method, dated numbers and raw data.",
+   "description": "PulseHawk is an independent measurement brand. It measures how Bitcoin Cash and Zcash behave under load, with its own nodes or header clients, an open method, dated numbers and raw data.",
    "parentOrganization": {
     "@type": "Organization",
     "name": "Vizora Digital UG (haftungsbeschränkt)",
@@ -58,8 +58,8 @@
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/hawk.png" alt="" width="30" height="32">PulseHawk</a><nav class="main" aria-label="Main"><ul><li><a href="/upgrade-monitoring">Upgrade readiness</a></li><li><a href="/reports/">Reports</a></li><li><a href="/track-record">Track record</a></li><li><a href="/upgrades">Calendar</a></li><li><a href="/method">Method</a></li><li><a href="/independence">Independence</a></li><li><a class="nc" href="/contact">Contact</a></li></ul></nav></div></header>
 <main id="inhalt"><div class="wrap">
 
-<h1>Blockchains, measured under load</h1>
-<p class="lead">Independent measurement for foundations, core teams and grant committees. We count blocks, transactions and confirmation times ourselves, with our own nodes or our own header clients, never from third party dashboards, and publish every number with its date and raw data.</p>
+<h1>Upgrades on Bitcoin Cash and Zcash, measured independently</h1>
+<p class="lead">We follow every network change on Bitcoin Cash and Zcash through five fixed stages, from the forecast to 30 days after. We count block times ourselves, with our own header clients, never from third party dashboards, and publish every number with its date and raw data.</p>
 <p class="acts hero-acts"><a href="/contact" class="btn">Request a measurement</a> <a href="/reports/zcash-nu7" class="btn ghost">See the latest report</a></p>
 <section class="zeitlos"><div class="stmt"><h2>What does independent mean?</h2><div>
 <p class="gross">A grant pays for the measurement, never for the result.</p>
@@ -71,9 +71,9 @@
 <div class="drep dz"><p class="dkick">Latest report, PH-UR-2026-001</p><h3><a href="/reports/zcash-nu7">Zcash NU7 upgrade report</a></h3><p>Zcash mainnet, NU7 (ZIP 259), activation at block 3,543,405.</p><div class="dwert">17.0 s</div><p>Median block interval after activation, 17.0 s counted, n 10,195, against 17.3 s computed for an ideal 25 s chain.</p><p class="dstand">counted over 5 November 2026, 02:34 UTC to 9 November 2026, 02:33 UTC, published 9 November 2026</p><p class="dmeta">Method v1.0. <a href="/reports/zcash-nu7.csv">Download the CSV</a>, sha256 <code>f18cb9184ad77b40…</code>.</p></div>
 </section>
 <section class="dprog" id="forecasts"><h2>Forecasts, scored in public</h2><p>We publish activation times before they happen, dated and with a band, and score every forecast against the block afterwards, misses included.</p><div class="dz"><div class="dwert">4 of 4</div><p>Our four forecasts landed inside their 90% band, counted. Mean interval score 5 h 43 min 14 s, lower is better.</p><p class="dstand">Forecasts published 23 October 2026 to 4 November 2026, scored against the counted block, published 9 November 2026</p></div><p><a href="/track-record">Every forecast and its score on our track record</a></p></section>
-<section id="measurements"><h2>Which networks have we measured?</h2>
-<p class="sub">Every number carries its window and the date it was published.</p>
-<div class="dgrid"><div class="dkarte dz" id="bch-median"><h3>Bitcoin Cash tempnet</h3><div class="dwert">41.0 s</div><p>Median block interval, CHIP-2025-03 Faster Blocks, counted, n 37,764.</p><p>Against 41.6 s, computed, for an ideal chain at the 60 s target, 60 s × ln 2.</p><p class="small">Our own header client, headers checked for linkage and proof of work.</p><p class="dstand">counted over 15 October 2026, 12:56 UTC to 11 November 2026, 09:58 UTC, published 11 November 2026</p></div><div class="dkarte dz" id="zcash-nu7-testnet"><h3>Zcash testnet</h3><div class="dwert">23.68 s</div><p>Mean block interval after NU7 (ZIP 259), counted, n 49,202.</p><p>Against 25 s, source, the target spacing in ZIP 218.</p><p class="small">Our own header client, 500 hashes compared with two Zebra peers.</p><p class="dstand">counted over 4 October 2026, 18:21 UTC to 18 October 2026, 05:59 UTC, published 18 October 2026</p><p><a href="/zcash-nu7">Read the Zcash NU7 testnet case</a></p></div><div class="dkarte dz" id="alexandria"><h3>Kaspa Testnet 10 (TN10)</h3><p>The Alexandria Protocol, technical and usability review.</p><p class="small">Findings as of 12 October 2026, anchoring transaction checked on 2 November 2026.</p><p class="dstand">reviewed over 7 October 2026 to 16 October 2026, published 4 November 2026</p><p><a href="/cases/alexandria">Read the Alexandria case</a></p></div><div class="dkarte dz" id="kaspa"><h3>Kaspa mainnet</h3><p>Case page, block rate and fees against new issuance.</p><p class="small">Every number on the case page is marked measured or source and dated.</p><p class="dstand">source, checked 3 November 2026, published 4 November 2026</p><p><a href="/cases/kaspa">Read the Kaspa case</a></p></div></div>
+<section id="upgrades"><h2>Which upgrades do we follow?</h2>
+<p class="sub">Each upgrade has one fixed page with five stages, and each stage shows only what is in a published file.</p>
+<div class="dgrid"><div class="dkarte dz" id="u-zcash-nu7"><h3><a href="/zcash-nu7">Zcash NU7</a></h3><p>Activated at block 3,543,405 on 6 November 2026, per ZIP 259, counted.</p><p>The 30 day report PH-UR-2026-002 was published on 7 December 2026.</p><p><a href="/zcash-nu7">Open the page with all five stages</a></p></div><div class="dkarte dz" id="u-zcash-nu8"><h3><a href="/zcash-nu8">Zcash NU8</a></h3><p>Activated at block 3,685,000 on 17 December 2026, per ZIP 280, counted.</p><p>The 30 day count is open, planned around 16 January 2027, an estimate.</p><p><a href="/zcash-nu8">Open the page with all five stages</a></p></div><div class="dkarte dz" id="u-bitcoin-cash-2027"><h3><a href="/bitcoin-cash-2027">Bitcoin Cash 2027</a></h3><p>Bitcoin Cash Node v29.2.0 sets the next consensus change for the first block whose median time past reaches 15 May 2027, 12:00 UTC.</p><p>All five stages are open, the forecast band is planned by 14 February 2027, an estimate.</p><p><a href="/bitcoin-cash-2027">Open the page with all five stages</a></p></div></div>
 <figure class="puls" data-ui>
 <h2 class="ph">Zcash testnet, block by block</h2>
 <svg viewBox="0 0 1152 300" preserveAspectRatio="none" role="img" aria-labelledby="puls-cap">
@@ -105,7 +105,7 @@
 <p>Tell us the network, what you want measured and when. We reply from hello@pulsehawk.io within one business day.</p>
 <p class="acts"><a href="/contact" class="btn">Request a measurement</a> <a href="mailto:hello@pulsehawk.io" class="btn ghost">hello@pulsehawk.io</a></p>
 </div></section>
-<p class="gebaut">pages built 21 December 2026</p>
+<p class="gebaut">pages built 23 December 2026</p>
 </div></main>
 <footer class="foot"><div class="wrap"><div>PulseHawk, a Vizora Digital UG brand</div><div><a href="/about">About</a> · <a href="/standard/">Measurement Framework</a> · <a href="/independence">Independence</a> · <a href="/track-record">Track record</a> · <a href="/corrections">Corrections</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/contact">Contact</a></div></div></footer>
 <script>
