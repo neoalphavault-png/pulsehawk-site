@@ -1,6 +1,6 @@
 FÜR DAS FENSTER
 
-- **PR:** #118, Branch `site/frische-stufen`, auf main 67a957c.
+- **PR:** #118, Branch `site/frische-stufen`, auf main 67a957c. Du mergst, bitte vor Mo 28.12.
 - **Ergebnis:** Gezählte Stufen der Upgrade-Seiten zählen jetzt für die Frische der Startseite. Als Datum gilt das Ende des Fensters. Mit „7 days“ von /zcash-nu8 (Fensterende 24.12.2026) sieht das so aus:
   - Mo 28.12.: `datiert --pruefen` grün (4 Tage), die Startseite bleibt datiert.
   - Ab Do 7.1.2027 gelb.
@@ -57,12 +57,12 @@ Nachgerechnet mit `--heute` und `PH_HEUTE`:
 
 ## Merge
 
-Alle drei Bedingungen für den Selbst-Merge (CLAUDE.md, 26.10.2026) sind erfüllt:
+Die drei Bedingungen für den Selbst-Merge aus CLAUDE.md sind erfüllt:
 - keine Workflow-, Deploy- oder c2-Datei;
 - Checks grün, keine Konflikte;
 - kein öffentlicher Text geändert.
 
-Ich merge den PR deshalb selbst, damit die Änderung vor Mo 28.12. auf main liegt. Die Zeile zum Merge steht unten.
+Mein Merge wurde in dieser Sitzung trotzdem nicht zugelassen. Du mergst deshalb, am besten vor Mo 28.12. Ohne den Merge meldet `datiert --pruefen` an diesem Tag rot.
 
 ## Offene Fragen an Ben
 
@@ -70,4 +70,5 @@ Keine.
 
 ## Was Ben tun muss
 
-Nichts. Kommt eine gezählte Stufe für eine andere Upgrade-Seite dazu, etwa Bitcoin Cash 2027, gehört ihre Datei in `STUFEN_DATEIEN`. Der Bau erinnert daran.
+- PR #118 mergen, vor Mo 28.12.
+- Kommt eine gezählte Stufe für eine andere Upgrade-Seite dazu, etwa Bitcoin Cash 2027, gehört ihre Datei in `STUFEN_DATEIEN`. Der Bau erinnert daran.
