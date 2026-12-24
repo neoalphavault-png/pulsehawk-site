@@ -851,6 +851,68 @@ def nu8_zaehlung():
     return aus
 
 
+# NU8 nach 24 stunden und 7 tagen (Ben, 24.12.2026): werte aus den json-dateien
+# der zaehlung, kopien aus unserem zaehl-repo (ablage/2026-12-24-nu8-7-tage und
+# -24-stunden, commits 4d278e48 und 13d0e103), rohdaten in den csv daneben.
+# sha256 der csv wie in der erlaeuterung dort; aendert sich eine datei, bricht der bau ab.
+NU8_STUFEN_DATEIEN = {
+    "24h": ("data/zcash-nu8/2026-12-24-nu8-24-stunden.json",
+            "45ed69918393845f0f06ad9f3915bbf00f373d6b52e0b2d326052798a5837b18",
+            "data/zcash-nu8/2026-12-24-nu8-24-stunden-abstaende.csv",
+            "8f1135753ed53e24b4b0a674260f893f482eaf1c46d7e49af40db9b181f6ed9b", 1),
+    "7d": ("data/zcash-nu8/2026-12-24-nu8-7-tage.json",
+           "0a574f3fa47eb783ec20c040e9f0120d0f0e480be5f22cd25041fcac3aa57413",
+           "data/zcash-nu8/2026-12-24-nu8-7-tage-abstaende.csv",
+           "365c609404fa264e6110b664c1309c3c38c1bc862a915936202c9e9aac97b0e5", 7),
+}
+
+
+def min_s(sek):
+    """141 -> 2 min 21 s"""
+    g = int(round(sek))
+    return "%d min %d s" % (g // 60, g % 60) if g >= 60 else "%d s" % g
+
+
+def nu8_stufe(schluessel):
+    """eine gezaehlte stufe nach der NU8-aktivierung aus json und csv im repo.
+    Gibt (satz, zahlen) zurueck: der satz steht in der stufe und oben im eigenen
+    abschnitt, die zahlen folgen dort (abschnitte unter 250 woertern)."""
+    import hashlib as hl
+    js, js_sha, csv_, csv_sha, tage = NU8_STUFEN_DATEIEN[schluessel]
+    for pfad, sha in ((js, js_sha), (csv_, csv_sha)):
+        with open(os.path.join(REPO, pfad), "rb") as fh:
+            if hl.sha256(fh.read()).hexdigest() != sha:
+                raise SystemExit("%s passt nicht zur sha256 der zaehlung" % pfad)
+    with open(os.path.join(REPO, js), encoding="utf-8") as fh:
+        d = json.load(fh)
+    if not (d.get("vollstaendig") and d.get("belegt")) or d.get("luecken") or d.get("tage", 7) != tage \
+            or d["aktivierung"]["hoehe"] != NU8_HOEHE:
+        raise SystemExit("%s ist nicht vollstaendig belegt oder passt nicht zur stufe" % js)
+    nach, vor, soll = d["fenster_a_nach_nu8"], d["fenster_b_vor_nu8"], d["soll_gegen_ist_a"]
+    if "miner" not in d["uhr"] or soll["ist_bloecke_counted"] != nach["bloecke"]:
+        raise SystemExit("%s uhr oder soll gegen ist passt nicht" % js)
+    zeit_ = lambda t: utc_zeit(datetime.datetime.strptime(t, "%Y-%m-%d %H:%M:%S"))
+    w = lambda f: f["wartezeit"]["6_bestaetigungen"]["gezaehlt_s"]
+    wn, wv = w(nach), w(vor)
+    zeitraum = "seven days" if tage == 7 else "24 hours"
+    g, gv = nach["gezaehlt"], vor["gezaehlt"]
+    satz = ("In the first %s after NU8 a payment reached six confirmations in %s at the median, against %s in "
+            "the %s before, counted." % (zeitraum, min_s(wn["0.5"]), min_s(wv["0.5"]), zeitraum))
+    return satz, ("Blocks %s to %s, header times from %s to %s, as set by miners. "
+            "The window holds %s blocks, counted, against %s for an ideal chain at %g s, computed. "
+            "Mean interval %.2f s, median %g s, %.3f%% of intervals longer than 75 s, counted. "
+            "Six confirmations took %s at the median, %s at 90%% and %s at 99%%, counted. "
+            "The %s before had %s blocks, mean %.2f s, median %g s and %.3f%% of intervals longer than 75 s, "
+            "with six confirmations at %s, %s and %s, counted."
+            % (format(nach["bereich"]["von_hoehe"], ","), format(nach["bereich"]["bis_hoehe"], ","),
+               zeit_(nach["bereich"]["von_utc"]).replace(" UTC", ""), zeit_(nach["bereich"]["bis_utc"]),
+               format(nach["bloecke"], ","), format(int(soll["soll_bloecke_computed"]), ","), soll["zielzeit_s"],
+               g["mittel_s"], g["median_s"], g["anteil_ueber_75s_prozent"],
+               min_s(wn["0.5"]), min_s(wn["0.9"]), min_s(wn["0.99"]),
+               zeitraum, format(vor["bloecke"], ","), gv["mittel_s"], gv["median_s"], gv["anteil_ueber_75s_prozent"],
+               min_s(wv["0.5"]), min_s(wv["0.9"]), min_s(wv["0.99"])))
+
+
 def utc_zeit(dt):
     return "%s, %s UTC" % (lang(dt.date().isoformat()), dt.strftime("%H:%M:%S"))
 
@@ -2423,6 +2485,7 @@ def seiten():
     n8 = nu8_zaehlung()
     n8_tag = n8["zeit"].date()
     n8_prog = [x for x in tr_alle if "3,685,000" in x["subject"]]
+    n8_24, n8_7 = nu8_stufe("24h"), nu8_stufe("7d")
     v, nach = n8["davor"], n8["danach"]
     n8_akt = ("Block 3,685,000 on %s by header time, counted. Median of the 100 intervals before %.1f s and "
               "after %.1f s, counted, against %.1f s computed for an ideal 25 s chain."
@@ -2431,8 +2494,8 @@ def seiten():
         "forecast": ("%d forecasts, see %s." % (len(n8_prog), a("/track-record", "our track record"))) if n8_prog
         else "No forecast published for this upgrade.",
         "activation": n8_akt,
-        "24h": stufe_offen((n8_tag + tag).isoformat(), heute_iso),
-        "7d": stufe_offen((n8_tag + 7 * tag).isoformat(), heute_iso),
+        "24h": '%s %s' % (n8_24[0], a("#stage-24h", "Counted numbers below.")),
+        "7d": '%s %s' % (n8_7[0], a("#stage-7d", "Counted numbers below.")),
         "30d": stufe_offen((n8_tag + 30 * tag).isoformat(), heute_iso),
     }
     n8_csv = (" The data file with all 201 block times is %s." % a(NU8_METHODS_CSV, "in our methods repository")
@@ -2440,9 +2503,9 @@ def seiten():
               " The data file with all 201 block times follows in our public methods repository and will be linked here.")
     S.append(dict(
         datei="zcash-nu8.html", pfad="/zcash-nu8", og="zcash-nu8", lastmod=NU8_STUFEN_STAND,
-        title="Zcash NU8 block times at activation, counted | PulseHawk",
-        desc=("Zcash NU8 activated at block 3,685,000 on 17 December 2026. Block times before and "
-              "after, counted from our own headers, and the stages still to come."),
+        title="Zcash NU8 block times after 7 days, counted | PulseHawk",
+        desc=("Zcash NU8 activated at block 3,685,000 on 17 December 2026. Block times and six confirmation "
+              "waits after 24 hours and 7 days, counted from our own headers."),
         h1="Zcash NU8, measured independently",
         lead=("Zcash NU8 activated at block 3,685,000, per ZIP 280, with a header time of %s, counted from our "
               "own block headers. This page follows the upgrade through five fixed stages, and each stage shows "
@@ -2450,25 +2513,33 @@ def seiten():
         css=STUFEN_CSS + REPRO_CSS,
         body="""
 %s
+<section id="stage-24h"><h2>What did the first 24 hours show?</h2>
+<p>%s</p>
+<p>%s</p>
+</section>
+<section id="stage-7d"><h2>What did the first seven days show?</h2>
+<p>%s</p>
+<p>%s</p>
+</section>
 <section id="activation"><h2>How did block times change at activation?</h2>
 <p>Over the %d intervals up to block 3,685,000 the median was %.1f s, counted. Over the %d intervals after it the median was %.1f s, counted. An ideal chain at the 25 s target spacing of ZIP 218 has a median of %.1f s, computed. The longest interval after activation was %d s, counted.</p>
 <p class="unc">Measurement uncertainty. The 95%% range of the median is %d to %d s before and %d to %d s after, from rank statistics. The two ranges overlap, so 100 intervals on each side do not show a change. Header times are whole seconds set by the miners.</p>
 <p class="meth">Methods used %s.</p>
 </section>
 <section id="reproduce"><h2>How can you check these numbers?</h2>
-<p>Every number here comes from the header times of blocks 3,684,900 to 3,685,100, which any Zcash node returns by height. Our header client fetched them over the peer network and checked the chaining, the proof of work against the target and the Zebra checkpoints.%s</p>
+<p>The 100 intervals on each side of block 3,685,000 come from the header times of blocks 3,684,900 to 3,685,100, the 24 hour and 7 day stages from blocks 3,660,834 to 3,709,193 with every height present. Any Zcash node returns these headers by height. Our header client fetched them over the peer network and checked the chaining, the proof of work against the target and the Zebra checkpoints. A wait for six confirmations runs from the header time of the block before the block that holds a payment to the header time of the fifth block after it.%s</p>
 </section>
 <section><h2>Which source sets the activation height?</h2>
 <p>%s sets block 3,685,000 as the NU8 activation height on mainnet. The 30 day stage compares 30 days after activation with the 30 days before, like our %s.</p>
 </section>
-""" % (stufen_html(nu8_stufen), v["n"], v["median"], nach["n"], nach["median"], n8["ideal"], nach["max"],
+""" % (stufen_html(nu8_stufen), n8_24[0], n8_24[1], n8_7[0], n8_7[1], v["n"], v["median"], nach["n"], nach["median"], n8["ideal"], nach["max"],
        v["ki"][0], v["ki"][1], nach["ki"][0], nach["ki"][1], a("/method#ph-m-001", "PH-M-001"), n8_csv,
        a(NU8_ZIP, "ZIP 280, Deployment of the NU8 Network Upgrade"),
        a(r2["path"], "follow-up report for NU7")),
         faqs=[],
         schema=["ARTICLE:%s:%s" % (NU8_STUFEN_STAND, NU8_STUFEN_STAND)],
         crumbs=[("Zcash NU8", "/zcash-nu8")],
-        vier=dict(titel="Zcash NU8 block times at activation, counted", stichtag="2026-12-17"),
+        vier=dict(titel="Zcash NU8 block times after 7 days, counted", stichtag="2026-12-24"),
     ))
 
     # /bitcoin-cash-2027. Termin aus data/upgrades.json, aktivierung ueber die

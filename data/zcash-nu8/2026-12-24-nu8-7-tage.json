@@ -1,0 +1,155 @@
+{
+  "uhr": "header-zeiten (vom miner gesetzt), utc",
+  "aktivierung": {
+    "hoehe": 3685000,
+    "header_zeit_utc": "2026-12-17 03:33:10"
+  },
+  "fenster_a_ende_utc": "2026-12-24 03:33:10",
+  "fenster_b_anfang_utc": "2026-12-10 03:33:10",
+  "vollstaendig": true,
+  "luecken": [],
+  "belegt": true,
+  "spitze": {
+    "hoehe": 3709894,
+    "header_zeit_utc": "2026-12-24 08:14:51"
+  },
+  "fenster_b_vor_nu8": {
+    "abstaende": 24165,
+    "gezaehlt": {
+      "mittel_s": 25.03,
+      "median_s": 17,
+      "p90_s": 57.0,
+      "p99_s": 113.0,
+      "laengste_luecke_s": 238,
+      "laengste_luecke_vor_block": 3671519,
+      "laengste_luecke_utc": "2026-12-13 05:51:58",
+      "anteil_ueber_3T_prozent": 4.73,
+      "anteil_ueber_T_ln1000_prozent": 0.079,
+      "negativ": 0,
+      "anteil_ueber_75s_prozent": 4.734,
+      "anteil_ueber_150s_prozent": 0.199
+    },
+    "berechnet": {
+      "zielzeit_s": 25.0,
+      "mittel_s": 25.0,
+      "median_s": 17.3,
+      "p90_s": 57.6,
+      "p99_s": 115.1,
+      "laengste_luecke_s": 267,
+      "anteil_ueber_3T_prozent": 4.98,
+      "anteil_ueber_T_ln1000_prozent": 0.1,
+      "anteil_ueber_75s_prozent": 4.979,
+      "anteil_ueber_150s_prozent": 0.248
+    },
+    "bereich": {
+      "von_hoehe": 3660835,
+      "bis_hoehe": 3684999,
+      "von_utc": "2026-12-10 03:33:22",
+      "bis_utc": "2026-12-17 03:32:10"
+    },
+    "bloecke": 24165,
+    "wartezeit": {
+      "6_bestaetigungen": {
+        "anzahl": 24160,
+        "gezaehlt_s": {
+          "0.5": 142.0,
+          "0.9": 232.0,
+          "0.99": 328.0
+        },
+        "berechnet_s": {
+          "0.5": 141.8,
+          "0.9": 231.9,
+          "0.99": 327.7
+        }
+      }
+    }
+  },
+  "fenster_a_nach_nu8": {
+    "abstaende": 24194,
+    "gezaehlt": {
+      "mittel_s": 25.0,
+      "median_s": 17.0,
+      "p90_s": 57.0,
+      "p99_s": 113.0,
+      "laengste_luecke_s": 282,
+      "laengste_luecke_vor_block": 3692168,
+      "laengste_luecke_utc": "2026-12-19 05:05:50",
+      "anteil_ueber_3T_prozent": 4.51,
+      "anteil_ueber_T_ln1000_prozent": 0.066,
+      "negativ": 0,
+      "anteil_ueber_75s_prozent": 4.505,
+      "anteil_ueber_150s_prozent": 0.248
+    },
+    "berechnet": {
+      "zielzeit_s": 25.0,
+      "mittel_s": 25.0,
+      "median_s": 17.3,
+      "p90_s": 57.6,
+      "p99_s": 115.1,
+      "laengste_luecke_s": 267,
+      "anteil_ueber_3T_prozent": 4.98,
+      "anteil_ueber_T_ln1000_prozent": 0.1,
+      "anteil_ueber_75s_prozent": 4.979,
+      "anteil_ueber_150s_prozent": 0.248
+    },
+    "bereich": {
+      "von_hoehe": 3685000,
+      "bis_hoehe": 3709193,
+      "von_utc": "2026-12-17 03:33:10",
+      "bis_utc": "2026-12-24 03:32:46"
+    },
+    "bloecke": 24194,
+    "wartezeit": {
+      "6_bestaetigungen": {
+        "anzahl": 24189,
+        "gezaehlt_s": {
+          "0.5": 141.0,
+          "0.9": 231.0,
+          "0.99": 327.0
+        },
+        "berechnet_s": {
+          "0.5": 141.8,
+          "0.9": 231.9,
+          "0.99": 327.7
+        }
+      }
+    }
+  },
+  "soll_gegen_ist_a": {
+    "zielzeit_s": 25.0,
+    "soll_bloecke_computed": 24192.0,
+    "ist_bloecke_counted": 24194,
+    "abweichung_bloecke": 2.0,
+    "abweichung_prozent": 0.008
+  },
+  "quelle": {
+    "abruf_utc": "2026-12-24T08:16:43Z",
+    "peer_software": [
+      "/Zebra:8.0.1/",
+      "/Zakura:1.11.0/",
+      "/Zebra:8.0.0/"
+    ],
+    "gegenproben": [
+      {
+        "agent": "/Zakura:1.11.0/",
+        "verglichen": 500,
+        "gleich": 500,
+        "spitze_peer": 3709894
+      },
+      {
+        "agent": "/Zebra:8.0.0/",
+        "verglichen": 500,
+        "gleich": 500,
+        "spitze_peer": 3709894
+      }
+    ],
+    "pruefungen": [
+      "prev-hash-kette",
+      "hash <= ziel aus nbits",
+      "zebra-checkpoints"
+    ],
+    "checkpoints_geprueft": 475,
+    "peer_fehler": 0,
+    "abzweige_verworfen": 0
+  }
+}
