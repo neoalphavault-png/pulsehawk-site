@@ -2486,6 +2486,11 @@ def seiten():
     n8_tag = n8["zeit"].date()
     n8_prog = [x for x in tr_alle if "3,685,000" in x["subject"]]
     n8_24, n8_7 = nu8_stufe("24h"), nu8_stufe("7d")
+    # jede gezaehlte stufe zaehlt fuer die frische der startseite (datiert.STUFEN_DATEIEN, Ben 24.12.2026)
+    fehlt_ = [x[0] for x in NU8_STUFEN_DATEIEN.values() if x[0] not in datiert.STUFEN_DATEIEN]
+    weg_ = [x for x in datiert.STUFEN_DATEIEN if not os.path.isfile(os.path.join(REPO, x))]
+    if fehlt_ or weg_:
+        raise SystemExit("datiert.STUFEN_DATEIEN passt nicht zu den stufen, fehlt %s, datei fehlt %s" % (fehlt_, weg_))
     v, nach = n8["davor"], n8["danach"]
     n8_akt = ("Block 3,685,000 on %s by header time, counted. Median of the 100 intervals before %.1f s and "
               "after %.1f s, counted, against %.1f s computed for an ideal 25 s chain."

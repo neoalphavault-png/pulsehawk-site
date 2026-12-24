@@ -14,7 +14,10 @@ Der Bau bricht ab, statt zu warnen, bei echten Fehlern:
   - einem Wert fehlt label, Fenster oder Veroeffentlichungsdatum,
   - die sha256 eines Reports passt nicht zu seiner CSV.
 
-Ist der neueste Report aelter als FRISCH_TAGE Tage, baut die Startseite die
+Das Alter misst der juengste datierte Stand: der neueste Report oder eine
+gezaehlte Stufe einer Upgrade-Seite (STUFEN_DATEIEN, Datum ist das Ende des
+Fensters, Ben, 24.12.2026). Die Karte "Latest report" bleibt beim Report.
+Ist dieser Stand aelter als FRISCH_TAGE Tage, baut die Startseite die
 zeitlose Fassung (Ben, 11.11.2026, Teil 2): "Latest report" ohne Kopfzahl,
 Messkacheln mit Werten aelter als die Grenze entfallen zugunsten eines Links
 auf /reports/. Ein Bau fuer eine Korrektur scheitert daran nicht.
@@ -46,6 +49,14 @@ REPORTS = "data/reports.json"
 MESSUNGEN = "data/measurements.json"
 TRACK = "data/track-record.json"
 UPGRADES = "data/upgrades.json"
+# gezaehlte stufen der upgrade-seiten zaehlen fuer das alter (Ben, 24.12.2026).
+# Datum ist das ende des fensters (fenster_a_ende_utc), nur vollstaendig belegte
+# dateien zaehlen. b2b_pages.py prueft, dass die liste zu den gebauten stufen passt.
+# Die karte "Latest report" bleibt beim neuesten report.
+STUFEN_DATEIEN = [
+    "data/zcash-nu8/2026-12-24-nu8-24-stunden.json",
+    "data/zcash-nu8/2026-12-24-nu8-7-tage.json",
+]
 LABELS = {"counted", "computed", "source"}
 MONATE = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
@@ -134,9 +145,37 @@ def pruefe_reports(reps, tag, repo=REPO):
     return f
 
 
+def neueste_stufe(repo=REPO):
+    """(datum, pfad) der juengsten gezaehlten stufe einer upgrade-seite, sonst None."""
+    beste = None
+    for pfad in STUFEN_DATEIEN:
+        voll = os.path.join(repo, pfad)
+        if not os.path.isfile(voll):
+            continue
+        with open(voll, encoding="utf-8") as fh:
+            d = json.load(fh)
+        if not (d.get("vollstaendig") and d.get("belegt")) or d.get("luecken"):
+            continue
+        datum = iso_datum(str(d.get("fenster_a_ende_utc", ""))[:10])
+        if beste is None or datum > beste[0]:
+            beste = (datum, pfad)
+    return beste
+
+
+def neuester_stand(repo=REPO):
+    """(datum, beschreibung) des juengsten datierten stands: neuester report
+    oder gezaehlte stufe einer upgrade-seite, was juenger ist."""
+    rep = neuester_report(repo)
+    stand_ = (iso_datum(rep["published"]), "report %s" % rep["id"])
+    st = neueste_stufe(repo)
+    if st and st[0] > stand_[0]:
+        stand_ = (st[0], "stufe %s" % st[1])
+    return stand_
+
+
 def alter_tage(tag=None, repo=REPO):
-    """alter des neuesten reports in tagen."""
-    return ((tag or heute()) - iso_datum(neuester_report(repo)["published"])).days
+    """alter des juengsten datierten stands in tagen (report oder gezaehlte stufe)."""
+    return ((tag or heute()) - neuester_stand(repo)[0]).days
 
 
 def zeitlos(tag=None, repo=REPO):
@@ -328,7 +367,7 @@ def selbsttest():
     import tempfile
     import shutil
     falsch = 0
-    anzahl = 18
+    anzahl = 22
     with tempfile.TemporaryDirectory() as tmp:
         for d in ("data", "data/reports", "reports"):
             os.makedirs(os.path.join(tmp, d), exist_ok=True)
@@ -370,6 +409,37 @@ def selbsttest():
         k = len(pruefe_reports(kaputt, neu, tmp))
         falsch += k != 1
         print("  %s  falsche sha256, %d funde, erwartet 1" % ("ok  " if k == 1 else "FEHL", k))
+        # gezaehlte stufen zaehlen fuer das alter (Ben, 24.12.2026)
+        os.makedirs(os.path.join(tmp, "data/zcash-nu8"), exist_ok=True)
+
+        def stufe_schreiben(ende, voll=True):
+            with open(os.path.join(tmp, STUFEN_DATEIEN[-1]), "w", encoding="utf-8") as fh:
+                json.dump({"vollstaendig": voll, "belegt": voll, "luecken": [],
+                           "fenster_a_ende_utc": "%s 03:33:10" % ende.isoformat()}, fh)
+        tag_x = neu + T(days=FRISCH_TAGE + 5)
+        stufe_schreiben(neu + T(days=10))
+        a_ = alter_tage(tag_x, tmp)
+        ok_s = a_ == FRISCH_TAGE - 5 and not zeitlos(tag_x, tmp) and stufe(tag_x, tmp)[0] == "gelb"
+        falsch += not ok_s
+        print("  %s  juengere stufe zaehlt, alter %d, erwartet %d, nicht zeitlos"
+              % ("ok  " if ok_s else "FEHL", a_, FRISCH_TAGE - 5))
+        stufe_schreiben(neu + T(days=10), voll=False)
+        a_ = alter_tage(tag_x, tmp)
+        ok_s = a_ == FRISCH_TAGE + 5 and zeitlos(tag_x, tmp)
+        falsch += not ok_s
+        print("  %s  unvollstaendige stufe zaehlt nicht, alter %d, erwartet %d"
+              % ("ok  " if ok_s else "FEHL", a_, FRISCH_TAGE + 5))
+        stufe_schreiben(neu - T(days=3))
+        a_ = alter_tage(tag_x, tmp)
+        ok_s = a_ == FRISCH_TAGE + 5 and neuester_stand(tmp)[1].startswith("report ")
+        falsch += not ok_s
+        print("  %s  aeltere stufe, der report zaehlt, alter %d, erwartet %d"
+              % ("ok  " if ok_s else "FEHL", a_, FRISCH_TAGE + 5))
+        stufe_schreiben(neu + T(days=10))
+        ok_s = aufmacher_report(tmp)["id"] == aufmacher_report()["id"]
+        falsch += not ok_s
+        print("  %s  latest report bleibt beim report, nicht bei der stufe" % ("ok  " if ok_s else "FEHL"))
+        os.remove(os.path.join(tmp, STUFEN_DATEIEN[-1]))
     # abgelaufene termine (Ben, 20.11.2026)
     with tempfile.TemporaryDirectory() as tmp:
         os.makedirs(os.path.join(tmp, "data"))
@@ -495,20 +565,21 @@ def pruefen(melden=False, probe=False, tag=None, repo=REPO):
     fehler = alles_pruefen(tag, repo)
     neu = neuester_report(repo)
     st, alter, rest = stufe(tag, repo)
+    datum_, beleg = neuester_stand(repo)
     if fehler:
         text = ("pulsehawk.io frische ROT, die datierte schicht hat fehler, der naechste bau bricht ab:\n- "
                 + "\n- ".join(fehler))
         st = "rot"
     elif st == "rot":
-        text = ("pulsehawk.io frische ROT: neuester report %s ist %d tage alt (veroeffentlicht %s), die grenze "
+        text = ("pulsehawk.io frische ROT: juengster stand (%s) ist %d tage alt (vom %s), die grenze "
                 "ist %d tage. Die startseite baut die zeitlose fassung ohne kopfzahl. Neuen report in "
-                "data/reports.json eintragen." % (neu["id"], alter, neu["published"], FRISCH_TAGE))
+                "data/reports.json oder eine gezaehlte stufe eintragen." % (beleg, alter, datum_, FRISCH_TAGE))
     elif st == "gelb":
-        text = ("pulsehawk.io frische GELB: neuester report %s ist %d tage alt (veroeffentlicht %s), noch %d "
-                "tage bis zur grenze von %d tagen." % (neu["id"], alter, neu["published"], rest, FRISCH_TAGE))
+        text = ("pulsehawk.io frische GELB: juengster stand (%s) ist %d tage alt (vom %s), noch %d "
+                "tage bis zur grenze von %d tagen." % (beleg, alter, datum_, rest, FRISCH_TAGE))
     else:
-        text = ("pulsehawk.io frische gruen: neuester report %s ist %d tage alt, noch %d tage bis zur grenze."
-                % (neu["id"], alter, rest))
+        text = ("pulsehawk.io frische gruen: juengster stand (%s) ist %d tage alt, noch %d tage bis zur grenze."
+                % (beleg, alter, rest))
     print("stufe=%s alter=%d rest=%d report=%s" % (st, alter, rest, neu["id"]))
     print(text)
     if melden and st != "gruen":
