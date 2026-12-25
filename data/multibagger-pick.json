@@ -1,46 +1,46 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "pick": {
-  "ticker": "PANW",
-  "name": "Palo Alto Networks",
+  "ticker": "DELL",
+  "name": "Dell Technologies",
   "sector": "Information Technology",
-  "industry": "Systems Software",
+  "industry": "Technology Hardware, Storage & Peripherals",
   "indices": [
    "sp500"
   ],
-  "mult": 2.6011,
-  "pct": 160.1,
-  "from_1000": 2601,
-  "d": "2026-12-22",
-  "close": 492.88,
-  "d_1y": "2025-12-22",
-  "close_1y": 189.49,
-  "low": 141.67,
-  "high": 493.26,
-  "drawdown_pct": -25.2,
+  "mult": 2.8798,
+  "pct": 188.0,
+  "from_1000": 2880,
+  "d": "2026-12-24",
+  "close": 369.71,
+  "d_1y": "2025-12-24",
+  "close_1y": 128.38,
+  "low": 111.07,
+  "high": 588.4,
+  "drawdown_pct": -13.5,
   "verified": {
    "source": "tiingo",
-   "mult": 2.6398,
-   "diff_pct": 1.49
+   "mult": 2.8798,
+   "diff_pct": 0
   },
   "company_sentence": null,
   "wiki": null
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 16,
+  "sp500_doubled": 17,
   "sp500_tripled": 1
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 6.8,
-   "d": "2026-12-23",
-   "d_1y": "2025-12-23"
+   "pct": 7.2,
+   "d": "2026-12-24",
+   "d_1y": "2025-12-24"
   },
   "gold": {
-   "pct": -19.9,
-   "d": "2026-12-23",
-   "d_1y": "2025-12-23"
+   "pct": -19.3,
+   "d": "2026-12-24",
+   "d_1y": "2025-12-24"
   }
  },
  "candidates_total": 37,
@@ -55,11 +55,11 @@
   },
   {
    "ticker": "DELL",
-   "mult": 2.7543
+   "mult": 2.8798
   },
   {
    "ticker": "MXL",
-   "mult": 2.6853
+   "mult": 2.6938
   },
   {
    "ticker": "PANW",
@@ -74,34 +74,26 @@
    "mult": 2.5787
   },
   {
+   "ticker": "FTNT",
+   "mult": 2.49
+  },
+  {
    "ticker": "OKTA",
    "mult": 2.4846
   },
   {
-   "ticker": "CBRL",
-   "mult": 2.4338
-  },
-  {
-   "ticker": "RNG",
-   "mult": 2.4164
+   "ticker": "VSTS",
+   "mult": 2.4822
   }
  ],
  "rejected": [
   {
    "ticker": "MRNA",
-   "reason": "quellen weichen ab (9.30%)"
+   "reason": "quellen weichen ab (7.23%)"
   },
   {
    "ticker": "IRDM",
-   "reason": "quellen weichen ab (5.68%)"
-  },
-  {
-   "ticker": "DELL",
-   "reason": "quellen weichen ab (2.64%)"
-  },
-  {
-   "ticker": "MXL",
-   "reason": "quellen weichen ab (4.04%)"
+   "reason": "quellen weichen ab (4.65%)"
   }
  ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"

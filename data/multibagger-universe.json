@@ -1,6 +1,6 @@
 {
- "date": "2026-12-17",
- "count": 1502,
+ "date": "2026-12-25",
+ "count": 1501,
  "rows": [
   {
    "ticker": "MMM",
@@ -128,16 +128,6 @@
    "wiki": null,
    "sector": "Materials",
    "industry": "Specialty Chemicals",
-   "indices": [
-    "sp500"
-   ]
-  },
-  {
-   "ticker": "ARE",
-   "name": "Alexandria Real Estate Equities",
-   "wiki": null,
-   "sector": "Real Estate",
-   "industry": "Office REITs",
    "indices": [
     "sp500"
    ]
@@ -968,6 +958,16 @@
    "wiki": null,
    "sector": "Communication Services",
    "industry": "Cable & Satellite",
+   "indices": [
+    "sp500"
+   ]
+  },
+  {
+   "ticker": "LNG",
+   "name": "Cheniere Energy",
+   "wiki": null,
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
    "indices": [
     "sp500"
    ]
@@ -3203,16 +3203,6 @@
    ]
   },
   {
-   "ticker": "MOS",
-   "name": "Mosaic Company (The)",
-   "wiki": null,
-   "sector": "Materials",
-   "industry": "Fertilizers & Agricultural Chemicals",
-   "indices": [
-    "sp500"
-   ]
-  },
-  {
    "ticker": "MSI",
    "name": "Motorola Solutions",
    "wiki": null,
@@ -3938,6 +3928,16 @@
    "wiki": null,
    "sector": "Industrials",
    "industry": "Electrical Components & Equipment",
+   "indices": [
+    "sp500"
+   ]
+  },
+  {
+   "ticker": "ROIV",
+   "name": "Roivant Sciences",
+   "wiki": null,
+   "sector": "Health Care",
+   "industry": "Biotechnology",
    "indices": [
     "sp500"
    ]
@@ -6651,8 +6651,7 @@
    "sector": "Health Care",
    "industry": "Health Care Equipment",
    "indices": [
-    "sp400",
-    "sp600"
+    "sp400"
    ]
   },
   {
@@ -7233,6 +7232,17 @@
    "industry": "Cargo Ground Transportation",
    "indices": [
     "sp400"
+   ]
+  },
+  {
+   "ticker": "LTH",
+   "name": "Life Time, Inc.",
+   "wiki": null,
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure Facilities",
+   "indices": [
+    "sp400",
+    "sp600"
    ]
   },
   {
@@ -8077,16 +8087,6 @@
    ]
   },
   {
-   "ticker": "ROIV",
-   "name": "Roivant Sciences",
-   "wiki": null,
-   "sector": "Health Care",
-   "industry": "Biotechnology",
-   "indices": [
-    "sp400"
-   ]
-  },
-  {
    "ticker": "RPM",
    "name": "RPM International",
    "wiki": null,
@@ -8484,6 +8484,17 @@
    "industry": "Construction Machinery & Heavy Transportation Equipment",
    "indices": [
     "sp400"
+   ]
+  },
+  {
+   "ticker": "TGTX",
+   "name": "TG Therapeutics",
+   "wiki": null,
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "indices": [
+    "sp400",
+    "sp600"
    ]
   },
   {
@@ -8887,16 +8898,6 @@
    ]
   },
   {
-   "ticker": "WHR",
-   "name": "Whirlpool Corporation",
-   "wiki": null,
-   "sector": "Consumer Discretionary",
-   "industry": "Household Appliances",
-   "indices": [
-    "sp400"
-   ]
-  },
-  {
    "ticker": "WING",
    "name": "Wingstop",
    "wiki": null,
@@ -9092,16 +9093,6 @@
    "wiki": null,
    "sector": "Industrials",
    "industry": "Environmental & Facilities Services",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "ABR",
-   "name": "Arbor Realty Trust",
-   "wiki": null,
-   "sector": "Financials",
-   "industry": "Mortgage REITs",
    "indices": [
     "sp600"
    ]
@@ -9622,6 +9613,16 @@
    "wiki": null,
    "sector": "Utilities",
    "industry": "Multi-Utilities",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
+   "ticker": "AVPT",
+   "name": "AvePoint",
+   "wiki": null,
+   "sector": "Information Technology",
+   "industry": "Systems Software",
    "indices": [
     "sp600"
    ]
@@ -11567,6 +11568,16 @@
    ]
   },
   {
+   "ticker": "HURN",
+   "name": "Huron Consulting Group",
+   "wiki": null,
+   "sector": "Industrials",
+   "industry": "Research & Consulting Services",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
    "ticker": "HWKN",
    "name": "Hawkins, Inc.",
    "wiki": null,
@@ -11647,11 +11658,11 @@
    ]
   },
   {
-   "ticker": "INDV",
-   "name": "Indivior",
+   "ticker": "INGM",
+   "name": "Ingram Micro Holding Corp.",
    "wiki": null,
-   "sector": "Health Care",
-   "industry": "Pharmaceuticals",
+   "sector": "Information Technology",
+   "industry": "Technology Distributors",
    "indices": [
     "sp600"
    ]
@@ -12117,6 +12128,16 @@
    ]
   },
   {
+   "ticker": "LOAR",
+   "name": "Loar Holdings, Inc.",
+   "wiki": null,
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
    "ticker": "LPG",
    "name": "Dorian LPG Ltd.",
    "wiki": null,
@@ -12167,16 +12188,6 @@
    ]
   },
   {
-   "ticker": "LTH",
-   "name": "Life Time Group Holdings, Inc.",
-   "wiki": null,
-   "sector": "Consumer Discretionary",
-   "industry": "Leisure Facilities",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
    "ticker": "LUMN",
    "name": "Lumen Technologies",
    "wiki": null,
@@ -12192,16 +12203,6 @@
    "wiki": null,
    "sector": "Consumer Staples",
    "industry": "Packaged Foods & Meats",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "LXP",
-   "name": "Lexington Realty Trust",
-   "wiki": null,
-   "sector": "Real Estate",
-   "industry": "Diversified REITs",
    "indices": [
     "sp600"
    ]
@@ -12387,6 +12388,16 @@
    ]
   },
   {
+   "ticker": "MGRC",
+   "name": "McGrath RentCorp",
+   "wiki": null,
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
    "ticker": "MGY",
    "name": "Magnolia Oil & Gas, Corp.",
    "wiki": null,
@@ -12519,6 +12530,16 @@
   {
    "ticker": "MSGK",
    "name": "MSG Knickerbockers Corp.",
+   "wiki": null,
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "indices": [
+    "sp600"
+   ]
+  },
+  {
+   "ticker": "MSGR",
+   "name": "MSG Rangers Corp.",
    "wiki": null,
    "sector": "Communication Services",
    "industry": "Movies & Entertainment",
@@ -13037,16 +13058,6 @@
    ]
   },
   {
-   "ticker": "PCRX",
-   "name": "Pacira BioSciences, Inc.",
-   "wiki": null,
-   "sector": "Health Care",
-   "industry": "Pharmaceuticals",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
    "ticker": "PDFS",
    "name": "PDF Solutions, Inc.",
    "wiki": null,
@@ -13439,16 +13450,6 @@
   {
    "ticker": "QTWO",
    "name": "Q2 Holdings, Inc.",
-   "wiki": null,
-   "sector": "Information Technology",
-   "industry": "Application Software",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "RAMP",
-   "name": "LiveRamp Holdings, Inc.",
    "wiki": null,
    "sector": "Information Technology",
    "industry": "Application Software",
@@ -14098,7 +14099,7 @@
   },
   {
    "ticker": "SUPN",
-   "name": "Supernus, Inc.",
+   "name": "Supernus, Inc",
    "wiki": null,
    "sector": "Health Care",
    "industry": "Pharmaceuticals",
@@ -14202,16 +14203,6 @@
    "wiki": null,
    "sector": "Health Care",
    "industry": "Health Care Equipment",
-   "indices": [
-    "sp600"
-   ]
-  },
-  {
-   "ticker": "TGTX",
-   "name": "TG Therapeutics, Inc.",
-   "wiki": null,
-   "sector": "Health Care",
-   "industry": "Biotechnology",
    "indices": [
     "sp600"
    ]
