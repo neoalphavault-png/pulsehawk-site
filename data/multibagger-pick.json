@@ -1,27 +1,27 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "pick": {
-  "ticker": "DELL",
-  "name": "Dell Technologies",
-  "sector": "Information Technology",
-  "industry": "Technology Hardware, Storage & Peripherals",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
    "sp500"
   ],
-  "mult": 2.8798,
-  "pct": 188.0,
-  "from_1000": 2880,
+  "mult": 7.6598,
+  "pct": 666.0,
+  "from_1000": 7660,
   "d": "2026-12-24",
-  "close": 369.71,
+  "close": 250.86,
   "d_1y": "2025-12-24",
-  "close_1y": 128.38,
-  "low": 111.07,
-  "high": 588.4,
-  "drawdown_pct": -13.5,
+  "close_1y": 32.75,
+  "low": 29.49,
+  "high": 269.0,
+  "drawdown_pct": -10.0,
   "verified": {
    "source": "tiingo",
-   "mult": 2.8606,
-   "diff_pct": 0.67
+   "mult": 7.6598,
+   "diff_pct": 0
   },
   "company_sentence": null,
   "wiki": null
@@ -86,15 +86,6 @@
    "mult": 2.4822
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (4.97%)"
-  },
-  {
-   "ticker": "IRDM",
-   "reason": "quellen weichen ab (3.60%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
