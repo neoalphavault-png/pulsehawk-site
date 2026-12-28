@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "pick": {
   "ticker": "MRNA",
   "name": "Moderna",
@@ -28,7 +28,7 @@
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 17,
+  "sp500_doubled": 16,
   "sp500_tripled": 1
  },
  "benchmarks": {
@@ -43,7 +43,7 @@
    "d_1y": "2025-12-24"
   }
  },
- "candidates_total": 37,
+ "candidates_total": 36,
  "top10": [
   {
    "ticker": "MRNA",
