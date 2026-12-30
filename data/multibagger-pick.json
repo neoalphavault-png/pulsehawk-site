@@ -1,27 +1,27 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "pick": {
-  "ticker": "PANW",
-  "name": "Palo Alto Networks",
-  "sector": "Information Technology",
-  "industry": "Systems Software",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
    "sp500"
   ],
-  "mult": 2.6757,
-  "pct": 167.6,
-  "from_1000": 2676,
-  "d": "2026-12-24",
-  "close": 500.95,
-  "d_1y": "2025-12-24",
-  "close_1y": 187.22,
-  "low": 141.67,
-  "high": 500.95,
-  "drawdown_pct": -24.3,
+  "mult": 8.0578,
+  "pct": 705.8,
+  "from_1000": 8058,
+  "d": "2026-12-29",
+  "close": 251.0,
+  "d_1y": "2025-12-29",
+  "close_1y": 31.15,
+  "low": 29.49,
+  "high": 269.0,
+  "drawdown_pct": -5.3,
   "verified": {
    "source": "tiingo",
-   "mult": 2.6765,
-   "diff_pct": 0.03
+   "mult": 8.0578,
+   "diff_pct": 0
   },
   "company_sentence": null,
   "wiki": null
@@ -33,13 +33,13 @@
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 7.4,
-   "d": "2026-12-28",
+   "pct": 7.0,
+   "d": "2026-12-29",
    "d_1y": "2025-12-29"
   },
   "gold": {
-   "pct": -17.5,
-   "d": "2026-12-28",
+   "pct": -18.7,
+   "d": "2026-12-29",
    "d_1y": "2025-12-29"
   }
  },
@@ -47,7 +47,7 @@
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 7.6598
+   "mult": 8.0578
   },
   {
    "ticker": "IRDM",
@@ -55,19 +55,23 @@
   },
   {
    "ticker": "DELL",
-   "mult": 2.8798
+   "mult": 2.8023
+  },
+  {
+   "ticker": "OKTA",
+   "mult": 2.7532
   },
   {
    "ticker": "PANW",
-   "mult": 2.6757
+   "mult": 2.7172
   },
   {
    "ticker": "MXL",
    "mult": 2.6399
   },
   {
-   "ticker": "OKTA",
-   "mult": 2.6074
+   "ticker": "FTNT",
+   "mult": 2.5737
   },
   {
    "ticker": "ATEN",
@@ -80,25 +84,8 @@
   {
    "ticker": "CBRL",
    "mult": 2.5006
-  },
-  {
-   "ticker": "FTNT",
-   "mult": 2.49
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (1.58%)"
-  },
-  {
-   "ticker": "IRDM",
-   "reason": "quellen weichen ab (1.66%)"
-  },
-  {
-   "ticker": "DELL",
-   "reason": "quellen weichen ab (2.57%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
