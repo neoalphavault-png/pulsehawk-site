@@ -1,27 +1,27 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "pick": {
-  "ticker": "MRNA",
-  "name": "Moderna",
-  "sector": "Health Care",
-  "industry": "Biotechnology",
+  "ticker": "DELL",
+  "name": "Dell Technologies",
+  "sector": "Information Technology",
+  "industry": "Technology Hardware, Storage & Peripherals",
   "indices": [
    "sp500"
   ],
-  "mult": 8.0578,
-  "pct": 705.8,
-  "from_1000": 8058,
+  "mult": 2.8023,
+  "pct": 180.2,
+  "from_1000": 2802,
   "d": "2026-12-29",
-  "close": 251.0,
+  "close": 357.18,
   "d_1y": "2025-12-29",
-  "close_1y": 31.15,
-  "low": 29.49,
-  "high": 269.0,
-  "drawdown_pct": -5.3,
+  "close_1y": 127.46,
+  "low": 111.07,
+  "high": 588.4,
+  "drawdown_pct": -12.9,
   "verified": {
    "source": "tiingo",
-   "mult": 8.0578,
-   "diff_pct": 0
+   "mult": 2.8093,
+   "diff_pct": 0.25
   },
   "company_sentence": null,
   "wiki": null
@@ -33,17 +33,17 @@
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 7.0,
-   "d": "2026-12-29",
-   "d_1y": "2025-12-29"
+   "pct": 6.2,
+   "d": "2026-12-30",
+   "d_1y": "2025-12-30"
   },
   "gold": {
-   "pct": -18.7,
-   "d": "2026-12-29",
-   "d_1y": "2025-12-29"
+   "pct": -19.2,
+   "d": "2026-12-30",
+   "d_1y": "2025-12-30"
   }
  },
- "candidates_total": 38,
+ "candidates_total": 39,
  "top10": [
   {
    "ticker": "MRNA",
@@ -62,30 +62,39 @@
    "mult": 2.7532
   },
   {
+   "ticker": "ATEN",
+   "mult": 2.7418
+  },
+  {
    "ticker": "PANW",
    "mult": 2.7172
   },
   {
-   "ticker": "MXL",
-   "mult": 2.6399
+   "ticker": "TENB",
+   "mult": 2.6146
   },
   {
    "ticker": "FTNT",
    "mult": 2.5737
   },
   {
-   "ticker": "ATEN",
-   "mult": 2.5651
-  },
-  {
-   "ticker": "ACHC",
-   "mult": 2.5228
-  },
-  {
    "ticker": "CBRL",
-   "mult": 2.5006
+   "mult": 2.5516
+  },
+  {
+   "ticker": "MXL",
+   "mult": 2.5226
   }
  ],
- "rejected": [],
+ "rejected": [
+  {
+   "ticker": "MRNA",
+   "reason": "quellen weichen ab (6.06%)"
+  },
+  {
+   "ticker": "IRDM",
+   "reason": "quellen weichen ab (1.66%)"
+  }
+ ],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
