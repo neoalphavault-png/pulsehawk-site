@@ -1,81 +1,81 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "pick": {
-  "ticker": "DELL",
-  "name": "Dell Technologies",
-  "sector": "Information Technology",
-  "industry": "Technology Hardware, Storage & Peripherals",
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "sector": "Health Care",
+  "industry": "Biotechnology",
   "indices": [
    "sp500"
   ],
-  "mult": 2.8023,
-  "pct": 180.2,
-  "from_1000": 2802,
-  "d": "2026-12-29",
-  "close": 357.18,
-  "d_1y": "2025-12-29",
-  "close_1y": 127.46,
-  "low": 111.07,
-  "high": 588.4,
-  "drawdown_pct": -12.9,
+  "mult": 8.6473,
+  "pct": 764.7,
+  "from_1000": 8647,
+  "d": "2026-12-31",
+  "close": 255.01,
+  "d_1y": "2025-12-31",
+  "close_1y": 29.49,
+  "low": 29.49,
+  "high": 269.0,
+  "drawdown_pct": 0.0,
   "verified": {
    "source": "tiingo",
-   "mult": 2.8093,
-   "diff_pct": 0.25
+   "mult": 8.6473,
+   "diff_pct": 0
   },
   "company_sentence": null,
   "wiki": null
  },
  "base_rate": {
   "sp500_scanned": 498,
-  "sp500_doubled": 16,
+  "sp500_doubled": 18,
   "sp500_tripled": 1
  },
  "benchmarks": {
   "s&p 500": {
-   "pct": 6.2,
-   "d": "2026-12-30",
-   "d_1y": "2025-12-30"
+   "pct": 6.0,
+   "d": "2026-12-31",
+   "d_1y": "2025-12-31"
   },
   "gold": {
-   "pct": -19.2,
-   "d": "2026-12-30",
-   "d_1y": "2025-12-30"
+   "pct": -17.5,
+   "d": "2026-12-31",
+   "d_1y": "2025-12-31"
   }
  },
- "candidates_total": 39,
+ "candidates_total": 42,
  "top10": [
   {
    "ticker": "MRNA",
-   "mult": 8.0578
+   "mult": 8.6473
   },
   {
    "ticker": "IRDM",
    "mult": 2.921
   },
   {
-   "ticker": "DELL",
-   "mult": 2.8023
+   "ticker": "OKTA",
+   "mult": 2.8793
   },
   {
-   "ticker": "OKTA",
-   "mult": 2.7532
+   "ticker": "DELL",
+   "mult": 2.8408
+  },
+  {
+   "ticker": "PANW",
+   "mult": 2.7914
   },
   {
    "ticker": "ATEN",
    "mult": 2.7418
   },
   {
-   "ticker": "PANW",
-   "mult": 2.7172
+   "ticker": "FTNT",
+   "mult": 2.6907
   },
   {
    "ticker": "TENB",
    "mult": 2.6146
-  },
-  {
-   "ticker": "FTNT",
-   "mult": 2.5737
   },
   {
    "ticker": "CBRL",
@@ -86,15 +86,6 @@
    "mult": 2.5226
   }
  ],
- "rejected": [
-  {
-   "ticker": "MRNA",
-   "reason": "quellen weichen ab (6.06%)"
-  },
-  {
-   "ticker": "IRDM",
-   "reason": "quellen weichen ab (1.66%)"
-  }
- ],
+ "rejected": [],
  "source": "daily closes twelve data, counted by us; cross-checked against a second source"
 }
